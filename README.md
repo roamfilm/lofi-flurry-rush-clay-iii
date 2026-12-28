@@ -1,6 +1,6 @@
 # Lofi Flurry Rush
 
-[**Play in your browser**](https://flurryrush.online/) · [Demo chapters](docs/demo.md) · [Verify Sui Shuffle](#verify-sui-shuffle) · [CLAY Hackathon III](https://hackathon.lofitheyeti.com/)
+[**Play in your browser**](https://flurryrush.online/) · [**Gameplay demo (4:32)**](https://github.com/roamfilm/lofi-flurry-rush-clay-iii/releases/tag/v70) · [Demo chapters](docs/demo.md) · [Verify Sui Shuffle](#verify-sui-shuffle) · [CLAY Hackathon III](https://hackathon.lofitheyeti.com/)
 
 ![Lofi and four rivals under the Flurry Rush logo](docs/title.jpg)
 
