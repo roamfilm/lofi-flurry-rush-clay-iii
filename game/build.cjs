@@ -19,6 +19,7 @@ const dict = {
   sol: data('sol.png'),
   eth: data('eth.png'),
   avatar: JSON.parse(read('assets/thumbs.json'))[10],
+  appIcon: data('lofi-icon.png'),
   title: data('luckiest-guy.woff2', 'font/woff2'),
   font: data('nunito.woff2', 'font/woff2'),
   three: read('vendor/three.min.js'),

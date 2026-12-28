@@ -27,7 +27,7 @@ const raceInstall=(()=>{
    manual=fromMenu;
    if(!guide){
      guide=document.createElement('dialog');guide.id='goWide';guide.setAttribute('aria-labelledby','wideHeading');
-     guide.innerHTML='<div class="wideGrid"><div class="goWideStage"><div class="miniDevice" aria-hidden="true"><i></i><img src="/rush-192.png" alt=""><b></b></div>'+
+     guide.innerHTML='<div class="wideGrid"><div class="goWideStage"><div class="miniDevice" aria-hidden="true"><i></i><img src="/rush-192.png?v=3d1" alt=""><b></b></div>'+
      '<svg viewBox="0 0 240 158" class="turnArrow" fill="none" aria-hidden="true"><path d="M25 88a92 92 0 0 1 62-75M72 6l16 7-7 17M215 70a92 92 0 0 1-62 75m15 7-16-7 7-17" stroke="#ffdc56" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>'+
      '<div class="wideDetail"><strong>FLURRY RUSH &nbsp; / &nbsp; '+(mobile?'MOBILE':'INSTALL')+'</strong><h2 id="wideHeading" class="goWideTitle"></h2><p class="goWideDescription"></p>'+
      '<div class="goWideGet"><button type="button" class="goWideInstall"></button><a class="goWideAPK" href="/FlurryRush-1.0.0.apk" download>Download APK <small>Android · 1.0.0</small></a><div class="goWideSteps" role="status" hidden></div></div>'+

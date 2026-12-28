@@ -1,6 +1,6 @@
 # Watch the race
 
-[**Download the 1080p demo (MP4, 379 MB)**](https://github.com/roamfilm/lofi-flurry-rush-clay-iii/releases/download/v70/Flurry-Rush-Clean-Run.mp4) · [English subtitles](https://github.com/roamfilm/lofi-flurry-rush-clay-iii/releases/download/v70/Flurry-Rush-Clean-Run.srt) · [Play online](https://flurryrush.online/) · [Source and build instructions](../README.md)
+[**Watch on YouTube**](https://youtu.be/hGNiKzobijw) · [**Download the 1080p demo (MP4, 379 MB)**](https://github.com/roamfilm/lofi-flurry-rush-clay-iii/releases/download/v70/Flurry-Rush-Clean-Run.mp4) · [English subtitles](https://github.com/roamfilm/lofi-flurry-rush-clay-iii/releases/download/v70/Flurry-Rush-Clean-Run.srt) · [Play online](https://flurryrush.online/) · [Source and build instructions](../README.md)
 
 The 4 minute 32 second demo follows Roam, Zack, Mika, Juno and Dash from the lobby to the finish. Watch the rider in the red cape and the rider on the pink board.
 

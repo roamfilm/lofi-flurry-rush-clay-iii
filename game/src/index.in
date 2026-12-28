@@ -4,9 +4,9 @@
 <title>FlurryRush</title>
 <meta name="description" content="Five riders. Four worlds. One winner. Race your friends down the mountain in Lofi Flurry Rush, free in your browser.">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="FlurryRush"><meta name="theme-color" content="#082b66">
-<link rel="apple-touch-icon" href="/rush-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/rush-180.png?v=3d1">
 <meta name="application-name" content="FlurryRush"><meta property="og:title" content="FlurryRush"><meta name="twitter:title" content="FlurryRush">
-<link rel="icon" href="@@avatar@@">
+<link rel="icon" type="image/png" sizes="64x64" href="@@appIcon@@">
 <style id="gameStyles">@@css@@</style>
 <style>@@viewportCSS@@</style></head>
 <body class="locked">
