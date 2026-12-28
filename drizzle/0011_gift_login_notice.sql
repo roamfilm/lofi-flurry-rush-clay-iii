@@ -1,0 +1,1 @@
+ALTER TABLE rider_mail ADD COLUMN login_notice INTEGER NOT NULL DEFAULT 0;

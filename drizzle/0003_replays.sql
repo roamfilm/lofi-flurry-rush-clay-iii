@@ -1,0 +1,2 @@
+CREATE TABLE IF NOT EXISTS flurry_replays(id TEXT PRIMARY KEY,at INTEGER NOT NULL,data TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS flurry_replays_at ON flurry_replays(at DESC);

@@ -1,0 +1,74 @@
+/* Alpine race weekend – shared art direction with the starting gate. */
+#rushStart{background:#041431}
+#rushStart .startPeak{background-position:70% 46%}
+#rushStart .startPeak:before{background:linear-gradient(112deg,#02163bd9 3%,#093c87a1 37%,#009fe414 61%,#12345d18),linear-gradient(0deg,#041431 0%,#051a43aa 9%,transparent 34%,transparent 81%,#011235a6)}
+#rushStart nav{margin:auto;width:90%;padding:0 0 .55em;position:relative;gap:clamp(12px,2.6vw,40px);border-bottom:1px solid #c1eeff50}
+#rushStart nav:after{content:"";position:absolute;bottom:-2px;left:0;width:9%;height:3px;transform:skewX(-30deg);background:#ffcc27}
+#rushStart .startLogin{background:#eafaff;border-radius:40px;padding:.4em 1.6em}
+#rushStart .startInstall{color:#9ff3ff}
+#rushStart .startBadge{display:inline-flex;align-items:center;gap:1em;font-size:clamp(11px,1vw,16px);font-weight:1000;letter-spacing:.21em;text-transform:uppercase;color:#d5fbff;margin-bottom:1.3vh}
+#rushStart .startBadge:before,#rushStart .startBadge:after{content:"";width:2.45em;height:1em;background:repeating-linear-gradient(90deg,#ffcf22 0 20%,transparent 20% 34%);transform:skewX(-29deg)}
+#rushStart h1 svg{filter:drop-shadow(0 1.5vh 1.2vh #02134070)}
+#rushStart .startCopy p{max-width:26em;margin:.65em auto 1.1em;font-weight:900}
+#rushStart .startPlay,#home #play{border:2px solid #fff1ad;background:linear-gradient(175deg,#ffed77,#ffce16 50%,#ffad0b 51%,#ff9200);box-shadow:0 .14em #d56100,0 .24em #041438,0 .35em .7em #03164773,inset 0 3px #fff9;border-radius:1.5em}
+#rushStart .startPlay:hover,#home #play:hover{filter:brightness(1.1)}
+#rushStart .startRide{isolation:isolate;position:relative}
+#rushStart .startRide:before{content:"";position:absolute;z-index:-1;inset:8% 4%;background:radial-gradient(ellipse,#c1fcff9e 0%,#5ed9ff60 41%,transparent 69%)}
+#rushStart .startBase{display:flex;align-items:center;justify-content:space-between;width:90%;margin:auto;border-top:1px solid #6bbafa55;color:#b0def7;font-size:clamp(10px,1vw,15px);font-weight:1000;text-transform:uppercase;letter-spacing:.18em}
+#rushStart .startBase span{min-width:14%;text-align:left}
+#rushStart .startBase span:last-child{text-align:right}
+#rushStart .startBase button{margin:0;color:white}
+#rushStart .startPhotos{counter-reset:track}
+#rushStart .startPhotos figure{position:relative;counter-increment:track;border:1px solid #61c8fa;border-radius:20px;background:#0c3473;overflow:hidden;transition:transform .24s ease}
+#rushStart .startPhotos figure:before{content:"0" counter(track);position:absolute;z-index:1;top:10px;left:10px;padding:.32em .6em .15em;font:1.15em Rush;background:#071c43;color:#ffdc43;border-radius:10px}
+/* The guide follows the curved outline of the Play button. */
+#rushStart #summitGuide ol{gap:clamp(14px,1.7vw,28px);grid-auto-rows:auto;align-items:stretch}
+#rushStart #summitGuide li{position:relative;padding:clamp(22px,2vw,36px);border-radius:clamp(28px,3vw,46px);background:linear-gradient(148deg,#1b65b6,#0d418d);box-shadow:inset 0 2px 0 #9fefff60,0 10px 22px #021a462e;min-width:0}
+#rushStart #summitGuide li::before{content:none}
+#rushStart #summitGuide h3{display:flex;gap:.5em;align-items:center;color:#fff;letter-spacing:.01em;text-shadow:0 2px #062560;margin:0 0 .58em}
+#rushStart #summitGuide svg{flex:none;width:1.6em;height:1.6em;color:#ffdd53;filter:drop-shadow(0 2px 0 #06316b)}
+#rushStart #summitGuide p{margin:0;line-height:1.48;color:#e4f6ff;font-weight:700;text-wrap:pretty}
+#rushStart #summitGuide strong{font-weight:1000;color:#fff}
+@media (max-width:860px){#rushStart #summitGuide ol{grid-template-columns:1fr;max-width:620px}#rushStart #summitGuide li{padding:20px 25px;border-radius:30px}#rushStart #summitGuide h3{font-size:22px;margin-bottom:.22em}}
+@media (hover:hover){#rushStart .startPhotos figure:hover{transform:translateY(-6px)}}
+@media (max-width:720px) and (orientation:portrait){
+ #rushStart .startWord{font-size:17px}#rushStart .startBadge{letter-spacing:.14em}
+ #rushStart .startBase span,#rushStart nav .startHelp{display:none}
+ #rushStart .startBase{justify-content:center}#rushStart .startInstall{font-size:13px}
+ #rushStart nav{gap:8px}#rushStart nav .startLogin{font-size:14px;padding:.4em .9em}
+}
+@media (max-width:380px) and (orientation:portrait){#rushStart nav .startInstall{font-size:11px;padding:0}#rushStart nav .startWord>span{display:none}}
+@media (max-height:520px) and (orientation:landscape){#rushStart .startBadge{display:none}}
+#home header .glass,#home .round,#home #swap,#home #extras button,#home .pane,#home #endless{
+ background:linear-gradient(150deg,#1e69b8f5,#073679f5 78%);color:#fff;border:1.5px solid #8bd7ffb8;box-shadow:inset 0 2px #ffffff20,0 3px #031434,0 6px 16px #02153642}
+#home header .glass,#home .round,#home #swap,#home #endless{border-radius:50px}
+#home #wallet{background:linear-gradient(125deg,#043379,#0079b9);border-color:#71e5ff}
+#home #diamondWallet{background:linear-gradient(125deg,#46288f,#611eb7);border-color:#d9acff}
+#home .pane{border-radius:18px;background:linear-gradient(149deg,#12488eef,#062863eb 75%);border-color:#a0e5ffe0}
+#home .panehead{color:#fff;border-color:#99dfff47}
+#home .segments{background:#021636;border-radius:12px}
+#home .segments button.on,#home .findPal{background:linear-gradient(155deg,#0fa5f4,#064aca);border-color:#78dbff}
+#home #activity,#home #ptsMini{color:#a5e9ff}
+#home #extras button{border-radius:18px;border-width:1px;background:linear-gradient(118deg,#196bc3,#0b3981 75%);text-align:left}
+#home #extras button i:first-child{filter:drop-shadow(0 3px 0 #04132c80)}
+#home #extras button[data-a*="spin" i]{background:linear-gradient(120deg,#6528c7,#341778);border-color:#c98bff}
+#home #extras button[data-a*="christ" i]{background:linear-gradient(120deg,#d82751,#940e42);border-color:#ffa8bb}
+#home #play{overflow:hidden;position:relative}
+#home #play:after{content:"";position:absolute;inset:-40% auto -40% -35%;width:14%;background:#fff6;transform:skewX(-22deg);animation:gateLight 5.4s ease-in-out infinite;pointer-events:none}
+#home #endless{background:linear-gradient(#177cda,#0741a2);border-color:#bbf4ff}
+#home #dock{isolation:isolate}
+#home #dock:before{content:"";position:absolute;inset:-6px -10px -9px;z-index:-1;background:#041633ce;box-shadow:0 -1px 0 #70beec8f,0 7px 15px #020d24a0;border-radius:24px}
+#home #dock button{border-radius:17px;border:1px solid #b2e9ff;background:linear-gradient(165deg,#fff 14%,#c4eeff);box-shadow:inset 0 -4px #7ec0e6,0 3px #092853;color:#062254}
+#home #swap{background:linear-gradient(145deg,#0b386deb,#031633eb);border-color:#c1eeff}
+#home #swap small{color:#85deff}
+#home .plinth{box-shadow:0 5px 0 #40aff3,0 13px 30px #001b5e5c}
+@media (prefers-reduced-motion:reduce){#home #play:after,#rushStart .startPlay:after{animation:none}}
+@media (orientation:portrait){#home #dock:before{inset:-4px -3px -5px}#home #dock button{border-radius:11px}}
+
+/* Home and launch share the same ice-cut rail, accent stripes and raised actions. */
+#home .panehead{position:relative;padding-bottom:.55em}#home .panehead:after{content:"";position:absolute;bottom:-1px;left:.88em;width:2.4em;height:3px;background:#ffcf28;transform:skewX(-28deg);pointer-events:none}
+#home .brand{filter:drop-shadow(0 .6em .95em #08275965)}#home #extras button:nth-child(odd):not(#christmas):not(#wheelHome){background:linear-gradient(115deg,#216aba,#0c387b 85%)}
+#home #dock button,#home #extras button,#home #play,#home #endless{transition:translate .14s ease,filter .15s ease}#home #dock button:active,#home #play:active,#home #extras button:active{translate:0 2px;filter:brightness(.9)}
+@media (hover:hover){#home #dock button:hover,#home #extras button:hover,#home #endless:hover{translate:0 -3px;filter:brightness(1.14)}}
+@media (orientation:landscape) and (max-height:535px){#rushStart nav{font-size:13px;gap:12px}#rushStart nav button{min-height:32px}#rushStart .startCopy p{font-size:clamp(12px,3.5vh,18px)}#rushStart .startHelp{display:none}#rushStart .startWord{font-size:16px}#rushStart .startBase{font-size:9px}}
+@media (prefers-reduced-motion:reduce){#home #dock button,#home #extras button,#home #play,#home #endless{transition:none}}

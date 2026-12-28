@@ -1,0 +1,93 @@
+/* Season standings. A carved mountain silhouette carries the rider's tier. */
+#content .peakBoard{margin:12px auto;color:#0b2854;line-height:1.25;text-align:left}
+#content .peakSky{border-radius:22px;box-shadow:0 4px 0 #071939,0 8px 14px #00255a29,inset 0 1px 0 #ffffff47;color:#fff;padding:12px 16px 17px;text-shadow:0 2px 2px #03112a80}
+#content .peakSky:before,#content .roomBanner.rankBand:before{
+ content:"";position:absolute;pointer-events:none;z-index:-1;inset:auto 0 0;height:95%;
+ background:linear-gradient(161deg,#fff9 25%,transparent 25.3%),linear-gradient(119deg,#fff7,transparent 45%,#fff6 82%,transparent 82.3%),linear-gradient(165deg,var(--rankInk),#0c1841);
+ clip-path:polygon(0 50%,9% 27%,16% 48%,26% 15%,37% 66%,44% 43%,54% 72%,64% 42%,71% 58%,84% 12%,93% 42%,100% 24%,100% 100%,0 100%);opacity:.3
+}
+#content .peakDate,.peakHeader{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#content .peakDate{font-size:14px;font-weight:900}
+#content .peakDate>span{padding:4px 12px;border:1px solid #ffef9a99;background:#0b132c88;color:#ffe77c;border-radius:12px}
+.peakInfo{display:flex;align-items:center;gap:16px;margin-top:4px}
+#content .peakInfo>.crest{width:clamp(74px,22vw,120px);height:auto;max-width:30%}
+.peakInfo>div{min-width:0;flex:1}
+#content .peakInfo strong{font:clamp(23px,6.7vw,33px)/1.14 Rush;letter-spacing:.03em;display:block}
+#content .peakInfo b{display:block;color:#ffe675;font-size:16px;margin:2px 0 6px}
+#content .peakInfo small{font-size:13px;font-weight:800;display:block}
+.peakProgress{height:10px;overflow:hidden;background:#010b2daa;border-radius:9px;padding:2px;margin:5px 0 7px}
+.peakProgress i{display:block;height:100%;transform-origin:left;border-radius:inherit;background:linear-gradient(90deg,#ffb330,#fff49f)}
+.peakHeader{margin:22px 4px 9px}
+.peakHeader strong,.peakGuide{font:21px/1.15 Rush;letter-spacing:.02em}
+.peakHeader span{color:#385881;font-size:13px;font-weight:900}
+.peakRiders{display:grid;gap:8px;grid-template-columns:minmax(0,1fr);max-height:clamp(240px,49vh,590px);overflow-y:auto;padding:2px 2px 5px;scrollbar-width:thin}
+#content .peakRow{display:grid;grid-template-columns:32px 42px 1fr 40px 65px;align-items:center;gap:10px;width:100%;min-height:66px;border-radius:16px;padding:9px 14px;color:white;text-align:left;font-size:16px;font-weight:900;line-height:1.2;text-shadow:0 2px 1px #0003;box-shadow:0 2px #102e58,inset 0 2px #ffffff1c;content-visibility:auto;contain-intrinsic-size:auto 66px}
+#content .peakRow.personalRank{box-shadow:0 2px #5b3900,inset 0 0 0 2px #ffe881;border-color:#b4711c}
+#content .peakRow .rim,#content .peakRow .crest{width:100%;height:auto;aspect-ratio:1;max-width:none}
+.peakPlace{display:grid;place-items:center;height:32px;background:var(--medal,#213858);border-radius:50%;font-size:14px;color:#fff}
+.peakRow.medal1{--medal:linear-gradient(#fff6a3,#ffb327)}
+.peakRow.medal2{--medal:linear-gradient(#f9feff,#94c7ef)}
+.peakRow.medal3{--medal:linear-gradient(#ffdeae,#ee8f54)}
+.peakRow:is(.medal1,.medal2,.medal3) .peakPlace{clip-path:polygon(50% 0,98% 19%,90% 78%,50% 100%,10% 78%,2% 19%);color:#14254b;font:18px Rush;text-shadow:0 1px #fff6}
+.peakName b,.peakName small{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#content .peakRow small{font-size:13px;color:#daf4ff}
+#content .peakRow mark.clubTag{background:none;padding:0;color:#ffe476}
+#content .peakRow .peakScore{font-size:17px;text-align:right;color:#ffea9c;font-variant-numeric:tabular-nums}
+#content .peakGuide{display:block;margin:17px 4px 9px}
+.peakPath{display:grid;gap:6px;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center}
+.peakPath>div{padding:6px 0;border-radius:13px;border:1px solid #b2d6ea;background:linear-gradient(#fff,color-mix(in srgb,var(--rankInk) 14%,white));font-size:13px}
+.peakPath>div[aria-current]{outline:2px solid var(--rankInk);outline-offset:-2px;background:linear-gradient(145deg,color-mix(in srgb,var(--rankInk) 48%,#0b2a4e),#091537);color:white}
+#content .peakPath .crest{width:42px;height:39px;margin:0 auto 4px}
+#content .peakPath small{display:block;font-weight:800;font-size:11px;color:inherit;opacity:.9}
+#content .peakRules{color:#214268;text-align:left;font-size:14px;line-height:1.43;margin:12px 4px 4px}
+@media(min-width:780px){.peakPath{grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}.peakPath>div{font-size:10.5px}}
+@media(max-width:520px){
+ #content .peakRow{grid-template-columns:26px 36px minmax(0,1fr) 32px 50px;gap:7px;padding:8px 10px;min-height:61px;font-size:14px}
+ #content .peakRow small{font-size:12px}
+ #content .peakRow .peakScore{font-size:14px}
+ .peakPlace{height:27px;font-size:12px}
+ .peakPath>div{font-size:11px}
+ #content .peakSky{padding:10px 12px 15px}
+ .peakInfo{gap:10px}
+ #content .peakInfo small{font-size:12px}
+}
+@media(max-width:360px){
+ #content .peakRow{grid-template-columns:22px 28px minmax(0,1fr) 26px 47px;gap:5px;padding:8px}
+ .peakPlace{height:24px}
+ .peakPath{gap:4px}
+ .peakPath>div{font-size:10px}
+ #content .peakPath small{font-size:10px}
+}
+/* Four motion treatments share a lightweight layer behind the banner, never above the type. */
+#content .rankBand:is(.band4,.band5,.band6,.band7):after{
+ inset:-15% -22%;opacity:.82;animation:none;
+ background:linear-gradient(118deg,transparent 24%,#78d8ff3b 24.1%,transparent 32%,#87dfff46 32.1%,transparent 33%,transparent 64%,#92f3ff4d 64.1%,transparent 76%)
+}
+#content .rankBand.band5:after{background:linear-gradient(45deg,transparent 65%,#f78fff3b 65.1%,transparent 72%),linear-gradient(-57deg,transparent 31%,#cd9eff4d 31.2%,transparent 38%,#9379ff33 38.2%,transparent 58%)}
+#content .rankBand.band6:after{background:radial-gradient(ellipse 41% 105% at 40% -30%,transparent 42%,#5bffdd73 62%,transparent 85%),radial-gradient(ellipse 54% 96% at 80% 117%,#5446ed40 30%,#62ffcf61 63%,transparent 92%)}
+#content .rankBand.band7:after{background:radial-gradient(ellipse 36% 55% at 42% 98%,#ffbb594d,transparent),linear-gradient(119deg,transparent 40%,#ff977536 50%,#ffdc974d 51%,transparent 54%),linear-gradient(121deg,transparent 74%,#ff628345 74.3%,transparent 87%)}
+.crest.tier7 .crestTrace{stroke:#ffed8d}
+#content .peakSky:after,#content .roomBanner.rankBand:after{opacity:1}
+#content .roomBanner.rankBand{border-width:2px;box-shadow:inset 0 1px 0 #ffffff45,0 3px 0 #0b164aaa}
+#content .roomBanner.rankBand:before{opacity:.16}
+#home #rankBadge:has(.tier4,.tier5,.tier6,.tier7){border-color:var(--rankInk);box-shadow:0 3px 0 #011533, inset 0 0 10px color-mix(in srgb,var(--rankInk) 60%,transparent)}
+@media(max-width:368px){#overlay:is([data-page=ladder],[data-page=driveIntro]) #heading{font-size:16px;text-align:center;line-height:1.05}}
+#content .roomBanner:is(.band4,.band5,.band6,.band7)>b{border:1px solid color-mix(in srgb,var(--rankInk) 60%,white);box-shadow:inset 0 0 10px #ffffff20}
+#content :is(.roomBanner,.peakSky,.seasonCard) .skySparks{
+ position:absolute;inset:-30% 0;z-index:-1;pointer-events:none;opacity:.4;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='76' fill='%23fff'%3E%3Ccircle cx='12' cy='46' r='1.4'/%3E%3Ccircle cx='72' cy='23' r='1'/%3E%3Ccircle cx='108' cy='52' r='1.2'/%3E%3Ccircle cx='146' cy='41' r='1.4'/%3E%3Cpath d='M44 60l1 4 4 1-4 1-1 4-1-4-4-1 4-1zM177 13l1 3 3 1-3 1-1 3-1-3-3-1 3-1z'/%3E%3C/svg%3E") repeat;
+}
+@keyframes skySparkFall{0%{opacity:0;transform:translate(-2%,-15%)}44%{opacity:.7}100%{opacity:0;transform:translate(1%,16%)}}
+@keyframes skySparkRise{0%{opacity:0;transform:translate(-1%,15%)}48%{opacity:.62}100%{opacity:0;transform:translate(3%,-17%)}}
+@keyframes rankTrace{to{stroke-dashoffset:-50}}
+@keyframes rankProgress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.calmMode) .band4 .skySparks{animation:skySparkFall 4s linear infinite}
+ html:not(.calmMode) :is(.band5,.band6,.band7) .skySparks{animation:skySparkRise 3.2s ease-in-out infinite}
+ html:not(.calmMode) .crestTrace{animation:rankTrace 3.8s linear infinite}
+ html:not(.calmMode) .tier6 .crestTrace{animation-direction:reverse}
+ html:not(.calmMode) .tier7 .crestTrace{animation-duration:2.6s}
+ html:not(.calmMode) #content .peakProgress i{animation:rankProgress .75s ease-out both}
+}
+#content .peakRow:nth-child(n+6):not(.personalRank):after,#content .peakRow:nth-child(n+6):not(.personalRank) :is(.crest,.rankTrail,.crestTrace){animation:none!important}
+@media(prefers-reduced-motion:reduce){.crest,.crest .rankTrail{animation:none!important}}

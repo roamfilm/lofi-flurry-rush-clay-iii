@@ -1,0 +1,241 @@
+header .right{--control:2.6em;display:flex;align-items:center;gap:.58em}
+header .right .systemControls{position:relative;display:flex;align-items:center;gap:inherit}
+header .right .systemControls .latency{position:absolute;top:calc(100% + 8px);right:0;white-space:nowrap;font-size:clamp(11px,.8vw,14px)}
+#home header .right button{height:var(--control);margin:0}
+#home header .right .round{width:var(--control)}
+.queueActions{display:grid;gap:9px}
+:is(#overlay[data-page=events],#overlay[data-page=winter]) article{width:min(96vw,850px)}
+#overlay[data-page=invites] article{width:min(96vw,540px)}
+#overlay:is([data-page=profile],[data-page=person],[data-page=edit],[data-page=events],[data-page=ladder]) #content{touch-action:pan-x pan-y;scrollbar-width:thin}
+#content .sweep{display:flex;gap:12px;overflow-x:auto;min-width:0;scroll-snap-type:x proximity;scrollbar-color:#72aedc #d9ebfb;overscroll-behavior-inline:contain;padding:7px 5px 14px;touch-action:pan-x pan-y}
+.sweep>*{scroll-snap-align:start;flex-shrink:0}
+.refHero,.refProgress,.settingsCard,.customHead,.checkoutBox{display:flex;align-items:center;gap:16px;padding:16px;border-radius:20px}
+.refHero,.checkoutBox{background:radial-gradient(ellipse at top left,#1485db,#083778 78%);color:#fff;justify-content:center}
+.refHero .sticker{width:72px;height:72px;flex:none}
+.refHero span{display:block}.refHero b{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:clamp(16px,1.8vw,19px)}
+#content .refHero small{color:#a7f5ff;letter-spacing:2px}
+.refHero .cost,.refHero .gems{color:white;display:inline-flex}
+.codeCopy,.noteEntry{display:flex;align-items:center;gap:10px}
+#content .codeCopy input{font-size:clamp(15px,3.4vw,18px);font-weight:900;text-align:center;min-width:0;flex:1;user-select:text}
+@media(max-width:470px){#content .codeCopy{display:grid;grid-template-columns:minmax(0,1fr)}#content .codeCopy input{width:100%}}
+.refProgress{background:#d4eeff;display:grid;gap:10px}.refProgress .meter{background:#9fc6ee;height:10px}
+.fTabs,.riderTabs{display:flex;gap:5px;background:#d8ecff;padding:5px;border:1px solid #b4d9f6;border-radius:15px}
+#content .fTabs button,#content .riderSection{flex:1;min-height:40px;font-size:15px;line-height:1.15;color:#124269;border-radius:11px;padding:8px}
+#content :is(.riderTabs,.fTabs) button.hot{background:linear-gradient(#1987ea,#0048ab);color:#fff;box-shadow:inset 0 2px #58bcff,0 2px #072c7c}
+.claimPip{width:9px;height:9px;border-radius:50%;background:#f33;box-shadow:0 0 0 2px white}
+.profileShell{display:grid;gap:18px;grid-template-columns:140px minmax(0,1fr);align-items:start}
+.riderTabs{flex-direction:column;position:sticky;top:0;z-index:1}
+#content .riderSection{justify-content:flex-start;padding:12px}
+#profileTabContent{min-width:0;display:grid;gap:15px;grid-template-columns:minmax(0,1fr)}
+.riderMain{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(200px,1fr);gap:18px;align-items:start}
+.riderMain section,.riderMain aside{min-width:0;display:grid;gap:14px}
+.identityBar,.riderActions,.rankLine,.customHead{display:flex;align-items:center;gap:12px}
+.identityBar{padding:12px 5px}.identityBar>.rim,.customHead .rim{font-size:24px}
+.identityBar h3{overflow-wrap:anywhere;font-size:clamp(22px,2vw,30px);line-height:1.08}
+.identityBar small,.rankLine small,.metric small,.statRows small,.customHead small{display:block}
+.riderActions{flex-wrap:wrap;gap:8px}
+#content .riderActions .minor{font-size:15px;padding:10px 13px}
+.snowLike{display:inline-flex;min-height:40px;align-items:center;background:#def3ff;color:#075197;border:2px solid #8edaff;border-radius:30px;padding:5px 13px}
+.snowLike.liked{background:#0c589f;color:#fff}
+.rankPair,.statGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rankLine{background:#092e62;color:white;padding:14px 10px;border-radius:16px;gap:7px}
+.rankPair .rankLine+div{background:linear-gradient(120deg,#273077,#693bbc)}
+.rankLine svg,.rankLine>i,.rankLine>.crest{flex:none;width:clamp(36px,3.7vw,60px);height:auto}
+#content .rankLine small{color:#94defd;font-size:13px}
+.rankLine b{font-size:clamp(15px,1.5vw,20px)}
+.riderMain .showcaseStrip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.riderMain .showcaseStrip>div{display:grid;align-content:center;justify-items:center;width:100%;min-width:0;padding:7px;border:1px solid #90cdf6;background:white;border-radius:14px;text-align:center}
+.riderMain .showcaseStrip img{width:100%;height:90px;object-fit:contain}
+.riderMain .showcaseStrip>small{grid-column:1/-1;background:#e0f2ff;border:2px dashed #beddfb;border-radius:14px;padding:18px;text-align:center}
+.modelCove{background:radial-gradient(ellipse at 50% 90%,#94ffff 0,#2189d8 28%,#104a9a 65%,#092a59);border-radius:22px;border:2px solid #80d0ff;box-shadow:inset 0 -5px 12px #0a4a9a66;text-align:center;padding:5px 0 12px;color:white}
+#profileCanvasHost{height:clamp(220px,41vh,395px);display:flex;justify-content:center;align-items:center}
+#profileCanvasHost .profileCanvas{width:100%;height:100%;object-fit:contain}
+.modelCove b{font:22px Rush;letter-spacing:.6px;text-shadow:0 3px #003670}
+.threePhotos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.littlePhoto,.photoStage{width:100%;aspect-ratio:1;display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,#e1f3ff,#c1e4ff);border:2px dashed #87c6f5;border-radius:14px;color:#2061ae;position:relative}
+.littlePhoto b,.photoStage label{font-size:32px;cursor:pointer}
+.littlePhoto img,.photoStage img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.littlePhoto:has(img),.photoStage:has(img){border-style:solid}
+.littlePhoto.chosen,.dressShelf button.chosen{border:2px solid #057be3!important;box-shadow:0 0 0 2px white,0 0 0 4px #30cfff}
+.albumGrid{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:18px;align-items:start}
+.albumGrid>div:first-child{display:grid;grid-template-columns:3.2fr 1fr;gap:8px}.photoColumn{display:grid;gap:8px}
+.photoStage label{text-align:center}
+.photoStage label small{display:block;font-size:14px!important}
+.albumGrid section{display:grid;align-content:start;gap:9px;min-width:0}
+.photoLabel{cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.reactionBar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.reaction{border-radius:12px;padding:4px;background:#deefff;gap:6px}
+.reaction.hot{background:#a4f4ff;box-shadow:inset 0 0 0 2px #158ac1}
+.reaction .sticker{width:34px;height:34px}
+.noteList{max-height:185px;overflow:auto;display:grid;gap:6px}
+.photoNote{background:#fff;border:1px solid #c9e2fe;border-radius:10px;padding:9px;overflow-wrap:anywhere;font-size:14px}
+.noteName{color:#0060ac;margin-right:6px}.noteRemove{font-size:12px;margin-left:6px;color:#a32a51}
+#content .noteEntry input{min-width:0;flex:1;font-size:15px}
+.settingsCard{display:grid;background:white;border:1px solid #b9deff;gap:9px;overflow-wrap:anywhere}
+.settingsCard h3+small,.settingsCard b+small{font-weight:800;color:#497192}
+.settingsCard h3{margin-top:8px}
+.customHead{background:#e4f4ff}.customHead button{margin-left:auto}
+.dressShelf button,.moreGear button{position:relative;display:flex;flex-direction:column;width:110px;min-height:110px;border:1px solid #bbdffb;background:white;border-radius:14px;padding:8px 5px;line-height:1.1}
+.dressShelf .rim{font-size:18px}
+#content .dressShelf .face{width:58px;height:58px}
+#content .dressShelf .lockedPfp{opacity:.67}
+.dressShelf img,.moreGear img{width:92px;height:65px;object-fit:contain}
+.pickTitle{display:flex;justify-content:space-between;font-size:18px}
+#content .saveRider{position:sticky;bottom:0;z-index:1;margin:0 auto;min-width:215px;font-size:21px}
+.statGrid{grid-template-columns:minmax(0,1fr) minmax(0,1.22fr);gap:16px}
+.statGrid p{margin:14px 0;font-size:14px}
+.statRows{max-height:55vh;overflow-y:auto;margin-top:8px}
+.statRows>div,.statRows>.socialRow{display:flex;align-items:center;text-align:left;gap:10px;border:1px solid #b9d8f4;background:white;width:100%;padding:8px 10px;border-radius:14px;margin-bottom:6px}
+.statRows span{flex:1;overflow-wrap:anywhere}
+.statRows img{width:56px;height:66px;object-fit:contain}
+.trio,.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.metrics{grid-template-columns:1fr}
+.metric{background:#fff;border-radius:14px;text-align:center;padding:9px 4px;color:#123e76}
+.metric strong{font-size:clamp(18px,1.6vw,24px);font-weight:1000}
+#content .metric small{color:#375d86;font-size:13px}
+#content .storyDeck{gap:18px;padding:12px 8px 18px}
+#content .postcard{background:linear-gradient(#118ae5,#091c58);display:flex;flex-direction:column;width:min(224px,68vw);color:white;border-radius:19px;border:3px solid #94eaff;box-shadow:0 3px 0 #074795,0 6px 12px #0a395622;position:relative;overflow:hidden;align-items:stretch;gap:0;text-align:left}
+.cardScene{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.76;mask-image:linear-gradient(#000 10%,#0007 48%,transparent 75%)}
+#content .postcard.rareCard{border-color:#ffda6e;box-shadow:0 0 12px #ffc333,0 3px 0 #895318}
+.postcard .cardHead{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;position:relative;text-shadow:0 2px 4px #001944;background:linear-gradient(#062357ce,transparent)}
+.postcard .cardHead b{font:26px Rush}
+.cardStage{display:grid;height:175px;place-items:center;position:relative}
+.cardStage img{width:100%;height:175px;object-fit:contain;filter:drop-shadow(0 6px 8px #06236199)}
+.cardStage>svg{width:105px}
+.cardInk{display:grid;gap:5px;position:relative;padding:12px;background:linear-gradient(transparent,#031d4f)}
+.cardInk>b{font:21px Rush;color:#ffe36a}
+#content .cardInk small{color:#cdf6ff}
+#content .seasonCard{width:min(270px,76vw);background:linear-gradient(#0252aa66,#061945 74%),var(--map) center/cover}
+.seasonCard .rankLine{padding:4px;background:transparent}
+
+#overlay:is([data-page=profile],[data-page=person],[data-page=edit],[data-page=events],[data-page=ladder]) #content{grid-auto-rows:max-content;align-content:start}
+.editPhoto{min-width:0;display:grid;gap:6px;grid-template-columns:minmax(0,1fr)}
+.editPhoto .uploadRow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+#content .uploadRow button{min-height:44px;flex:0 0 auto}
+#content .uploadRow button:disabled{cursor:default;background:#dce9f5;color:#425d79;box-shadow:none}
+#content .uploadRow .changeClock{margin:0;font-size:14px}
+#content .dressShelf button.portrait:not(.chosen){background:white;box-shadow:none}
+#content .dressShelf button.portrait.chosen{border-color:#028ae1;background:#deffff}
+#content .dressShelf .lockedPfp{opacity:.55}
+#content .dressShelf .frameOpt{background:linear-gradient(#103985,#082662);color:white}
+#content .frameOpt small{color:white}
+#content .statRows button.socialRow{white-space:normal;overflow:visible;max-width:100%}
+#content .statRows .socialRow :is(span,small){font-size:15px;display:block;color:#194779}
+.frost{border-radius:21px;box-shadow:0 4px #031840,inset 0 1px #c2f1ff;background:radial-gradient(ellipse at 75% 0,#167b92,transparent 58%),linear-gradient(120deg,#072962,#17154c);padding:16px;color:#fff;overflow:hidden;position:relative;isolation:isolate}
+.frost:before{position:absolute;content:'';inset:-40px 0 0;z-index:-1;background:radial-gradient(circle,#fff 1px,transparent 2px) 0 0/54px 48px,radial-gradient(circle,#fff 1px,transparent 2px) 12px 14px/79px 90px;opacity:.4;animation:driftDown 6s linear infinite}
+@keyframes driftDown{to{translate:0 42px}}
+.festTitle,.cast,.chestBtns{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.festTitle h3{font:clamp(20px,3vw,34px)/1 Rush;letter-spacing:.4px;text-shadow:0 3px #002760;padding-top:4px}
+.festTitle .gems,.chestBtns .gems{display:inline-flex;gap:3px;background:#371578;color:white;border:1px solid #cdabff;padding:3px 10px;border-radius:24px;font-family:Nun;font-weight:1000;font-size:16px;line-height:1.3;letter-spacing:0;text-shadow:none}
+.cast{margin:10px auto 6px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.castCard{--cast:#00674e;--polar:#60f8c7;position:relative;display:grid;text-align:center;gap:5px;grid-template-columns:minmax(0,1fr);background:radial-gradient(ellipse at 50% 43%,var(--polar),var(--cast) 67%);border:2px solid var(--polar);border-radius:17px;overflow:hidden;box-shadow:inset 0 0 24px #00134288;padding:9px 4px 5px}
+.castCard.tone1{--cast:#39258c;--polar:#b29cff}
+.castCard.tone2{--cast:#a31836;--polar:#ffc066}
+.ribbonX{font-weight:1000;letter-spacing:.06em;text-transform:uppercase;font-size:12px;border:1px solid #ffe2a4;background:linear-gradient(#b72b32,#7e0f28);padding:3px 8px;justify-self:center;border-radius:12px;color:#ffeeb6}
+.castMember{height:clamp(115px,21vh,200px);width:100%;filter:drop-shadow(0 5px 5px #04225277)}
+#content .castMember img.merch{width:100%;height:100%;border-radius:0;object-fit:contain;background:none;box-shadow:none}
+.castCard>b{font:clamp(17px,1.65vw,24px) Rush;text-shadow:0 2px #09255d}
+.castCard>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:4px 2px;gap:3px;background:#040f39a6;border-radius:10px;align-items:start}
+.eventArt{position:relative;display:grid;justify-items:center;gap:3px}
+.eventArt strong{position:absolute;right:4px;top:3px;background:#00674e;color:white;border-radius:50%;padding:2px}
+#content .eventArt img{width:100%;height:38px;object-fit:contain}
+#content .eventArt .rim{font-size:12px}
+#content .castCard .eventArt small{color:#fff;font-size:12px;line-height:1.08;overflow-wrap:anywhere}
+.boxRail{mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);overflow:hidden;position:relative}
+.boxRail>div{display:flex;align-items:center;width:max-content;animation:sled 21s linear infinite;padding:16px 0 9px}
+@keyframes sled{from{transform:translateX(-50%)}to{transform:none}}
+.present{display:inline-grid;place-items:center;position:relative;width:45px;height:39px;margin:0 14px;background:linear-gradient(100deg,#f42a54,#ab103b);border-radius:4px;box-shadow:inset 0 10px #4406265e,0 4px #07183b7a}
+.present.shade1{background:linear-gradient(130deg,#06cea5,#006f71)}.present.shade2{background:linear-gradient(145deg,#c66dfb,#551cb3)}.present.shade3{background:linear-gradient(145deg,#38c8ff,#1044ae)}
+.present:before{content:'';position:absolute;inset:-2px -3px auto;background:inherit;height:9px;border-radius:3px;border-top:2px solid #fff7}
+.present:after{content:'';position:absolute;inset:-2px 39% 0;background:linear-gradient(90deg,#ffb727,#fff195,#ffb727)}
+.present i:before,.present i:after{content:'';position:absolute;bottom:98%;left:46%;border:4px solid #ffe787;width:11px;height:6px;transform:rotate(-25deg);border-radius:12px}
+.present i:after{left:auto;right:46%;transform:rotate(25deg)}
+.present b{font:24px Rush;display:grid;place-items:center;z-index:1;width:27px;height:27px;color:white;background:#0b2863;border:2px solid #ffec84;border-radius:50%;padding-top:2px}
+.chestBtns{justify-content:center;margin:6px 0 0}
+#content .chestBtns .main{font-size:clamp(17px,2vw,23px);width:min(47%,246px);min-width:0;padding:10px 4px;gap:10px;margin:0}
+#content .chestBtns .ten{background:linear-gradient(#fffbc2,#ffcf45 55%,#ff9300)}
+#content .odds{font-size:14px;line-height:1.4;color:#274476}
+#content .moreGear button{flex:1;min-width:97px}
+#content .moreGear img{height:54px}
+.checkoutBox{padding:30px 10px}
+.winterShow{isolation:isolate;background:radial-gradient(ellipse,#086b89,#041536ed 66%)!important}
+.aurora{position:absolute;inset:-80%;background:repeating-conic-gradient(from 20deg,#8affff26 0 9deg,transparent 10deg 23deg);z-index:-1}
+.openingBox{position:absolute;animation:crack .84s ease-in both}
+@keyframes crack{0%{transform:scale(.1) rotate(-25deg)}45%{transform:scale(4) rotate(12deg)}85%{transform:scale(3) rotate(-10deg);filter:brightness(1.4)}100%{transform:scale(7);filter:brightness(5);opacity:0;visibility:hidden}}
+.unwrapped{width:min(92vw,920px);display:grid;justify-items:center;text-align:center;gap:16px;max-height:94dvh;overflow:auto;padding:10px;animation:unfold .38s .8s both}
+.unwrapped h2{color:#fff9c7;font-size:clamp(28px,5vw,52px)}
+.newGear{display:grid;gap:12px;grid-template-columns:repeat(5,minmax(0,1fr));width:100%}
+.newGear.single{width:min(345px,78vw);grid-template-columns:1fr}
+.newGear>div{display:grid;place-items:center;gap:8px;background:linear-gradient(#168bb7,#09285c);border-radius:18px;border:2px solid #8bfafa;padding:10px 6px;font-size:17px;line-height:1.08;box-shadow:inset 0 0 12px #71cbde66;animation:unfold .5s calc(.85s + var(--n)*.073s) both}
+.newGear>div small{color:#fff486;font-size:12px}
+.newGear img{width:100%;height:min(19vh,150px);object-fit:contain}
+.newGear.single img{height:40vh}
+@keyframes unfold{0%{opacity:0;transform:scale(.34) rotateY(70deg)}70%{transform:scale(1.05)}100%{opacity:1;transform:none}}
+.winterFlake{position:absolute;font-style:normal;color:#fff5ac;pointer-events:none;animation:flyOut 1.5s .69s both}
+@keyframes flyOut{from{transform:scale(.3);opacity:0}15%{opacity:1}to{transform:translate(var(--x),var(--y)) rotate(190deg);opacity:0}}
+.winterShow.quiet *{animation:none!important}.winterShow.quiet .openingBox{display:none}
+@media(max-width:840px){
+ .profileShell{grid-template-columns:minmax(0,1fr);gap:12px}
+ .riderTabs{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;position:relative;top:auto}
+ #content .riderSection{justify-content:center;min-height:36px;padding:7px 3px;font-size:14px}
+ .riderMain{gap:10px}.statGrid{gap:12px}.rankPair{gap:6px}
+ .cast{gap:6px}.frost{padding:10px}.castCard>b{font-size:16px}.castCard{border-radius:12px}
+}
+@media(max-width:650px){
+ #home header .right{--control:clamp(26px,7.4vw,38px);gap:.28em}
+ #home header .right .systemControls .latency{top:calc(100% + 7px);font-size:10px}
+ #overlay{padding:6px}
+ #overlay .cap{padding:10px}.cap h2{font-size:clamp(20px,5.5vw,28px)}
+ .riderMain,.statGrid,.albumGrid{grid-template-columns:minmax(0,1fr)}
+ .riderMain section{gap:9px}.riderMain aside{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:9px}
+ .identityBar{padding:3px 0}.identityBar>.rim,.customHead .rim{font-size:18px}
+ .threePhotos{grid-template-columns:1fr;gap:5px}
+ #profileCanvasHost{height:clamp(178px,48vw,290px)}
+ .rankLine{padding:10px 6px;gap:4px;line-height:1.16}
+ .rankLine svg{width:34px}.rankLine b{font-size:14px}
+ #content .rankLine small{font-size:12px}
+ .metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .metric strong{font-size:16px}
+ .statRows{max-height:none}
+ .photoStage{align-self:start}.photoColumn{align-self:start}
+ .customHead{padding:10px;gap:8px}
+ .customHead small{font-size:12px!important}
+ #content .fTabs button{font-size:13px;padding:6px 3px}
+ .cast{display:flex;overflow:auto;scroll-snap-type:x mandatory;scrollbar-width:thin}
+ .castCard{flex:0 0 min(72vw,236px);scroll-snap-align:center}
+ .castMember{height:155px}
+ .castCard>b{font-size:20px}
+ #content .chestBtns .main{font-size:16px;gap:3px;flex-wrap:wrap}
+ .chestBtns .gems{padding:3px 6px;font-size:13px}
+ .frost{border-radius:14px;padding:9px}
+ .newGear{grid-template-columns:repeat(2,1fr);gap:6px}
+ .newGear>div{font-size:14px;padding:6px;gap:4px}
+ .newGear:not(.single) img{height:8dvh}
+ .refHero{gap:7px;padding:12px}.refHero .sticker{width:52px;height:52px}
+ .refHero b{font-size:14px;gap:3px}
+}
+@media(max-width:370px){
+ #home header .right{gap:2px;font-size:10px}
+ #home header #wallet,#home header #diamondWallet{padding:2px 4px}
+ .fTabs{padding:2px;gap:2px}
+}
+@media(max-height:530px) and (orientation:landscape){
+ #home header .right{--control:30px;font-size:12px}
+ #home header .right .systemControls .latency{top:calc(100% + 4px);font-size:10px}
+ .newGear img{height:11dvh}
+ .unwrapped{gap:6px}
+}
+@media(prefers-reduced-motion:reduce){.frost:before,.boxRail>div,.winterShow *{animation:none!important}.winterShow .openingBox{display:none}}
+
+#content .cardInk .metric small{color:#365884}
+#content .memories:has(:only-child.postcard){justify-content:center}
+#content .seasonCard .cardStage>svg{width:110px;height:110px}
+#content .seasonCard .cardStage>.rankCrest{font-size:64px}
+#content .sweep button:focus-visible{outline-color:#0274d1}
+#content .riderMain .rankLine small{display:block}
+#content .castMember img{filter:drop-shadow(0 4px 3px #06163f55)}
+#content .castCard .eventArt:has(.rim){min-width:0}
+@keyframes botArrive{from{opacity:0;transform:translateY(6px) scale(.9)}to{opacity:1;transform:none}}
+.slot.gather{animation:botArrive .21s ease-out both}
+@media(max-width:365px){#home header .right{gap:2px}#profile #name{max-width:4.25em}}
+@media(prefers-reduced-motion:reduce){.slot.gather{animation:none}}

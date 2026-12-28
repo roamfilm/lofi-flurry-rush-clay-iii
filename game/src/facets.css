@@ -1,0 +1,217 @@
+/* Faceted backdrop for high-rank lobbies. */
+#overlay[data-page=queue] #content{position:relative;isolation:isolate}
+#overlay[data-page=queue]:is([data-tier="4"],[data-tier="5"],[data-tier="6"],[data-tier="7"]) #content::before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.08;
+ background:linear-gradient(119deg,transparent 14%,var(--metal) 14.2%,transparent 26% 74%,var(--metal) 74.2%,transparent 92%),
+ linear-gradient(61deg,transparent 53%,var(--metal) 53.2%,transparent 81%);
+}
+#content .dressShelf .shelfTier:is(.Voltage,.Inferno,.Eclipse){background:#0b2253}
+body i.rim.outfitRing:not(.flowRing){filter:none;box-shadow:none}
+body i.rim.outfitRing:not(.flowRing):before{animation:none}
+#lineup .lineCard.prismItem{
+ background:linear-gradient(115deg,#061b38,var(--tint) 19%,#e2f6ff 34%,var(--tint) 51%,#071432 70%,var(--tint));
+ background-size:208% 100%;
+}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.calmMode) #lineup .lineCard.prismItem .lineLabel b i{
+  display:inline-block;animation:cutGem 4.2s ease-in-out calc(var(--n)*-.65s) infinite
+ }
+}
+/* Identical palette on the host's and guests' screens. The pass uses
+   the sender's tier instead. Each palette has a dark readable ink. */
+:is(#overlay[data-page=queue],#invitations .racePass,#lobbyDock,#tags .riderCam[data-tier],#overlay[data-page=chat] article[data-peer]){
+ --metal:#83deff;--glint:#e0fbff;--body:#10538e;--abyss:#051b44;
+ --edge:color-mix(in srgb,var(--metal) 53%,var(--body));
+ --muted:color-mix(in srgb,var(--glint) 82%,var(--metal));
+ --rimLine:color-mix(in srgb,var(--metal) 45%,transparent);
+ --shell:linear-gradient(155deg,var(--body),var(--abyss) 88%);
+ --keys:linear-gradient(180deg,#ffffff16,transparent 57%),var(--shell);
+ --press:linear-gradient(164deg,var(--glint),var(--metal) 65%,color-mix(in srgb,var(--metal) 71%,var(--body)));
+ --inset:inset 0 1px #ffffff33,0 3px 0 #020a2299;
+}
+:is(#overlay[data-page=queue],#invitations .racePass,#lobbyDock,#tags .riderCam[data-tier],#overlay[data-page=chat] article[data-peer])[data-tier="1"]{--metal:#ffa66a;--glint:#ffe3c6;--body:#934321;--abyss:#2f1222}
+:is(#overlay[data-page=queue],#invitations .racePass,#lobbyDock,#tags .riderCam[data-tier],#overlay[data-page=chat] article[data-peer])[data-tier="2"]{--metal:#b8daff;--glint:#f2fbff;--body:#52688d;--abyss:#141b35}
+:is(#overlay[data-page=queue],#invitations .racePass,#lobbyDock,#tags .riderCam[data-tier],#overlay[data-page=chat] article[data-peer])[data-tier="3"]{--metal:#ffcd42;--glint:#fff3b0;--body:#865009;--abyss:#2a1534}
+:is(#overlay[data-page=queue],#invitations .racePass,#lobbyDock,#tags .riderCam[data-tier],#overlay[data-page=chat] article[data-peer])[data-tier="4"]{--metal:#48baff;--glint:#b8f9ff;--body:#113db0;--abyss:#050f43}
+:is(#overlay[data-page=queue],#invitations .racePass,#lobbyDock,#tags .riderCam[data-tier],#overlay[data-page=chat] article[data-peer])[data-tier="5"]{--metal:#ce94ff;--glint:#ffdbff;--body:#6329b2;--abyss:#1c0a46}
+:is(#overlay[data-page=queue],#invitations .racePass,#lobbyDock,#tags .riderCam[data-tier],#overlay[data-page=chat] article[data-peer])[data-tier="6"]{--metal:#36f4ce;--glint:#ceffea;--body:#00696e;--abyss:#100e47}
+:is(#overlay[data-page=queue],#invitations .racePass,#lobbyDock,#tags .riderCam[data-tier],#overlay[data-page=chat] article[data-peer])[data-tier="7"]{--metal:#ff7799;--glint:#ffedaf;--body:#a61752;--abyss:#260936}
+#overlay[data-page=queue] article,#invitations .racePass{
+ background:var(--abyss);border:2px solid var(--metal);color:#fff;
+ box-shadow:0 6px 0 #020d2c,0 20px 50px #02071eb0,inset 0 1px #ffffff50;
+}
+#overlay[data-page=queue] .cap{
+ background:linear-gradient(115deg,transparent 25%,#fff1 25% 26%,transparent 26% 27%,#ffffff09 27% 35%,transparent 35% 78%,#fff1 78% 80%,transparent 80%),linear-gradient(115deg,var(--abyss),var(--body) 55%,var(--abyss));
+ border-bottom:1px solid var(--edge);box-shadow:inset 0 2px #fff2;
+}
+#overlay[data-page=queue] .cap h2{color:white;letter-spacing:.025em;text-shadow:0 3px var(--abyss)}
+#overlay[data-page=queue] #content{
+ color:#fff;
+ background:radial-gradient(ellipse at 88% 0%,var(--body),transparent 64%),
+    linear-gradient(154deg,var(--body),var(--abyss) 48%,color-mix(in srgb,var(--body) 67%,var(--abyss)));
+ scrollbar-color:var(--edge) var(--abyss);
+}
+#overlay[data-page=queue] #content :is(.sub,#voiceInfo,.roomBar small,.pals small){color:var(--muted);line-height:1.35}
+#overlay[data-page=queue] #content .roomBanner{
+ border-color:var(--edge);background:linear-gradient(110deg,var(--abyss),var(--body) 62%,var(--abyss));isolation:isolate;
+}
+#overlay[data-page=queue] #content .roomBanner>b{color:var(--glint);background:var(--abyss);border:1px solid var(--edge)}
+#overlay[data-page=queue] #content .roomBanner small{color:var(--muted)}
+#overlay[data-page=queue] #content .roomBanner>.mistEdge{display:none}
+#overlay[data-page=queue] #content .raceGrid .slot>:is(.rim,.empty,.cpuWheel){justify-self:center;margin:0 0 3px}
+#overlay[data-page=queue] #content .raceGrid .slot>b{color:white;text-shadow:0 1px var(--abyss);font-weight:950}
+#overlay[data-page=queue] #content .raceGrid .mySlot>b{color:var(--glint)}
+#overlay[data-page=queue] #content .slots .empty{
+ background:radial-gradient(ellipse at 50% 80%,var(--body),var(--abyss));
+ border:2px dashed var(--rimLine);color:var(--metal);box-shadow:inset 0 -3px 8px #0003;
+}
+@media(orientation:landscape) and (max-height:520px){
+ #overlay[data-page=queue] #content:has(.roomComms)>:is(.rosterSide,.actionSide){
+  display:flex;flex-direction:column;align-items:stretch;gap:6px;min-width:0;grid-column:auto
+ }
+ #overlay[data-page=queue] #content:has(.roomComms) #queuePals{max-height:94px;overflow:auto;overscroll-behavior:contain}
+ #overlay[data-page=queue] #content .roomComms{gap:5px;padding:7px}
+ #overlay[data-page=queue] #content #roomLog{max-height:44px}
+ #overlay[data-page=queue] #content .roomComms button{padding:6px 7px}
+ #overlay[data-page=queue] #content .roomComms #lobbyText{height:38px;padding:6px 8px}
+ #overlay[data-page=queue] #content .rosterSide .sub{margin:0;line-height:1.2}
+ #overlay[data-page=queue] #content .rosterSide .raceGrid{margin:1px 0 0}
+}
+@media(max-width:360px){
+ #overlay[data-page=queue] .cap #heading{font-size:17px}
+ #overlay[data-page=queue] .cap .backHome{padding-inline:9px}
+}
+#overlay[data-page=queue] #content .raceGrid .slot>:is(.openRank,.botRank){
+ background:linear-gradient(150deg,#ffffff0b,#03091e35),var(--abyss);
+ color:var(--muted);border:1px dashed var(--rimLine);box-shadow:inset 0 1px 0 #ffffff16;
+}
+#overlay[data-page=queue] #content .raceGrid .slot>.botRank{background:var(--shell);border-style:solid}
+#overlay[data-page=queue] #content .raceGrid .slot:first-child>.hostBadge{
+ background:var(--press);border-color:var(--glint);color:var(--abyss);box-shadow:0 2px var(--abyss);text-shadow:none
+}
+#overlay[data-page=queue] #content .raceGrid .slot:first-child>.rim{outline:none;box-shadow:0 0 0 2px var(--abyss),0 0 0 4px var(--metal)}
+#overlay[data-page=queue] #content .roomComms,#overlay[data-page=queue] #content .roomBar{
+ color:white;background:linear-gradient(126deg,color-mix(in srgb,var(--body) 40%,var(--abyss)),var(--abyss));
+ border:1px solid var(--rimLine);box-shadow:var(--inset);
+}
+#overlay[data-page=queue] #content .roomComms b{color:var(--glint)}
+#overlay[data-page=queue] #content #lobbyText{
+ background:color-mix(in srgb,var(--abyss) 70%,#03091e);
+ border:1px solid var(--rimLine);border-radius:13px;box-shadow:inset 0 2px 4px #03091f59;
+ color:white;caret-color:var(--metal);
+}
+#overlay[data-page=queue] #lobbyText::placeholder{color:var(--muted);opacity:.75}
+#overlay[data-page=queue] #roomLog>div,#overlay[data-page=queue] #content .pals .rider{
+ background:linear-gradient(105deg,var(--abyss),color-mix(in srgb,var(--body) 62%,var(--abyss)));
+ color:#fff;border:1px solid var(--rimLine)
+}
+#overlay[data-page=queue] #content .pals{background:none;box-shadow:none}
+#overlay[data-page=queue] #content .pals .rider>div{color:white}
+#overlay[data-page=queue] #content #lobbyTray{background:var(--shell);border-color:var(--edge)}
+#overlay[data-page=queue] #content #lobbyTray .stBtn{background:var(--abyss);border:1px solid var(--rimLine)}
+#overlay[data-page=queue] #queueClock{background:var(--shell);border-color:var(--edge)}
+#overlay[data-page=queue] #queueClock:not(.fastCut):not(.closing){--pulseColor:var(--glint);--trackBase:var(--edge)}
+#overlay[data-page=queue] .cap button,
+#overlay[data-page=queue] #content button:not(.stBtn),#invitations .racePass .buttons button{
+ background:var(--keys);color:#fff;border:1px solid var(--edge);box-shadow:var(--inset);text-shadow:0 1px var(--abyss);
+ font-weight:950;transition:filter .18s ease,box-shadow .18s ease;
+}
+#overlay[data-page=queue] .cap button:is(.round,#minimizeLobby){color:var(--glint);background:var(--keys);box-shadow:var(--inset);border-color:var(--edge)}
+#overlay[data-page=queue] #content .roomComms button[aria-pressed=true],
+#overlay[data-page=queue] #content button[data-a=sayLobby],
+#overlay[data-page=queue] #content .queueActions .main:not(.needsRider),#invitations .racePass .buttons .main{
+ color:var(--abyss);text-shadow:none;background:var(--press);
+ border:1px solid var(--glint);box-shadow:inset 0 2px 0 #ffffff57,0 3px var(--edge),0 5px 0 var(--abyss);
+}
+#overlay[data-page=queue] #content .raceGrid .slot button.seatEdit.subtract{
+ border-color:#ffb5cc85;background:linear-gradient(#7a284e,#471831);color:#ffdfec
+}
+#overlay[data-page=queue] #content .queueActions button{
+ display:flex;align-items:center;justify-content:center;gap:.4em;letter-spacing:.025em;
+ border-radius:17px;min-height:48px;position:relative;overflow:hidden;isolation:isolate;
+ font:clamp(22px,3.2vh,29px)/1.05 Rush,system-ui;min-width:0
+}
+#overlay[data-page=queue] #content .queueActions button:is(.needsRider,:disabled){background:var(--abyss);color:var(--muted)}
+#overlay[data-page=queue] #content .queueActions button svg{width:.84em;height:.84em;fill:currentColor}
+#overlay[data-page=queue] #content .queueActions button[data-a=stopStart]{color:#fff;border:2px solid var(--metal);background:var(--shell)}
+.stopMark{display:block;width:.56em;height:.56em;border-radius:3px;background:var(--glint)}
+#overlay[data-page=queue] #content .roomComms button:disabled,#overlay[data-page=queue] #content .pals button:disabled{opacity:.64}
+#overlay[data-page=queue] :is(button,input):focus-visible,#invitations .buttons button:focus-visible{outline:3px solid var(--glint);outline-offset:2px}
+#overlay[data-page=queue] button:active:not(:disabled),#invitations .racePass .buttons button:active{filter:brightness(.89);box-shadow:inset 0 2px 4px #0003;transform:translateY(2px)}
+@media(hover:hover){
+ #overlay[data-page=queue] button:hover:not(:disabled),#invitations .buttons button:hover{filter:brightness(1.14)}
+}
+@media(max-height:500px){
+ #overlay[data-page=queue] #content .queueActions button{min-height:40px;font-size:21px}
+}
+#lobbyDock[data-tier]:before{background:linear-gradient(100deg,var(--metal),var(--glint),var(--metal))}
+#lobbyDock[data-tier]:after{background:var(--shell)}
+#lobbyDock[data-tier] #openLobby{color:var(--glint)}
+/* High ranks carry the same animated band onto the invitation. */
+#invitations .racePass .passBody{
+ background:radial-gradient(ellipse at 100% 110%,var(--body),transparent 70%),var(--abyss);
+}
+#invitations .racePass .passArt{
+ background:radial-gradient(ellipse at 50% 115%,var(--metal),var(--body) 54%,var(--abyss));
+ color:var(--metal)
+}
+#invitations .passArt>svg{color:var(--metal)}
+#invitations .passArt>svg path:last-child{fill:var(--abyss)}
+#invitations .passArt>svg path:nth-child(3){fill:var(--body)}
+#invitations .passPortrait{
+ background:var(--abyss);box-shadow:0 0 0 3px var(--abyss),0 0 0 5px var(--metal),0 5px 13px #0007
+}
+#invitations .passBody h2{text-shadow:0 3px var(--body)}
+#invitations .passBody p{color:var(--muted)}
+#invitations .passBody>span{color:var(--glint)}
+#invitations .passRule{background:linear-gradient(90deg,transparent,var(--metal),transparent)}
+.orbitLines{
+ pointer-events:none;position:absolute;inset:-13px;border-radius:50%;
+ border:2px dashed var(--metal);border-top:2px solid var(--glint);border-bottom:2px solid var(--glint);
+}
+#invitations .passArt small{position:relative;z-index:2;background:var(--abyss);border-color:var(--rimLine)}
+:is(#overlay[data-page=queue],#invitations .racePass):is([data-tier="4"],[data-tier="5"],[data-tier="6"],[data-tier="7"]){
+ --keys:linear-gradient(170deg,#ffffff19,transparent 58%),linear-gradient(128deg,var(--body),var(--abyss) 79%);
+}
+@keyframes cutGem{0%,64%{transform:scale(1)}76%{transform:scale(1.22) rotateY(180deg)}90%,100%{transform:scale(1) rotateY(360deg)}}
+@keyframes orbitTurn{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.calmMode) #invitations .racePass .orbitLines{animation:orbitTurn 8s linear infinite}
+ html:not(.calmMode) #invitations .racePass:is(.tier4,.tier5,.tier6,.tier7) .passRule{height:2px}
+}
+
+/* Follow the current view, not the viewer. CPU camera keeps the race broadcast skin. */
+#tags .riderCam[data-tier]{
+ border-color:var(--metal);background:linear-gradient(118deg,#ffffff13 22%,transparent 22.5%),var(--shell);
+ box-shadow:var(--inset),0 5px 14px #03102e48;
+}
+#tags .riderCam[data-tier]::before{background:var(--metal)}
+#tags .riderCam[data-tier] small{color:var(--glint);gap:.55em}
+#tags .riderCam[data-tier] .crest{width:1.95em;height:1.8em;flex:none}
+#hud #viewNotice>span,#hud #tip>span,#tags .riderCam strong,#tags .nameplate,#lineup .lineCard footer span,#reviewBar>strong{color:#fff}
+:is(#tags,#lineup,#reviewBar,#tip,#viewNotice) mark.clubTag{background:transparent;color:#ffe24a}
+#overlay[data-page=chat] article[data-peer]{
+ border-color:var(--metal);background:var(--shell);box-shadow:var(--inset),0 18px 45px #030c28aa;
+}
+#overlay[data-page=chat] article[data-peer] .cap{
+ background:linear-gradient(118deg,#ffffff0d 22%,transparent 22.25%),var(--shell);
+ border-bottom:1px solid var(--rimLine);color:#fff
+}
+#overlay[data-page=chat] article[data-peer] #heading{min-width:0;padding-block:2px;line-height:1;overflow:visible}
+.peerRank{display:flex;gap:.32em;align-items:center;justify-content:center}
+.peerRank .crest{flex:none;width:1.38em;height:1.35em}
+.peerRank>span{min-width:0;text-align:left}
+.peerRank strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:white;font-weight:400;font-size:.85em}
+#heading .peerRank small{display:block;font:1000 11px/1.3 Nun,sans-serif;text-transform:uppercase;letter-spacing:.065em;color:var(--glint);margin:2px 0 0}
+#overlay[data-page=chat] article[data-peer] #content{background:transparent}
+#overlay[data-page=chat] article[data-peer] #content>small{color:var(--muted)}
+#overlay[data-page=chat] article[data-peer] :is(#messages,#chatInput){
+ background:color-mix(in srgb,var(--abyss) 85%,black);border:1px solid var(--rimLine);color:#fff
+}
+#overlay[data-page=chat] article[data-peer] #chatInput::placeholder{color:var(--muted)}
+#overlay[data-page=chat] article[data-peer] :is(.cap button,.talkSwitch button,.buttons button.minor){
+ color:var(--glint);background:var(--keys);border-color:var(--rimLine);box-shadow:var(--inset)
+}
+#overlay[data-page=chat] article[data-peer] :is(.talkSwitch button.selected,button[data-a=send]){
+ background:var(--press);color:#071635;text-shadow:none;border-color:var(--glint);box-shadow:var(--inset)
+}

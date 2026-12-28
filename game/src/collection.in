@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lofi Flurry Rush • Collection</title>
+<style>
+@font-face{font-family:N;src:url(@@font@@)}@font-face{font-family:R;src:url(@@title@@)}
+*{box-sizing:border-box}body{margin:0;background:#071b42;color:#f6fcff;font:800 16px/1.3 N,sans-serif}
+header,main,aside,nav,footer{display:flex;align-items:center;gap:12px}
+header,main{width:min(96vw,1500px);margin:auto}
+header{height:11dvh;min-height:66px;justify-content:space-between}
+h1,h2{font:normal clamp(24px,2.6vw,47px)/1 R,sans-serif;margin:0;letter-spacing:.01em;text-shadow:0 3px 0 #012257;padding-top:.16em}
+h1 span,small{color:#85dfff}small{letter-spacing:.06em;text-transform:uppercase}
+main{height:86dvh;gap:24px;align-items:stretch}
+section,article{flex:1 1 50%;min-width:0;min-height:0;border-radius:26px;display:flex;flex-direction:column;gap:14px}
+section{background:radial-gradient(ellipse at 45% 43%,#f5ffff,#8fd1ff 62%,#4c90dc);position:relative;overflow:hidden;border:2px solid #92dcff}
+#studio{flex:1;position:relative;min-height:0}
+#mainView{cursor:grab;inset:0;position:absolute;width:100%;height:100%;object-fit:contain;touch-action:none}
+#mainView:active{cursor:grabbing}
+aside,footer{padding:12px 20px;background:linear-gradient(#09408a,#062960);flex-wrap:wrap;justify-content:space-between}
+aside{background:none;position:absolute;z-index:2;pointer-events:none}
+aside>*{pointer-events:auto}
+#caption{flex:1}
+h2{font-size:clamp(21px,2vw,34px)}
+button{font:inherit;color:inherit;background:#153c78;padding:.7em 1em;border-radius:13px;border:1px solid #2a5590;cursor:pointer;transition:120ms}
+button:hover{filter:brightness(1.18)}
+button.on{color:#122753;background:linear-gradient(#ffef72,#ffac18);border-color:#ffcb46;box-shadow:0 3px 0 #af5506}
+nav>button{flex:1}
+section button{font-size:14px;border-color:#81c0ff}
+#grid{overflow:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:0 8px 7px 0;scrollbar-color:#3781da transparent}
+#grid button{padding:6px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:5px;background:linear-gradient(#27599b,#102f65);font-size:clamp(12px,1.05vw,17px);justify-content:space-between}
+#grid button.on{box-shadow:inset 0 0 0 2px #ffde61;background:linear-gradient(#ffed90,#ffad20)}
+#grid button.on small{color:#673c04}
+img{display:block;width:100%;height:clamp(77px,9vw,145px);object-fit:contain}
+#grid small{font-size:.72em}
+#kit{font-size:.87em;color:#b7eaff}
+#off{color:#a4dbff;background:#0b2858}
+@media(max-width:1000px){#grid{grid-template-columns:repeat(3,minmax(0,1fr))}main{gap:12px}footer{padding:10px}nav,aside{gap:6px}nav>button{padding:.6em .4em}}
+@media(max-aspect-ratio:1/1){header{height:7dvh;min-height:45px}header>small{display:none}main{flex-direction:column;height:91dvh}section{flex:1 1 56%}article{flex:1 1 44%;gap:6px}#grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}#grid button{font-size:11px}img{height:56px}aside{padding:6px;gap:3px;max-width:78px}button,section button{font-size:12px;padding:7px}h2{font-size:19px}#kit{font-size:11px}footer{gap:5px}#caption{min-width:45%}#grid{padding-right:0}}
+</style><body>
+<header><h1>Lofi <span>Flurry Rush</span></h1><small>3D riders · 3D gear &nbsp; / &nbsp; RoamFIlm</small></header>
+<main><section>
+<aside><button id="play">Pause 360°</button><button id="focus">Close-up</button></aside>
+<div id="studio"><canvas id="mainView" width="880" height="1100" aria-label="Interactive Lofi outfit and gear preview"></canvas></div>
+<footer><div id="caption"><h2 id="title"></h2><div id="kit"></div></div><button id="off">No scarf</button><button id="reset">Reset</button></footer>
+</section><article><nav></nav><div id="grid"></div></article></main>
+<canvas hidden id="gl"></canvas>
+<script>@@three@@</script><script>
+@@core@@
+@@world@@
+const thumbs=@@thumbs@@,stage=mountain(),get=id=>document.getElementById(id),canvas=get('mainView'),grid=get('grid'),nav=document.querySelector('nav');
+let kit=[0,1,10],hide=true,category=2,angle=.37,focus='full',running=!matchMedia('(prefers-reduced-motion:reduce)').matches,drag=null,time=0,last=0,dirty=true;
+const labels=['Boards','Scarves','Outfits'],zooms=['board','scarf','portrait'];
+function refresh(reset=false){
+  let all=Core.gear.map((g,id)=>({g,id})).filter(x=>x.g[1]===category);
+  if(reset){
+    nav.innerHTML=[2,0,1].map(i=>'<button data-kind="'+i+'" class="'+(category===i?'on':'')+'">'+labels[i]+'</button>').join('');
+    grid.innerHTML=all.map(({g,id})=>'<button data-id="'+id+'"><img alt="" src="'+thumbs[id]+'">'+g[0]+'<small>'+(id>=73?'Diamond · +'+Core.speed(id)+' km/h':id>=70?'Christmas Trail':g[2]===null?'Spin exclusive':g[2]===0?'Starter':'Level '+g[4])+'</small></button>').join('');
+    grid.scrollTop=0;
+  }
+  for(const el of grid.children)el.classList.toggle('on',+el.dataset.id===kit[category]&&!(category===1&&hide));
+  get('title').textContent=Core.gear[kit[2]][0];
+  get('kit').textContent=Core.gear[kit[0]][0]+' · '+(hide?'No scarf':Core.gear[kit[1]][0]);
+  get('off').textContent=hide?'Wear scarf':'No scarf';
+  get('play').textContent=running?'Pause 360°':'Auto 360°';
+  get('focus').textContent=focus==='full'?['Board view','Scarf view','Close-up'][category]:'Full view';
+  dirty=true;
+}
+nav.onclick=e=>{if(e.target.dataset.kind){category=+e.target.dataset.kind;focus='full';refresh(true)}};
+grid.onclick=e=>{const button=e.target.closest('button');if(!button)return;kit[category]=+button.dataset.id;if(category===1)hide=false;refresh()};
+get('reset').onclick=()=>{kit=[0,1,10];hide=true;angle=.37;category=2;focus='full';refresh(true)};
+get('play').onclick=()=>{running=!running;refresh()};
+get('off').onclick=()=>{hide=!hide;focus='full';refresh()};
+get('focus').onclick=()=>{focus=focus==='full'?zooms[category]:'full';if(focus==='scarf')hide=false;angle=focus==='scarf'?0:.35;refresh()};
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,angle]};
+canvas.onpointermove=e=>{if(drag){angle=drag[1]+(e.clientX-drag[0])*.013;dirty=true}};
+canvas.onlostpointercapture=()=>drag=null;
+function animate(now){
+ const dt=Math.min(.06,(now-last)/1000);last=now;
+ if(running&&!drag){angle+=dt*.314;time+=dt;dirty=true}
+ if(dirty){stage.preview(canvas,kit,angle,focus,time,hide);dirty=false}
+ requestAnimationFrame(animate);
+}
+refresh(true);requestAnimationFrame(animate);
+</script><script type="text/plain" id="licenses">@@licenses@@</script></body></html>

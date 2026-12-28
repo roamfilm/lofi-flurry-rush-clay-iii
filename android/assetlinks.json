@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "online.flurryrush.game",
+      "sha256_cert_fingerprints": [
+        "BC:0D:56:79:06:94:A6:94:5D:CD:15:34:BA:B1:F3:48:B3:7D:48:92:C9:41:98:01:23:52:B2:1D:3F:B8:53:D1"
+      ]
+    }
+  }
+]

@@ -1,0 +1,47 @@
+/* Native top layer, independent of the landscape playfield scale. */
+#rankPromotion {
+  position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;
+  overflow:hidden;padding:0;margin:0;border:0;background:#061437;color:white;
+  font-family:Nun,Arial,sans-serif;touch-action:manipulation;
+}
+#rankPromotion::backdrop{background:#031137}
+#rankPromotion canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#rankPromotion .rankFrame{
+  position:absolute;transform:translate(-50%,-50%);pointer-events:none;text-align:center;
+  width:calc(600 * var(--size));height:calc(1000 * var(--size));font-size:calc(100 * var(--size));
+}
+#rankPromotion .rankKick,#rankPromotion h2,#rankPromotion .rankSummary{
+  position:absolute;inset-inline:0;line-height:1.06;margin:0;display:flex;align-items:center;justify-content:center;
+}
+#rankPromotion .rankKick{top:6.8%;gap:.2em;font:400 .68em/1 Rush;white-space:nowrap;color:white;
+  text-shadow:0 .045em #64c4f9,0 .1em #083669,0 .14em #061230,0 .15em .19em #020a49;letter-spacing:.045em}
+#rankPromotion .rankKick b{font-weight:400;-webkit-text-stroke:.012em #061230}
+#rankPromotion .rankKick i{width:1.06em;height:.4em;background:linear-gradient(90deg,transparent,var(--light));
+  clip-path:polygon(0 0,100% 0,94% 29%,16% 29%,16% 41%,89% 41%,84% 68%,29% 68%,29% 80%,78% 80%,74% 100%,0 100%)}
+#rankPromotion .rankKick i:last-child{transform:scaleX(-1)}
+#rankPromotion h2{
+  top:62.6%;font:400 .863em/1.04 Rush;letter-spacing:.02em;white-space:nowrap;color:var(--light);
+  paint-order:stroke fill;-webkit-text-stroke:.065em #050e2d;
+  text-shadow:0 .055em var(--accent),0 .11em #031133,0 .15em .3em #010a27;
+}
+#rankPromotion .rankSummary{top:74.2%;font-size:max(12px,.251em);font-weight:950;
+  color:#eaf7ff;gap:.75em;text-align:center;text-shadow:0 2px 3px #01102e;
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+#rankPromotion .rankSummary b{padding-left:.75em;border-left:2px solid #b8dbff66;color:var(--light)}
+#rankPromotion button.main{
+  position:absolute;bottom:7%;left:50%;transform:translateX(-50%);pointer-events:auto;
+  font-size:max(18px,.378em);min-height:44px;width:max(158px,62%);padding:.52em .3em .34em;
+  border-width:max(2px,calc(4 * var(--size)));letter-spacing:.045em;
+}
+#rankPromotion button:focus-visible{outline:2px solid white;outline-offset:4px}
+@media (prefers-reduced-motion:no-preference){
+  #rankPromotion[open]:not(.quiet){animation:promotionCurtain .23s ease-out both}
+  #rankPromotion:not(.quiet) .main{animation:promotionEnter .28s ease-out both}
+  @keyframes promotionCurtain{from{opacity:0}to{opacity:1}}
+  @keyframes promotionEnter{from{opacity:0;translate:0 .45em}to{opacity:1;translate:0 0}}
+}
+
+@media(max-height:360px) {
+  #rankPromotion button.main{bottom:5%;min-height:39px;font-size:17px}
+  #rankPromotion .rankSummary{top:73.5%;font-size:max(11px,.245em)}
+}

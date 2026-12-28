@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>FlurryRush</title>
+<meta name="description" content="Five riders. Four worlds. One winner. Race your friends down the mountain in Lofi Flurry Rush, free in your browser.">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="FlurryRush"><meta name="theme-color" content="#082b66">
+<link rel="apple-touch-icon" href="/rush-192.png">
+<meta name="application-name" content="FlurryRush"><meta property="og:title" content="FlurryRush"><meta name="twitter:title" content="FlurryRush">
+<link rel="icon" href="@@avatar@@">
+<style id="gameStyles">@@css@@</style>
+<style>@@viewportCSS@@</style></head>
+<body class="locked">
+<div id="fitBounds" aria-hidden="true"></div><div id="playSurface">
+<script>@@viewportJS@@</script>
+<section id="gate" aria-label="Account access"><div class="snowdust" aria-hidden="true"></div><div class="entryScene"><div id="entryBrand"></div><div id="entryArt" aria-hidden="true"><img draggable="false" alt="" src="@@helloRider@@"><canvas width="720" height="900"></canvas></div></div><div id="door"><h2>Loading Flurry Rush…</h2></div></section>
+<div id="world" hidden><div id="vista"></div><canvas id="gl"></canvas><div id="shade"></div><div id="tags"></div></div>
+<section id="home" inert>
+<div class="alpine" aria-hidden="true"><i></i><i></i><i></i></div>
+<div id="snow" aria-hidden="true"></div>
+<header>
+<button data-a="profile" id="profile" class="glass"><i id="myface"></i><span><b id="name"></b><small id="rank"></small><span class="meter"><i id="xp"></i></span></span><i data-i="chev"></i></button>
+<button id="rankBadge" data-a="ladder" class="glass" aria-label="Rank leaderboard"></button><button class="glass" id="squadBoard" data-a="squadTable" aria-label="Squad leaderboard" title="Squad standings"><i id="squadCup"></i><span>Squad<small>Standings</small></span></button><div class="right">
+<button class="glass" id="wallet" aria-label="Drops store" data-a="packs-0"><i data-i="drop"></i><b id="balance">0</b><i data-i="plus"></i></button>
+<button class="glass" id="diamondWallet" aria-label="Diamond store" data-a="packs-1"><i class="facet"></i><b id="diamonds">0</b><i data-i="plus"></i></button>
+<button class="round" id="inviteIcon" aria-label="Invite friends" data-a="invites"><i data-i="invite"></i></button>
+<div class="systemControls"><button class="round" data-a="sound" aria-label="Sound" id="sound"></button>
+<button class="round" data-a="settings" aria-label="Settings"><i data-i="gear"></i></button>
+<span class="latency" title="Server round trip · lower is faster"><i data-i="wifi" aria-hidden="true"></i><b>Local</b></span></div>
+</div></header>
+<aside id="rail"><section class="glass pane"><button data-a="ranks" class="panehead"><i data-i="ranks"></i><span>PTS Leaderboard<small id="ptsMini"></small></span><i data-i="chev"></i></button><div class="feed" id="leaders"></div></section></aside>
+<div id="extras"><button class="glass" hidden id="assistantHome" data-a="virtual"><i data-i="headset"></i><span>Virtual Assistant</span></button><button class="glass" id="squadHome" data-a="squads"><i id="clubIcon"></i><span id="squadTitle">Squads</span></button><button data-a="winter" id="christmas" class="glass"><i class="giftMark"></i><span>Christmas<small id="winterCount"></small></span></button><button id="wheelHome" class="glass" data-a="wheel"><i class="pinwheel"></i><span>Free spin<small id="countSpin"></small></span></button><button class="glass" id="openChat" data-a="chat"><i data-i="chat"></i>Chat</button></div>
+<aside id="socialRail"><section class="glass pane">
+<button class="panehead" data-a="riders"><i data-i="riders"></i>Riders<i data-i="chev"></i></button>
+<div class="segments"><button id="allTab" data-a="rail-1">Global</button><button id="palTab" data-a="rail-0">Friends</button></div>
+<div id="activity"></div><div class="feed" id="riderList"></div>
+<button class="findPal" id="addPal" data-a="riders"><i data-i="plus"></i><span id="friendLabel">Add friend</span></button>
+</section></aside>
+<div class="launch">
+<div class="brand" aria-label="Lofi Flurry Rush">
+<svg viewBox="0 0 550 315" aria-hidden="true" id="logo">
+<defs>
+<linearGradient id="white" x1="0%" x2="0%" y1="0%" y2="100%"><stop stop-color="white"/><stop offset=".57" stop-color="#faffff"/><stop offset=".58" stop-color="#c4f5ff"/><stop offset="1" stop-color="#69cdff"/></linearGradient>
+<linearGradient id="hot" x1="0%" x2="0%" y1="0%" y2="100%"><stop stop-color="#fff651"/><stop offset=".53" stop-color="#ffc222"/><stop offset=".54" stop-color="#ffa118"/><stop offset="1" stop-color="#ff6214"/></linearGradient>
+<g id="type" text-anchor="middle" font-family="Rush">
+<text x="265" y="81" font-size="83" textLength="194" lengthAdjust="spacingAndGlyphs">LOFI</text>
+<text x="268" y="179" font-size="137" textLength="478" lengthAdjust="spacingAndGlyphs">FLURRY</text>
+<text x="277" y="280" font-size="150" textLength="391" lengthAdjust="spacingAndGlyphs">RUSH</text></g>
+</defs>
+<g transform="translate(33 12) rotate(-5 270 150) skewX(-10)" stroke-linejoin="round">
+<path d="M26 191L144 190 147 243 59 236 102 220 5 210 60 205ZM405 184L533 188 496 200 542 210 434 231Z" fill="#a0eaff" stroke="#062658" stroke-width="10"/>
+<use href="#type" y="10" stroke="#051b46" stroke-width="28" fill="#062559"/>
+<use href="#type" y="4" stroke="#1162ae" stroke-width="20" fill="#0f73cf"/>
+<use href="#type" stroke="#082961" stroke-width="16" fill="white"/>
+<use href="#type" fill="url(#white)"/>
+<text x="277" y="280" text-anchor="middle" font-family="Rush" font-size="150" textLength="391" lengthAdjust="spacingAndGlyphs" fill="url(#hot)">RUSH</text>
+<path d="M130 30L137 50 156 55 137 62 130 80 124 62 105 55 124 50ZM407 19L412 36 429 41 412 46 407 64 400 46 384 41 400 36Z" fill="#fff" stroke="#062658" stroke-width="5"/>
+</g></svg>
+</div>
+<div id="choose"><div id="playingNow" aria-live="polite" hidden></div></div>
+<button class="main" id="play" data-a="play"><i data-i="play"></i>PLAY</button>
+<button class="glass" id="endless" data-a="endless"><i data-i="loop"></i>ENDLESS</button>
+</div>
+<div id="stand">
+ <div class="plinth"></div>
+ <canvas id="riderModel" width="600" height="730" aria-label="Equipped rider"></canvas>
+ <div id="swap" class="glass"><button aria-label="Previous outfit" data-a="swap-0"><i data-i="back"></i></button><button id="suit" data-a="inventory" aria-label="Equipped outfit"></button><button aria-label="Next outfit" data-a="swap-1"><i data-i="chev"></i></button></div>
+</div>
+<nav id="dock"></nav>
+<button id="fullHome" data-a="fullview" class="glass" type="button" aria-label="Full view" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg><span>Full view</span></button>
+<button id="about" data-a="about"><img src="@@sui@@" alt=""> Sui <span></span> CLAY <i data-i="info"></i></button>
+<a id="help" href="https://lofitheyeti.com/#HowToBuyScroll" target="_blank" rel="noopener noreferrer"><img alt="" src="@@guidePortrait@@">How to Buy $LOFI</a>
+</section>
+<section id="hud" hidden><span id="riderPlace" hidden></span><span id="dropCounter" hidden></span><section id="reviveBar" hidden></section>
+<div id="lives" role="img"></div>
+<div class="stats glass"><div id="pickup"></div><div class="styleScore"><small id="area">Style</small><strong id="score">0</strong></div></div>
+<div id="line"><strong id="watch"></strong><div class="trackBar"><div class="meter"><i id="dist"></i></div><div id="pips"></div></div><small id="meters"></small><small id="viewNotice" hidden></small></div>
+
+<button aria-label="Pause" class="round" id="pause" data-a="pause"><i data-i="pause"></i></button><span class="latency" title="Server round trip · lower is faster"><i data-i="wifi" aria-hidden="true"></i><b>Local</b></span>
+<div id="pace"></div><div id="streak"></div><div id="call"></div><div id="tip"></div>
+<div id="padL" class="touch"><button data-k="1" aria-label="Move left"><i data-i="back"></i></button><button data-k="2" aria-label="Move right"><i data-i="chev"></i></button></div>
+<button id="turbo" data-k="8"><span><i data-i="bolt"></i> RUSH <kbd>Q</kbd> <b id="power"></b></span><span class="meter"><i id="charge"></i></span></button>
+<button class="glass" id="lootButton" data-k="16" hidden></button>
+<div id="padR" class="touch"><button data-k="4" aria-label="Jump or trick" id="jump"><i data-i="up"></i></button></div>
+</section>
+<aside id="lobbyDock" hidden aria-label="Active lobby">
+ <button data-a="restoreLobby" id="openLobby" aria-label="Return to lobby">
+  <span id="miniLabel"></span><strong id="miniClock" role="timer"></strong>
+  <span class="miniTrack"><i id="miniBar"></i></span>
+ </button>
+ <button id="exitDock" aria-label="Leave lobby" title="Leave lobby" data-a="exitDock">×</button>
+</aside>
+<div id="reveal" hidden role="dialog" aria-modal="true" aria-label="Reward"></div><div id="outro" hidden></div><div id="overlay" hidden><article role="dialog" aria-modal="true" aria-labelledby="heading"><div class="cap"><button data-a="backHome" class="backHome">← Back</button><h2 id="heading"></h2><button data-a="minimizeLobby" id="minimizeLobby" type="button" title="Minimize lobby" aria-label="Minimize lobby" hidden><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h6V3M15 3v6h6M21 15h-6v6M9 21v-6H3"/></svg></button><button aria-label="Close" data-a="close" class="round"><i data-i="close"></i></button></div><div id="content"></div></article></div>
+<div class="glass" id="invitations" hidden></div><video id="film" playsinline controls preload="none" hidden src="@@film@@"></video><button data-a="endfilm" id="endfilm" class="round" hidden aria-label="Close film">×</button><div id="toast" role="status" hidden></div>
+<script>@@three@@</script>
+<div id="soloNotice" role="status" aria-live="polite" aria-atomic="true" hidden>
+  <i data-i="riders" aria-hidden="true"></i><span>Waiting for the original players.</span>
+</div>
+</div>
+<dialog id="gameUpdate" aria-labelledby="updateTitle" aria-describedby="updateBody">
+  <div class="updateIcon" aria-hidden="true">
+    <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M33 16A14 14 0 0 0 8 12l-2 4m0-9v9h9M7 24a14 14 0 0 0 25 4l2-4m0 9v-9h-9"/>
+    </svg>
+  </div>
+  <strong id="updateTitle">Update ready!</strong>
+  <p id="updateBody">Flurry Rush has been updated. Refresh the game to play the latest version.</p>
+  <button type="button" id="refreshGame" class="main">Refresh game</button>
+  <small id="updateError" role="status" hidden></small>
+</dialog>
+<dialog id="raceLock" aria-labelledby="raceLockTitle" aria-describedby="raceLockText">
+  <div class="lockFlag" aria-hidden="true" data-i="ranks"></div>
+  <strong id="raceLockTitle">Race in progress</strong>
+  <p id="raceLockText">Your race is open in another tab.</p>
+  <button type="button" class="main" id="playHere" hidden>Play it</button>
+  <small id="transferNotice" role="status"></small>
+  <div class="lockTrack" aria-hidden="true"></div>
+</dialog>
+<script>
+// Keep the app on the same origin and identity as the existing multiplayer game.
+const rushAndroid = ['/android','/android/'].includes(location.pathname);
+const rushFace = document.querySelector('#help img');
+{
+  const link = document.createElement('link');
+  link.rel = 'manifest';
+  link.href = rushAndroid ? '/android.webmanifest' : '/game.webmanifest';
+  document.head.append(link);
+  if (rushAndroid) document.getElementById('help').remove();
+}
+const renders=@@thumbs@@;
+@@core@@
+@@club@@
+@@icons@@
+@@world@@
+@@community@@
+@@ui@@</script>
+
+<script type="text/plain" id="licenses">@@licenses@@</script>
+</body></html>

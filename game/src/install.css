@@ -1,0 +1,36 @@
+#goWide{box-sizing:border-box;position:fixed;margin:auto;inset:0;max-width:none;max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));width:min(420px,92vw);border-radius:26px;border:1px solid #79eaff;overflow:auto;background:linear-gradient(145deg,#103671,#041434 82%);padding:0;color:white;text-align:center;font:800 16px/1.35 Nun,Arial,sans-serif;box-shadow:0 22px 100px #000a;touch-action:pan-y;overscroll-behavior:contain}
+#goWide::backdrop{background:rgba(2,12,37,.85);backdrop-filter:blur(9px)}
+#goWide *{box-sizing:border-box}
+#goWide [hidden],html.rushNative [data-getapp]{display:none!important}
+.goWideStage{isolation:isolate;position:relative;display:grid;place-items:center;height:clamp(115px,29dvh,245px);background:radial-gradient(ellipse at center,#4ddcff,#1684d9 42%,#0d3372 79%);overflow:hidden}
+.goWideStage:before,.goWideStage:after{content:"";position:absolute;inset:0;clip-path:polygon(0 64%,15% 27%,39% 78%,64% 43%,75% 67%,90% 33%,100% 60%,100% 100%,0 100%);background:linear-gradient(#a4eaff88,#349dff66);z-index:-1}
+.goWideStage:after{clip-path:ellipse(75% 28% at 42% 106%);background:linear-gradient(160deg,white,#83ceff)}
+#goWide .turnArrow{height:82%;max-width:94%;position:absolute;filter:drop-shadow(0 2px 1px #001433)}
+.miniDevice{height:44%;aspect-ratio:1.95;background:linear-gradient(140deg,#01bcff,#034496);border-radius:16%;border:5px solid #02163b;box-shadow:0 0 0 2px #eaFFFF,0 10px 22px #02113777;position:relative;display:grid;place-items:center;animation:rotateDemo 3.1s infinite cubic-bezier(.25,1,.4,1);transform:rotate(-5deg)}
+.miniDevice img{position:absolute;height:73%;border-radius:16%}
+.miniDevice :is(i,b){position:absolute;bottom:11%;left:6%;width:12%;aspect-ratio:1;background:white;border-radius:50%;opacity:.9}
+.miniDevice b{left:auto;right:6%;background:#ffcf1b}
+@keyframes rotateDemo{0%,15%,100%{transform:rotate(-90deg) scale(.83)}43%,85%{transform:rotate(0)}}
+#goWide .wideDetail{padding:clamp(12px,2.5dvh,27px) 6% 12px}
+#goWide strong{font:900 11px Nun,Arial;letter-spacing:.17em;color:#75e9ff}
+#goWide h2{font:clamp(26px,5dvh,39px)/1 Rush,Arial,sans-serif;margin:.27em 0 .12em;color:white}
+#goWide p{margin:0 auto 1em;max-width:300px;font-size:15px;color:#cee9ff}
+#goWide :is(button,a){width:100%;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:15px;letter-spacing:0;cursor:pointer;min-height:46px;padding:.6em .5em;font:1000 16px/1.15 Nun,Arial,sans-serif;text-decoration:none;touch-action:manipulation}
+#goWide .goWideInstall{background:linear-gradient(#fff487,#ffb10a);box-shadow:inset 0 -4px #ed8107,0 4px #031333;color:#092257;border:1px solid #fffacc}
+#goWide .goWideAPK{background:#124587;border:1px solid #4eb6f9;color:white;margin-top:11px}
+#goWide small{color:#bfeaff;font-size:11px}
+#goWide .goWideContinue{color:#bdebff;background:none;border:0;margin-top:6px;text-decoration:underline;text-underline-offset:4px;font-size:15px}
+#goWide .goWideSteps{text-align:left;background:#102e5a;padding:12px;border-radius:10px;margin:10px 0;font-size:14px}
+@media (orientation:landscape){
+ #goWide{width:min(742px,calc(100vw - 32px - env(safe-area-inset-left) - env(safe-area-inset-right)))}
+ .wideGrid{display:grid;grid-template-columns:43% 57%}
+ #goWide .goWideStage{height:100%;min-height:185px}
+ #goWide .miniDevice{height:auto;width:59%;animation:none}
+ #goWide .turnArrow{display:none}
+ #goWide .wideDetail{padding:14px 6% 6px}
+ #goWide p{margin-bottom:10px;font-size:14px}
+}
+@media (max-height:350px){#goWide :is(button,a){min-height:38px;padding:6px}#goWide .wideDetail{padding:8px 5% 4px}#goWide .goWideAPK{margin-top:6px}}
+@media (prefers-reduced-motion:reduce){#goWide .miniDevice{animation:none}}
+
+#goWide :focus-visible{outline:3px solid #ffe27f;outline-offset:3px}#goWide .goWideContinue{font-size:14px}#goWide .goWideInstall:active,#goWide .goWideAPK:active{transform:translateY(2px)}

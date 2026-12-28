@@ -1,0 +1,13 @@
+{
+  "name": "lofi-flurry-rush-clay-iii",
+  "version": "70.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node build.cjs && node verify-course.cjs && node check.mjs && node verify-chat.mjs"
+  }
+}

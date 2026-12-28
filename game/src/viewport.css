@@ -1,0 +1,28 @@
+#fitBounds {display:none}
+#playSurface {display:contents}
+html.deviceFit,html.deviceFit body {
+  width:100%;height:100%;margin:0;overflow:hidden;overscroll-behavior:none;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;
+  background:linear-gradient(180deg,#082766,#097ac9 56%,#071e4d);
+}
+html.deviceFit body {position:fixed;inset:0;overflow:clip}
+.deviceFit #fitBounds {
+  position:absolute;inset:0;display:block;pointer-events:none;visibility:hidden;
+  width:100%;height:100%;height:100dvh;max-height:100%;
+  padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)
+}
+.deviceFit #playSurface {
+  display:block;position:absolute;top:0;left:0;width:100%;height:100%;
+  transform-origin:0 0;container:rush / size;overflow:visible
+}
+.deviceFit #playSurface input,.deviceFit #playSurface textarea {font-size:max(16px,1em)}
+
+.deviceFit #home {overflow:visible}
+.deviceFit #home .alpine,.deviceFit #world {
+  inset:var(--bleed-y,0px) var(--bleed-right,0px) var(--bleed-bottom,0px) var(--bleed-x,0px)
+}
+.deviceFit #home .alpine {background:inherit}
+.deviceFit #hud :is(#riderPlace,#dropCounter) {
+  left:var(--bleed-x,0px);top:var(--bleed-y,0px)
+}
+.deviceFit #overlay {box-shadow:0 0 0 100vmax #011339a8}

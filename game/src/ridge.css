@@ -1,0 +1,183 @@
+/* Two routes, one start gate */
+#overlay[data-page=raceMode] article{width:min(770px,95vw)}
+#overlay[data-page=raceMode] #content{padding:clamp(10px,2vw,20px);background:#d7efff}
+.routes{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.5vw,18px)}
+#content .routeCard{position:relative;isolation:isolate;overflow:hidden;min-width:0;display:grid;grid-template-rows:1fr auto;text-align:left;padding:0;border-radius:21px;background:linear-gradient(135deg,#065cba,#042455);color:white;box-shadow:0 5px #052250,0 9px 15px #06367330;border:2px solid #59d6ff;transition:transform .22s;--signal:#ffdf73}
+#content .routeCard+button{background:linear-gradient(137deg,#127875,#003854);border-color:#48efd8;--signal:#91ffe1}
+.routeSky{display:grid;place-items:center;position:relative;height:clamp(156px,27vh,245px);overflow:hidden}
+.routeSky:before,.routeSky:after{content:"";position:absolute;inset:0;z-index:-1;background:center/cover var(--routePhoto);transition:transform .5s}
+.routeSky:after{background:linear-gradient(180deg,#06245024 15%,#06245038 50%,#041c4d 100%)}
+.routeCard+button .routeSky:after{background:linear-gradient(180deg,transparent,#003e53 100%)}
+.routeSky .crest,.routeSky img{position:absolute;width:54%;height:82%;object-fit:contain;filter:drop-shadow(0 6px 8px #04235785)}
+.routeSky img{height:107%;width:90%;top:4%}
+.routeWords{padding:16px 22px 22px;display:grid;gap:5px;position:relative;background:#031d4de6}
+.routeCard+button .routeWords{background:#003a50ea}
+#content .routeWords small{font-weight:1000;text-transform:uppercase;font-size:14px;color:var(--signal);letter-spacing:.05em}
+.routeWords b{font:clamp(23px,3.3vw,36px) Rush;letter-spacing:.02em;margin-top:6px}
+.routeWords span{font-size:16px;line-height:1.32;color:#def1ff;min-height:2.64em}
+.routeCard:is(:hover,:focus-visible) .routeSky:before{transform:scale(1.08)}
+#content .routeCard:focus-visible{outline:3px solid #076ad8;outline-offset:3px}
+@media(hover:hover){#content .routeCard:hover{transform:translateY(-3px)}}
+#content .routeCard:active{transform:translateY(3px)}
+@media(orientation:portrait) and (max-width:610px){
+ .routes{grid-template-columns:1fr;gap:15px}
+ .routeSky{height:clamp(110px,16.5dvh,175px)}
+ .routeWords{padding:10px 16px 14px;gap:2px}
+ .routeWords span{min-height:0;font-size:15px}
+}
+@media(orientation:landscape) and (max-height:555px){
+ .routeSky{height:clamp(70px,28dvh,144px)}
+ .routeWords{padding:8px 14px 10px;gap:2px}
+ .routeWords span{font-size:14px}
+}
+#call.lastFive,#content #waitSecs.lastFive{color:#ff354c;text-shadow:0 2px #7a1020,0 0 9px #ff6d7466;-webkit-text-stroke:1.5px #fff;paint-order:stroke fill}
+#content #waitSecs.lastFive{display:inline-block;padding:3px 11px;font-size:1.18em;line-height:1.2;background:#fff;border:2px solid #ff5361;border-radius:12px;text-shadow:none;-webkit-text-stroke:0;color:#cf112c;font-weight:1000}
+#home #extras,#home #extras.withDesk{translate:0 -3.4vh}
+@media(orientation:portrait){#home #extras,#home #extras.withDesk{translate:0 -2.4vh}}
+/* Events stay on the left, including on touch screens. */
+#overlay:is([data-page=events],[data-page=winter]) article{width:min(97vw,1020px)}
+#overlay:is([data-page=events],[data-page=winter]) #content{grid-template-columns:minmax(0,1fr);scroll-padding-block:65px}
+.eventLayout{min-width:0;display:grid;grid-template-columns:clamp(120px,16vw,162px) minmax(0,1fr);align-items:start;gap:16px}
+.eventRail{position:sticky;top:0;z-index:2}
+.eventRail .fTabs{flex-direction:column}
+#content .eventRail button{text-align:left;position:relative;padding:14px 10px;min-height:53px;flex:none;font-weight:1000}
+.eventPanel{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.missionDock{position:sticky;bottom:0;z-index:3;padding:8px;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:18px;background:#073361f5;border:1px solid #509dd6;box-shadow:0 -3px 10px #08367929}
+#content .missionDock button{min-width:0;margin:0;flex:1;padding:10px;font-size:clamp(14px,1.65vw,20px);min-height:42px;line-height:1.2;height:auto}
+#content .missionDock .main:disabled{background:#b5cbe0;color:#365577;opacity:1;box-shadow:none}
+#content .missionDock .cost{color:inherit;display:inline-flex;align-items:center;vertical-align:middle}
+.requestTitle,.recordTitle{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.requestTitle{color:#003a77;font-weight:1000;margin-bottom:6px}
+.requestTitle b{padding:2px 10px;border-radius:15px;background:#0969c7;color:white}
+.requestList{max-height:clamp(90px,20vh,210px);overflow-y:auto}
+#requests{min-width:0;padding:9px 11px;background:#e0f1ff;border-radius:14px}
+#content .requestList button.minor{min-width:0}
+@media(max-width:650px){
+ #overlay:is([data-page=events],[data-page=winter]) #content{padding:8px}
+ .eventLayout{grid-template-columns:clamp(79px,22vw,100px) minmax(0,1fr);gap:7px}
+ #content .eventRail button{text-align:center;padding:9px 1px;font-size:13px;overflow-wrap:normal;justify-content:center}
+ #content .eventRail .claimPip{position:absolute;top:3px;right:3px;width:7px;height:7px}
+ #content .eventRail .fTabs{padding:2px}
+ .missionDock .main{white-space:nowrap}
+ .eventPanel .chestBtns button{font-size:13px;min-height:43px;padding-inline:3px}
+ .eventPanel .festTitle h3{font-size:18px}
+ .eventRail .fTabs{padding:2px}
+ .eventPanel{gap:9px}
+ .eventPanel .eventStep,.eventPanel .eventIntro,.eventPanel .snowRow,.eventPanel .row,.eventPanel .festTitle,.eventPanel .buttons{flex-wrap:wrap;min-width:0}
+ .eventPanel .eventStep>div:nth-child(2){flex-basis:95px}
+ .eventPanel .eventItem{width:39px;height:39px}
+ .eventPanel .eventStep .minor{min-height:34px}
+ .eventPanel .eventStep strong{margin-left:auto}
+ .eventPanel .eventIntro{padding:8px}
+ .eventPanel .buttons button{min-width:0;white-space:normal}
+ .eventPanel .row>div{flex-basis:110px}
+ .missionDock{padding:6px;gap:6px}
+ #content .missionDock button{padding:6px}
+ #content .missionDock .main{flex:1.8}
+ #content .missionDock button{font-size:13px;padding-inline:3px}
+}
+@media(max-width:420px){.eventPanel .eventIntro>div:first-child{display:none}.eventPanel .snowRow>div{flex-basis:95px}.eventPanel .festTitle h3{font-size:18px}}
+/* Color comes from the actual item, separately from its tier badge. */
+.merch.festiveMerch.t0{rotate:-17deg;scale:.95}
+.merch.festiveMerch.t1{scale:1.15}
+#content .itemStage,#reveal .itemStage,#content .featureTrio,#content .raceCard,#content .favorite{
+ --inkDeep:color-mix(in srgb,var(--itemTint) 38%,#031a42);
+ --inkBright:color-mix(in srgb,var(--itemTint) 56%,#ddf9ff);
+ color:white;border-color:var(--inkBright);
+ background:radial-gradient(ellipse at 50% 27%,var(--inkBright),color-mix(in srgb,var(--itemTint) 86%,#5084cd) 40%,var(--inkDeep) 95%);
+ box-shadow:inset 0 1px #fff6,0 3px var(--inkDeep)
+}
+#reveal .characterMontage.itemStage{background:radial-gradient(ellipse at 33% 45%,var(--inkBright),var(--itemTint) 32%,var(--inkDeep) 75%)}
+#content .moveCanvas.itemStage{align-self:stretch;border-radius:15px}
+#content .raceCard .cardScene{opacity:.24;mix-blend-mode:luminosity}
+#content .raceCard .cardInk{background:linear-gradient(transparent,var(--inkDeep) 14%);padding-top:22px}
+#content .raceCard .cardInk>b{color:white}
+#content .raceCard.rareCard{border-color:var(--inkBright);box-shadow:0 3px var(--inkDeep),0 1px 11px color-mix(in srgb,var(--itemTint) 60%,transparent)}
+#content .featureTrio,#content .favorite{border-radius:18px;border:1px solid var(--inkBright);background:linear-gradient(115deg,var(--inkDeep),color-mix(in srgb,var(--itemTint) 65%,#001834),var(--inkDeep))}
+#content .featureTrio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;padding:10px 4px;min-height:96px;overflow:hidden}
+.featureTrio>div{display:grid;grid-template-rows:auto 1fr auto;justify-items:center;align-items:center;min-width:0;gap:3px;text-align:center;padding-inline:5px}
+.featureTrio>div+div{border-left:1px solid #ffffff30}
+.featureTrio .merch{display:block;max-width:100%;width:86px;height:clamp(56px,8vh,84px);object-fit:contain}
+.featureTrio b{font-size:14px;line-height:1.15;overflow-wrap:anywhere}
+.featureTrio em{max-width:100%;font-size:12px;font-weight:1000;font-style:normal;border-radius:20px;padding:2px 7px;background:#0314329e;color:white}
+.emptyPick{place-self:center;width:55%;aspect-ratio:1;border-radius:50%;border:1.5px dashed #eeffff5e}
+#content .favorite{justify-content:flex-start;gap:12px;padding:7px 14px;margin:0}
+#content .favorite small{color:#dcf5ff}
+#content .recordTitle h3{margin:0;font-size:clamp(16px,1.6vw,22px)}
+.visitStrip{display:grid;grid-template-columns:repeat(5,clamp(24px,2.5vw,34px));gap:3px;text-align:right;flex:none}
+#content .visitStrip small{grid-column:1/-1;font-size:12px;color:#396690}
+#content .visitStrip button,.emptyVisitor{display:grid;place-items:center;background:#deefff;border:1px solid #b9d7ef;border-radius:50%;width:100%;height:auto;aspect-ratio:1;padding:0;min-width:0;min-height:0}
+#content .visitStrip .rim{width:100%;height:100%}
+#content .visitStrip button:hover{transform:translateY(-2px)}
+#content .riderTabs .accountOption{display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 0 0 1px #84bae8;margin-top:18px;background:#f5fbff}
+#content .riderTabs .accountOption.hot{background:#0859b2}
+.accountOption svg{width:17px}
+#content .joined{font-size:14px;font-weight:800;margin-top:4px;line-height:1.32;color:#315474}
+#content .joined .joinEstimate{font:inherit;color:inherit;border:0;min-width:0;min-height:0;padding:0;background:transparent;box-shadow:none;text-align:left}
+#content .joined .joinEstimate:focus-visible{outline:2px solid #0679c8}
+#content .bagLayout .gearCard em{position:relative;left:auto;top:auto;align-self:center;border-radius:12px;background:#0a2b53;color:white;padding:2px 9px;font-size:12px;font-weight:1000;font-style:normal}
+#content .bagLayout .gearCard{min-height:153px;overflow:hidden}
+#content .bagLayout .gearCard.here{outline:2px solid #086ba9;outline-offset:-3px}
+#content .bagLayout .gearCard b{line-height:1.05}
+#content .bagLayout .gearCard .merch{height:70px}
+@media(max-width:840px){#content .riderTabs .accountOption{margin:6px 0 0;grid-column:1/-1;justify-self:end;min-height:36px;min-width:115px}}
+@media(max-width:490px){
+ .featureTrio b{font-size:12px}
+ #content .riderMain .featureTrio em{font-size:11px;padding:2px 5px}
+ .recordTitle{gap:3px}
+ #content .riderMain .favorite img{width:51px;height:56px}
+}
+
+/* Rank insignia, mist trails and light on collectible edges. */
+#content .rankBand{--base:color-mix(in srgb,var(--rankInk) 34%,#071d41);background:linear-gradient(126deg,var(--base),#061b3c 70%);border:1px solid var(--rankInk);isolation:isolate;position:relative;overflow:hidden}
+#content .rankBand:is(.band1,.band3){background:linear-gradient(135deg,var(--base),#402835 77%)}
+#content .rankBand.band2{background:linear-gradient(28deg,#213c61,#496584,#182e50)}
+#content .rankBand.band5{background:linear-gradient(117deg,#422375,#20225d 75%)}
+#content .rankBand.band6{background:linear-gradient(155deg,#005c70,#0a284b 72%)}
+#content .rankBand.band7{background:linear-gradient(140deg,#822746,#31103f)}
+#content .rankBand span{min-width:0}
+#content .rankBand small{color:#effaff}
+#content .rankBand:is(.band4,.band5,.band6,.band7):after{
+ content:"";position:absolute;inset:-50% -20%;pointer-events:none;z-index:-1;background:repeating-linear-gradient(115deg,transparent 0 25px,color-mix(in srgb,var(--rankInk) 18%,transparent) 35px,transparent 54px);
+}
+.crest .rankTrail{stroke-dasharray:7 22;animation:edgeStream 1.8s linear infinite}
+.crest.tier5 .rankTrail{animation-direction:reverse}
+.crest.tier6 .rankTrail{stroke-dasharray:3 7;animation-duration:2.4s}
+.crest.tier7 .rankTrail{stroke:#fff591;animation-duration:1s}
+.rim.flowRing:before,.rim:is(.rim7,.rim8,.rim9,.rim10):before{animation:rimFlow 4.6s linear infinite;transform-origin:center}
+.rim.flowRing.flow1:before,.rim.rim8:before{animation:rimDrift 3s ease-in-out alternate infinite}
+.rim.flowRing.flow2:before,.rim.rim10:before{animation-direction:reverse;animation-duration:6.5s}
+#content .moveCard:is(.rare,.Epic,.Legendary,.Mythic,.Christmas),#content .tile.rare{position:relative;overflow:hidden;isolation:isolate}
+#content :is(.moveCard.rare,.moveCard.Epic,.moveCard.Legendary,.moveCard.Mythic,.moveCard.Christmas,.tile.rare):before{
+ content:"";position:absolute;inset:-55%;z-index:-1;pointer-events:none;
+ background:linear-gradient(115deg,transparent 40%,#fff2 42%,#fffb 48%,transparent 55%);animation:ridgeArc 5s ease-in-out infinite
+}
+#content :is(.moveCard,.tile):is(.tierEpic,.Epic,.tierMythic,.Mythic):before{background:repeating-linear-gradient(120deg,transparent 0 40px,#ffffff80 54px,transparent 60px);animation:ridgeMist 5s linear infinite}
+#content :is(.moveCard,.tile):is(.tierChristmas,.Christmas):before{background:radial-gradient(circle,#fff 1px,transparent 2px) 0 0/19px 32px,radial-gradient(circle,#fffa 1.5px,transparent 2px) 6px 0/37px 48px;animation:ridgeSnow 6s linear infinite}
+@keyframes ridgeArc{0%,19%{transform:translateX(-70%)}65%,100%{transform:translateX(70%)}}
+@keyframes edgeStream{to{stroke-dashoffset:-60}}
+@keyframes ridgeMist{from{transform:translate(-8%,10%);opacity:.2}50%{opacity:.85}to{transform:translate(8%,-10%);opacity:.2}}
+@keyframes rimFlow{to{transform:rotate(1turn)}}
+@keyframes rimDrift{from{transform:rotate(-10deg) scale(.99)}to{transform:rotate(40deg) scale(1.06)}}
+@keyframes ridgeSnow{to{transform:translateY(96px)}}
+.calmMode :is(.crest,.rankTrail,.rim,.rareCard,.routeSky,.rankBand,.tile,.moveCard),.calmMode :is(.rim,.rareCard,.routeSky,.rankBand,.tile,.moveCard):before,.calmMode :is(.rim,.rankBand,.rareCard):after{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){
+ .rankTrail,.rim:before,.rankBand:after,.tile:before,.moveCard:before,.rareCard:after{animation:none!important}
+}
+
+@media(max-width:480px){
+ .eventPanel .castCard{flex:0 0 min(100%,236px);min-width:0;padding:7px 3px}
+ #content .eventPanel .castCard .eventArt{min-width:0}
+ #content .eventPanel .castCard .eventArt .rim{font-size:12px}
+ .eventPanel .ribbonX{font-size:11px;letter-spacing:0}
+ #content .eventPanel .chestBtns button{flex:1;padding:5px;min-width:0}
+ #content .eventPanel .eventItem img{max-width:100%}
+}
+@media(max-width:370px){
+ .eventPanel .buttons{flex-direction:column}
+ #content .eventPanel .buttons button{width:100%}
+ #content .eventPanel .missionDock .cost{display:none}
+ #content .eventPanel .missionDock button{flex:1}
+}
+#content .featureTrio .merch{max-width:92%}
+#content .visitStrip button:focus-visible{outline:2px solid #0078c9}

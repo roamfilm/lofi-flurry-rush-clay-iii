@@ -1,0 +1,151 @@
+// Isolated SQLite contract checks. No test visitor, database or bypass belongs to the Worker.
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';import {readFileSync} from 'node:fs';
+import api from './dist/server/index.js';
+const db=new DatabaseSync(':memory:');db.exec(readFileSync(new URL('./drizzle/0001_flurry.sql',import.meta.url),'utf8'));
+db.exec(readFileSync(new URL('./drizzle/0003_replays.sql',import.meta.url),'utf8'));
+db.exec(readFileSync(new URL('./drizzle/0002_transfers.sql',import.meta.url),'utf8'));
+db.exec(readFileSync(new URL('./drizzle/0004_grants.sql',import.meta.url),'utf8'));
+db.exec(readFileSync(new URL('./drizzle/0006_tickets.sql',import.meta.url),'utf8'));
+db.exec(readFileSync(new URL('./drizzle/0005_album.sql',import.meta.url),'utf8'));
+db.exec(readFileSync(new URL('./drizzle/0007_mail.sql',import.meta.url),'utf8'));
+db.exec(readFileSync(new URL('./drizzle/0008_checkout_usd.sql',import.meta.url),'utf8'));
+db.exec(readFileSync(new URL('./drizzle/0009_rider_numbers.sql',import.meta.url),'utf8'));
+db.exec(readFileSync(new URL('./drizzle/0010_gift_items.sql',import.meta.url),'utf8'));
+db.exec(readFileSync(new URL('./drizzle/0011_gift_login_notice.sql',import.meta.url),'utf8'));
+db.exec(readFileSync(new URL('./drizzle/0012_owner_access.sql',import.meta.url),'utf8'));
+db.exec(readFileSync(new URL('./drizzle/0013_redeem_codes.sql',import.meta.url),'utf8'));
+export const DB={prepare(sql){return{bind(...params){return{all:async()=>({results:db.prepare(sql).all(...params)}),go:()=>db.prepare(sql).run(...params)}}}},async batch(ops){db.exec('BEGIN');try{ops.forEach(op=>op.go());db.exec('COMMIT')}catch(e){db.exec('ROLLBACK');throw e}}};
+globalThis.fetch=async()=>{throw Error('Isolated test')};
+export async function call(id,action,payload={}){
+ const req=new Request('https://game.test/api/'+action,{method:'POST',headers:{origin:'https://game.test','content-type':'application/json',...(id?{'oai-authenticated-user-id':id}:{})},body:JSON.stringify(payload)});
+ const response=await api.fetch(req,{DB},{});return response.json()
+}
+export function sample(){
+ const rows=db.prepare("SELECT id,value FROM flurry WHERE id LIKE 'users:%'").all();
+ for(const r of rows){const u=JSON.parse(r.value);u.save.diamonds=850;u.save.cash=4800;u.save.owned=[0,1,10,16,70,80];u.save.xp=4700;u.save.styles=[0,13,26,39,52,65,73,81,89,97];db.prepare('UPDATE flurry SET value=? WHERE id=?').run(JSON.stringify(u),r.id)}
+}
+if(!process.env.FLURRY_PREVIEW){
+ const real=Date.now;let now=Date.now();Date.now=()=>now;
+ assert.equal((await call('','hello')).auth,'signin');assert((await call('','join')).error);
+ assert.equal((await call('A','hello')).auth,'new');assert((await call('A','pulse')).error);
+ let a=await call('A','enroll',{name:'Nova'});assert.equal(a.save?.alias,'Nova',JSON.stringify(a).slice(0,160));
+ let b=await call('B','enroll',{name:'Nori'});assert.equal(b.save.alias,'Nori');
+ assert((await call('C','enroll',{name:'Nova'})).error);
+ await Promise.all([call('A','collect'),call('A','collect')]);assert.equal((await call('A','pulse')).save.cash,25);
+ sample();await call('A','createTeam',{tag:'ICE',confirm:true});await call('B','joinTeam',{tag:'ICE'});await call('A','teamPost',{value:'Welcome!',type:'text'});
+ assert.equal((await call('B','teamMessages')).messages[0].value,'Welcome!');
+ assert((await call('B','teamSettings',{closed:true,muted:true})).error);
+ await call('A','promoteMate',{to:b.save.code});assert.equal((await call('A','team')).group.leader,b.save.code);
+ const c=await call('C','enroll',{name:'Aster'});
+ const [x,y]=await Promise.all([call('A','join'),call('B','join')]);assert.equal(x.id,y.id);assert.equal(x.i,null);
+ const waiting=await call('A','sync',{id:x.id});
+ assert(waiting.friends.some(f=>f.id===c.save.code),'Available rider disappeared during refresh');
+ const started=await call(x.host?'A':'B','startLobby',{id:x.id});assert.equal(started.ms,10000);
+ now+=7000;await call('A','sync',{id:x.id});await call('B','sync',{id:y.id});now+=3010;
+ let run=await call('B','sync',{id:y.id});assert.equal(run.roster.length,5);assert.equal(run.start,23200);
+ now+=3200;
+ assert.equal((await call('A','sync',{id:x.id})).start,20000);
+ now+=20000;
+ const taps={protocol:2,playing:true,id:x.id,taps:[[1,1,4],[2,2,4],[3,3,2]]};
+ const otherRider={...taps,taps:[[1,2,2],[2,3,4]]};
+ await Promise.all([call('A','sync',taps),call('B','sync',otherRider)]);
+ now+=160;
+ const first=await call('A','sync',taps),second=await call('B','sync',otherRider);
+ const Core=(await import('./game/core.js')).default;
+ const aState=Core.unpack(first.rows[run.slot===1?0:1]),bState=Core.unpack(second.rows[run.slot]);
+ assert.equal(first.ack,3);assert.equal(second.ack,2);
+ assert(aState.spin>0 && bState.air>0);
+ const repeated=await call('A','sync',taps);
+ assert.deepEqual(first.rows,repeated.rows);
+ const ratio=JSON.stringify(first).length/JSON.stringify(run).length;
+ assert(ratio<0.55);
+ console.log('PASS · retained invitation list, simultaneous input, midair turns, lost reply retransmission, no duplicate jumps. Compact packet',JSON.stringify(first).length,'bytes vs',JSON.stringify(run).length);
+ for(let j=0;j<200;j++){const r=await call('A','sync',{id:x.id,playing:true});assert(!r.error,r.error);const q=await call('B','sync',{id:y.id,playing:true});assert(!q.error,q.error);if(q.reward&&r.reward)break;now+=1800}
+ let [m,n,o]=await Promise.all(['A','B','observer'].map(key=>call(key,'replay',{id:x.id})));
+ assert(m.race?.id===x.id,m.error);assert.deepEqual(m.race,n.race);assert(o.error);assert((await call('A','races')).error);
+ const owner=new Request('https://game.test/api/races',{method:'POST',headers:{origin:'https://game.test','content-type':'application/json','oai-authenticated-user-id':'owner'},body:'{}'});
+ assert.equal((await (await api.fetch(owner,{DB,FLURRY_OWNER_ID:'owner'},{})).json()).list[0].id,x.id);
+ console.log('PASS · shared race tape, owner lookup, spectator privacy',m.race.finalStart,m.race.frames);
+ let after=await call('A','hello');assert.equal(after.save.career.runs,1);
+ const other=await import('./dist/server/index.js?new-deployment');
+ const req=new Request('https://game.test/api/hello',{method:'POST',headers:{origin:'https://game.test','content-type':'application/json','oai-authenticated-user-id':'A'},body:'{}'});
+ const reloaded=await (await other.default.fetch(req,{DB},{})).json();
+ assert.equal(reloaded.save.code,a.save.code);assert.equal(reloaded.save.career.runs,1);assert.equal(reloaded.save.squad,'ICE');
+ assert.equal((await call('A','person',{to:b.save.code})).history.length,1);
+ console.log('PASS · anonymous lock, signup, nickname uniqueness, concurrent claim and queue, two riders, squad chat, leader transfer, race history and profile after Worker reload.');
+ const requestBack={rematch:x.id};
+ const next=await call('A','join',requestBack);
+ assert.equal(next.phase,'queue');assert.equal(next.returnCount,2);assert.equal(next.ms,0);assert(next.host);
+ assert.equal(next.i,run.i);assert.notEqual(next.id,x.id);
+ assert.equal((await call('A','join',requestBack)).roster.length,1);
+ assert((await call('C','join',requestBack)).error);assert((await call('C','join',{room:next.id})).error);
+ assert((await call('A','invite',{to:c.save.code})).error);
+ const outsider=await call('C','join');assert.notEqual(outsider.id,next.id);
+ assert.equal((await call('B','join',{...requestBack,practice:true,endless:true})).phase,'queue');
+ assert((await call('A','startLobby',{id:next.id})).counting);now+=5000;
+ await call('A','sync',{id:next.id});await call('B','sync',{id:next.id});now+=5000;
+ const back=await call('B','sync',{id:next.id});
+ assert.equal(back.id,next.id);assert(back.rematch&&!back.practice&&!back.endless);
+ assert.equal(back.phase,'run');assert.equal(back.i,run.i);assert.equal(back.seed,run.seed);assert.equal(back.laps,2);
+ // The original join requests race. A hosts this rematch even when B hosted first.
+ assert.deepEqual(back.roster.slice(0,2).map(q=>q.name).sort(),run.roster.slice(0,2).map(q=>q.name).sort());
+ assert.deepEqual(back.roster.slice(2),run.roster.slice(2));
+ assert.equal((await call('A','sync',{id:next.id})).phase,'run');
+ assert.equal((await call('A','hello')).save.career.runs,1);
+ console.log('PASS private rematch, ready start, same course and opponents, new ID and isolated public queue');
+ assert.equal(back.start,23200);
+ now+=back.start+10;
+ await Promise.all(['A','B'].map(key=>call(key,'sync',{id:next.id,playing:true})));
+ for(let n=0;n<210;n++){
+   now+=1800;
+   const first=await call('A','sync',{id:next.id,playing:true}),second=await call('B','sync',{id:next.id,playing:true});
+   if(first.reward&&second.reward)break;
+ }
+ const waitingBack=await call('B','join',{rematch:next.id});assert.equal(waitingBack.phase,'queue');
+ now+=30010;
+ assert.equal((await call('B','sync',{id:waitingBack.id})).phase,'queue');
+ assert.match((await call('B','startLobby',{id:waitingBack.id})).error,/original players/);
+ now+=10000;
+ const waitingSolo=await call('B','sync',{id:waitingBack.id});
+ assert(waitingSolo.rematch&&!waitingSolo.counting&&waitingSolo.roster.length===1);
+ assert.equal((await call('A','join',{rematch:next.id})).id,waitingBack.id);
+ assert((await call('B','startLobby',{id:waitingBack.id})).counting);
+ await call('A','cancel',{id:waitingBack.id});
+ assert(!(await call('B','sync',{id:waitingBack.id})).counting);
+ assert.equal((await call('A','join',{rematch:next.id})).id,waitingBack.id);
+ assert.equal((await call('B','startLobby',{id:waitingBack.id})).ms,10000);
+ now+=5000;await call('A','sync',{id:waitingBack.id});now+=5000;
+ const replayed=await call('B','sync',{id:waitingBack.id});
+ assert(!replayed.solo&&replayed.rematch&&replayed.i===run.i&&replayed.roster.filter(x=>x.bot).length===3);
+ assert((await call('C','join',{rematch:next.id})).error);
+ const fresh=await call('A','join');assert.equal(fresh.phase,'queue');assert(!fresh.rematch);assert.notEqual(fresh.id,waitingBack.id);
+ console.log('PASS ranked rematch waits for a second rider, Play again starts public matchmaking');
+ const solo=await call('C','join',{practice:true});
+ for(const seat of [1,2,3,4])await call('C','cpuSeat',{id:solo.id,seat,add:true});
+ await call('C','startLobby',{id:solo.id});now+=10000;
+ const bots=await call('C','sync',{id:solo.id});
+ assert.equal(bots.phase,'run');assert(bots.solo&&bots.practice);
+ now+=3150;
+ assert.equal((await call('C','sync',{id:solo.id,inRace:true})).phase,'run','Practice lost after map draw');
+ const riders=bots.roster.map((_,j)=>Core.startState(bots,j));
+ for(let i=0;i<9000&&!riders[0].done;i++)Core.advance(riders,bots.roster,[]);
+ now+=31000+Math.ceil(riders[0].t/0.06);
+ const results=await call('C','verify',{id:solo.id,log:[],until:riders[0].t,final:true});
+ assert(results.reward?.practice,results.error);assert.equal(results.reward.pts,0);
+ const practiceRoom=await call('C','join',{rematch:solo.id});
+ assert.equal(practiceRoom.roster.length,5);await call('C','startLobby',{id:practiceRoom.id});now+=10000;
+ const practice=await call('C','sync',{id:practiceRoom.id});
+ assert(practice.solo&&practice.practice&&practice.rematch,practice.error);
+ assert.equal(practice.seed,bots.seed);assert.equal(practice.i,bots.i);
+ assert.deepEqual(practice.roster.map(v=>v.name),bots.roster.map(v=>v.name));
+ const repeatedPractice=await call('C','join',{rematch:solo.id});
+ assert.equal(repeatedPractice.id,practice.id);
+ const endless=await call('C','join',{endless:true});
+ now+=6000;
+ const bank=await call('C','verify',{id:endless.id,log:[],until:0,final:true});assert(bank.reward,bank.error);
+ const retry=await call('C','join',{rematch:endless.id});
+ assert(retry.endless&&retry.rematch&&retry.seed===endless.seed,retry.error);
+ console.log('PASS solo practice rematch, bots and Endless route after banking');
+ Date.now=real
+}

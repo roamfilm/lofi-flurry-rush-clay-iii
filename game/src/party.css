@@ -1,0 +1,292 @@
+.tokenBrand {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: inline-block;
+  vertical-align: middle;
+}
+.walletCard .tokenBrand {
+  width: 32px;
+  height: 32px;
+}
+#choose #course {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+#course svg,
+#squadHome svg {
+  width: 26px;
+  height: 26px;
+}
+#choose #course svg:last-child {
+  width: 17px;
+  height: 17px;
+  opacity: 0.7;
+}
+#squadTitle {
+  white-space: nowrap;
+}
+#name,
+.rider b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  display: block;
+}
+.talkSwitch,
+.teamForm,
+.teamHero,
+.squadBank {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0;
+}
+.talkSwitch {
+  padding: 5px;
+  background: #ddecfa;
+  border-radius: 22px;
+}
+.talkSwitch button {
+  flex: 1;
+  border-radius: 18px;
+  padding: 12px 5px;
+  font-size: 15px;
+  background: transparent;
+  box-shadow: none;
+  color: #315784;
+}
+.talkSwitch .selected {
+  background: #1665db;
+  color: white;
+  box-shadow: 0 3px 8px #0152a529;
+}
+.teamForm input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+}
+.teamHero,
+.squadBank {
+  border-radius: 22px;
+  padding: 18px;
+  background: #e6f4ff;
+  line-height: 1.35;
+}
+.squadBank {
+  background: linear-gradient(110deg, #14335e, #145db7);
+  color: white;
+}
+#content .squadBank small {
+  color: #edfaff;
+}
+#content .squadBank b {
+  color: white;
+}
+#content #mapTrack small {
+  color: #effaff;
+}
+.teamHero > div,
+.squadBank > div {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.teamHero small,
+.squadBank small {
+  margin-top: 4px;
+  display: block;
+}
+.teamBadge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+  height: 62px;
+  background: linear-gradient(#2767b4, #153665);
+  border-radius: 19px;
+  color: white;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+.teamBadge svg {
+  width: 31px;
+  height: 31px;
+}
+.teamList,
+.friendInbox {
+  max-height: 41vh;
+  overflow: auto;
+  padding: 6px 4px;
+}
+.mapstage {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  --card: clamp(144px, 32vw, 192px);
+  background: #081e46;
+  margin-top: 12px;
+}
+.mapstage:after {
+  content: '';
+  inset: 0;
+  position: absolute;
+  pointer-events: none;
+  background: linear-gradient(90deg, #051636a8, transparent 32% 68%, #051636a8);
+}
+#mapTrack {
+  display: flex;
+  align-items: center;
+  height: 242px;
+  width: 100%;
+}
+#mapTrack > div {
+  flex: 0 0 var(--card);
+  height: 210px;
+  border-radius: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  background: linear-gradient(165deg, var(--tone), #0c2851);
+  color: white;
+  transform: scale(0.94);
+  transition:
+    transform 0.24s,
+    box-shadow 0.24s;
+}
+#mapTrack > div.landed {
+  box-shadow:
+    0 0 0 4px #ffdb59,
+    0 0 32px #f9d6427a;
+  transform: scale(0.99);
+}
+#mapTrack small {
+  color: #ecfaff;
+  font-size: 12px;
+}
+#mapTrack b {
+  font-size: 19px;
+}
+.trackSeal {
+  display: grid;
+  place-items: center;
+  width: 51px;
+  height: 51px;
+  border-radius: 50%;
+  background: #177fcd;
+}
+.trackSeal svg {
+  width: 65%;
+  height: 65%;
+}
+.map1 {
+  background: #65399a;
+}
+.map2 {
+  background: #0698ad;
+}
+.map3 {
+  background: #d34868;
+}
+#mapTrack .trackSeal {
+  width: 82px;
+  height: 82px;
+  background: #ffffff22;
+  box-shadow: 0 0 0 2px #ffffff55;
+}
+.needle {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 30px;
+  width: 38px;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  background: #ffda45;
+  z-index: 2;
+}
+.mapResult {
+  text-align: center;
+  font-size: 24px;
+  margin: 18px 0 5px;
+}
+@media (max-width: 620px) {
+  .teamHero,
+  .squadBank {
+    padding: 10px;
+    gap: 6px;
+  }
+  .teamHero .teamBadge {
+    display: none;
+  }
+  .talkSwitch button {
+    font-size: 13px;
+  }
+  .teamList .rider {
+    flex-wrap: wrap;
+  }
+  .teamForm button {
+    font-size: 14px;
+  }
+  .teamHero b {
+    font-size: 15px;
+  }
+  #squadHome svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.seasonTotal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: linear-gradient(125deg, #1453b2, #007cb7);
+  border-radius: 20px;
+  padding: 14px 18px;
+  margin-bottom: 10px;
+}
+#content .seasonTotal small,
+#content .seasonTotal b {
+  color: white;
+  display: inline;
+  margin: 0;
+}
+.seasonTotal b {
+  font-size: 22px;
+}
+.slot b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  display: block;
+}
+#content .teamHero b {
+  overflow-wrap: anywhere;
+}
+#content .teamHero .teamBadge b,
+#content .teamList .teamBadge b {
+  color: #fff;
+}
+@media (max-width: 500px) {
+  .seasonTotal {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .slot b {
+    font-size: 11px;
+  }
+  .teamList .rider > div {
+    max-width: calc(100% - 58px);
+  }
+}

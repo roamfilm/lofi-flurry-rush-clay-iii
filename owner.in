@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Race desk · Flurry Rush</title><style nonce="@@nonce@@">
+@font-face{font-family:Round;src:url("@@nunito.woff2@@")}
+@font-face{font-family:Peak;src:url("@@luckiest-guy.woff2@@")}
+:root{color-scheme:dark;font-family:Round,system-ui,sans-serif;color:#f3faff;background:#04183d;font-weight:800}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 79% -18%,#147cce 0,transparent 47%),linear-gradient(135deg,#0a326a,#04183d 55%)}
+main{max-width:1220px;margin:auto;padding:32px 38px 48px}
+header,.brand,nav,form,.spread,.who,.line{display:flex;align-items:center;gap:12px}
+header,.spread,.line{justify-content:space-between}
+header{padding-bottom:21px;border-bottom:1px solid #bddcff45}
+.brand img{border:2px solid white;border-radius:50%;width:53px;height:53px}
+.brand strong,h1,h2{font:400 25px/1.06 Peak,system-ui;margin:0}
+small,.over{font-size:12px;text-transform:uppercase;letter-spacing:.105em;color:#87ddff;font-weight:900}
+a{color:inherit;text-decoration:none}nav a{color:#d4edff;font-size:15px}nav a+a{border-left:1px solid #80d3ff7a;padding-left:16px}
+h1{font-size:clamp(42px,6vw,70px);margin:11px 0 0}
+h2{font-size:29px;margin:7px 0}
+p{margin:4px 0 12px;color:#c7e7ff;font-size:15px;line-height:1.5}
+button,input,.cta,select{font:inherit;color:inherit;border:1px solid #78baf477;background:#0a3872;border-radius:16px;padding:11px 15px;min-width:0}
+button,.cta,select{cursor:pointer}button:hover,.cta:hover,nav a:hover{filter:brightness(1.13)}button:disabled{opacity:.6;cursor:wait}
+:focus-visible{outline:3px solid #ffdd56;outline-offset:3px}input{width:100%;flex:1;background:#041f48}
+input::placeholder{color:#aacced}
+.cta{background:linear-gradient(#fff8a0,#ffcf2e 52%,#ffaf0b 53%,#ff8507);border:2px solid #fff398;color:#082852;box-shadow:0 4px #021835;font-weight:1000;white-space:nowrap}
+.title{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:30px 0 19px}
+.metrics,.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.metrics>div,.box{background:linear-gradient(145deg,#104789db,#062657ec);border:1px solid #91d2ff61;border-radius:24px;padding:20px 23px;box-shadow:0 9px 22px #00112a40}
+.metrics b{display:block;font-size:36px;line-height:1.1;margin-top:5px;color:#fff}
+.metrics div:first-child b{color:#76f2ec}
+.cols{grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);margin-top:17px;align-items:start}
+.side{display:grid;gap:17px;min-width:0}
+.box{min-width:0;background:#082a5ae8;padding:24px}
+#feed{overflow:auto;max-height:344px;margin-top:13px}
+#feed button{width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center;background:transparent;border:0;border-top:1px solid #80cfff33;border-radius:0;padding:13px 10px;gap:6px}
+#feed .active{background:#14529c;border-radius:14px;color:#ffea88}
+time,.meta{display:block;font-size:13px;color:#b6d6ef;font-weight:700}
+.line{padding:9px 0;border-top:1px solid #bde1ff26}.line b{color:#ffde55;min-width:27px}
+.tag{border:1px solid #5ad8eb70;color:#80e9ff;border-radius:30px;padding:5px 10px;font-size:12px}
+#results{margin:14px 0 22px}#watch{display:inline-block}#watch[hidden]{display:none}
+#thread{max-height:300px;overflow:auto;scrollbar-width:thin}
+.bubble{padding:12px 16px;background:#12427c;margin:10px 0;border-radius:15px;border-top-left-radius:4px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+.bubble.me{background:#bce8ff;color:#071f4a;margin-left:14%;border-radius:16px 4px 16px 16px}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.quick button{font-size:13px;padding:7px 11px;color:#dcf4ff}
+#status{margin:0;color:#ffdc69}#status:empty{display:none}
+#hint{font-size:13px;margin-top:11px}#ask{gap:8px}
+#ask button{background:#70ebff;color:#042552;font-weight:1000}
+#useAI{width:auto;flex:none}label{font-size:14px;cursor:pointer}
+@media(max-width:860px){.cols{grid-template-columns:1fr}main{padding:20px}.metrics{grid-template-columns:1fr 1fr}.metrics>div,.box{padding:17px}.title{align-items:center}.title h1{font-size:44px}.brand strong{font-size:21px}nav{gap:8px}nav a{font-size:13px}nav a+a{padding-left:8px}nav a:first-child{display:none}}
+@media(max-width:500px){main{padding:16px 12px}.metrics,.cols{gap:9px}.metrics>div{padding:13px}small,.over{font-size:10px}.spread{flex-wrap:wrap}.box{border-radius:20px}.title{margin:18px 0 12px}.title h1{font-size:35px}input,button{padding:10px 12px}.brand img{width:44px;height:44px}.brand{gap:7px}.brand strong{font-size:18px}.line{font-size:14px}#feed button{font-size:14px}.who{gap:4px}}
+[hidden]{display:none!important}
+.creditNav{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:22px 0 0}
+.creditNav a{font-size:15px;display:block;border-radius:30px;padding:9px 16px;color:#b5d8ff}
+.creditNav a.active{color:#062656;background:#9ceaff}
+#credits .title{align-items:center;margin:22px 0 10px}
+#credits .title h1{font-size:clamp(36px,5vw,58px)}
+#credits .cols{grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);align-items:stretch}
+#credits p{font-weight:700}
+#credits .box{box-shadow:0 10px 22px #000f2624,inset 0 1px #fffffe0c}
+#roster{max-height:366px;overflow:auto;margin-top:12px;scrollbar-width:thin}
+#roster button,#to,.choice,.giftLog{display:flex;gap:12px;align-items:center}
+#roster button{width:100%;text-align:left;padding:11px;background:transparent;border-color:transparent}
+#roster button:hover{background:#0d3c77}
+#roster b,#to b{display:block;font-size:17px;overflow-wrap:anywhere}
+#roster button.selected,.pack.selected,#wallet button.selected{background:#134e8a;border-color:#64edff;box-shadow:inset 0 0 0 1px #64edff}
+#roster .presence{margin-left:auto;font-size:12px;color:#a4c2e3}
+#roster .online{color:#7ffbd0}
+.initial{min-width:40px;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(130deg,#156591,#3931aa);border:2px solid #81d5fa;color:white}
+#to{border-radius:16px;background:#041f48;padding:12px 14px;margin-top:14px;min-height:68px;flex-wrap:wrap}
+#to .funds{margin-left:auto;font-size:14px;display:flex;gap:7px 15px;flex-wrap:wrap}
+#to .funds span{display:flex;align-items:center;gap:5px}
+#to p{margin:0}
+#wallet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:16px 0 11px}
+#wallet button,.pack{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 5px}
+#wallet button{color:#e5f7ff}
+.coin{width:23px;height:23px;flex:none;filter:drop-shadow(0 2px 3px #010e32b0)}
+#packs{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.pack{flex-direction:column;gap:3px;min-height:77px;background:#0d3469}
+.pack .choice{gap:6px;font-size:21px;line-height:1.2}
+.pack .meta{font-size:13px}
+#packs .selected .meta{color:#dcf9ff}
+#reviewGift{width:100%;font-size:18px;margin-top:16px}
+#reviewGift:disabled{cursor:default;box-shadow:none;opacity:.52}
+#delivery{margin-top:18px}
+.giftLog{display:grid;grid-template-columns:1.1fr 1.1fr 1fr 1fr;align-items:center;border-top:1px solid #92cfff40;padding:14px 0}
+.giftLog span{min-width:0;overflow-wrap:anywhere}
+.giftLog .gain{color:#89ffe3}
+#confirmation{background:linear-gradient(155deg,#104581,#041d45);padding:27px;width:min(425px,94vw);color:white;border:1px solid #80cced;border-radius:26px;box-shadow:0 22px 90px #001436ce}
+#confirmation::backdrop{background:#010c23c9}
+#confirmation h2{margin-bottom:15px}
+#confirmData{margin:8px 0 14px}
+#confirmData .line{padding:10px 0}
+#confirmData b{color:#8df5ff}
+#confirmData span{text-align:right}
+#confirmIssue,.warn{color:#ffda83}
+#confirmation button{flex:1}
+#credits .done{padding:13px 15px;background:#0b535b;color:#afffdf;border-radius:16px;margin-top:10px}
+#credits .done b{display:block}
+#credits .done .meta{color:#d0fff1;overflow-wrap:anywhere}
+#receiptLog{max-height:480px;overflow:auto;scrollbar-width:thin}
+#credits .eyebrow{margin-bottom:10px}
+.demoBand{margin:0 0 14px;border-radius:14px;background:#ffe379;padding:10px 16px;color:#092655;font-size:15px;text-align:center}
+@media(max-width:860px){#credits .cols{grid-template-columns:1fr}#roster{max-height:196px}#to .funds{margin-left:0}#to{gap:10px}.giftLog{grid-template-columns:1fr 1fr;gap:7px 14px}#credits .title{margin-top:20px}}
+@media(max-width:510px){#credits .title h1{font-size:32px}#credits .title{gap:6px}#credits .box{padding:15px}#credits .title button{padding:8px 10px;font-size:14px}#packs{grid-template-columns:1fr 1fr}#credits .pack .choice{font-size:18px}#credits h2{font-size:23px}.creditNav{margin-top:12px}#credits .title h1{margin:0}#roster{max-height:157px}.giftLog{font-size:14px}#credits .meta{font-size:12px}#confirmation{padding:19px}#credits .title{margin-top:16px}#confirmation .spread{gap:7px}#confirmation button{padding-inline:10px}}
+
+#itemTools:not([hidden]){display:grid;grid-template-columns:minmax(116px,.92fr) minmax(0,1.2fr);gap:8px;margin-bottom:12px}
+#itemTools input,#itemTools select{background:#061e42;border:1px solid #4279ac;min-width:0;color:white;font:inherit;padding:8px;border-radius:12px;width:100%}
+#packs.collection{max-height:345px;overflow-y:auto;overscroll-behavior:contain;scrollbar-color:#489ce9 #0d2951;padding:3px}
+#packs.collection .pack{min-width:0;overflow-wrap:anywhere;padding:8px}
+#packs.collection .choice{font:800 15px/1.22 Nunito,system-ui,sans-serif}
+#packs.collection .meta{font-size:12px}
+#packs.collection .pack[data-sku=collection]{grid-column:1/-1;background:linear-gradient(115deg,#442887,#1e5397);border:1px solid #bc9eff}
+#packs.collection .pack[data-sku=collection].selected{border-color:#64edff}
+#wallet button{min-width:0;font-size:clamp(12px,2.9vw,16px);gap:4px}
+@media(max-width:440px){#wallet{gap:5px}#wallet button .coin{display:none}#packs.collection{max-height:265px}}
+.loginNotice{display:flex;align-items:center;gap:10px;padding:12px;border-radius:12px;background:#041f48;color:#d2eeff;cursor:pointer;font-size:15px;font-weight:800}
+.loginNotice input{width:20px;height:20px;min-height:0;margin:0;flex:none;accent-color:#6fe4ff;cursor:pointer}
+#codes h1{font-size:clamp(34px,5vw,58px)}
+#codes :is(input,select){display:block;width:100%;font-size:16px;min-height:46px;border-radius:13px;margin-top:5px;padding:10px 11px}
+#codes label{display:block;min-width:0;margin-top:13px;color:#bae7ff;font-size:14px}
+#codes select{color:white}#codes input{color:white}
+#codes .duo{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.15fr);gap:10px;align-items:end}
+#codes #selection,.promoRow,#promoSummary{overflow-wrap:anywhere}
+#codes #selection:not(:empty){background:#041b42;border-radius:15px;margin-top:15px;color:#97ffe6;padding:9px 14px}
+#codes #selection .spread{padding:4px 0;flex-wrap:nowrap}#selection button{padding:5px 10px}
+#codes #codeReview{flex:1}
+#codes #dateHint{margin:14px 0}
+#codes #formError,#codes #promoIssue{color:#ffb6a7;margin:13px 0 0}
+#codeNote:not(:empty){padding:14px 16px;border:1px solid #84f7e4;background:#0c4259;border-radius:14px;overflow-wrap:anywhere}
+#archive{background:linear-gradient(150deg,#103e75,#051e4a)}
+.promoRow{background:#061c43;border-radius:16px;border:1px solid #629fde80;margin:14px 0;padding:15px}
+.promoRow .spread{flex-wrap:wrap;gap:7px}.promoRow strong{font-size:21px;color:#ffdf62;min-width:0}
+.promoRow b{display:block;margin:11px 0 6px}.promoRow p,#promoSummary p{margin:7px 0}
+.promoRow button{padding:8px 12px;font-size:14px;border-radius:12px}
+#codes time{font:800 14px Round;display:block;color:#9df8ea;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.codeStatus{background:#16426c;color:#cfecff;padding:5px 12px;border-radius:22px;font-size:13px}
+.codeStatus[data-state=Ongoing]{color:#90ffde;background:#0c504f}
+.codeStatus[data-state=Expired],.codeStatus[data-state=Stopped]{color:#ffd6de;background:#722747}
+#promoModal{width:min(455px,93vw);padding:23px;border:1px solid #75cfff;border-radius:24px;color:white;background:linear-gradient(145deg,#0f4380,#061c44)}
+#promoModal::backdrop{background:#010c24d9}
+#promoSummary{max-height:48vh;overflow:auto;color:#ffe57c}
+#codes #promoRows{max-height:765px;overflow:auto;scrollbar-width:thin}
+#codes .stopCode{color:#ffdbdd;background:#572545;border-color:#c35370}
+#codes :is(button,input,select):disabled{opacity:.58;cursor:default}
+@media(max-width:500px){#codes .title{align-items:center;gap:6px}#codes .title button,#codes #addReward{padding:10px;font-size:14px}#codes .box{padding:15px}#codes .duo{gap:6px}#codes .spread{gap:6px}#codes .cta{padding-inline:12px}}
+</style></head>
+<body><main>
+<header><div class="brand"><img src="@@lofi-guide.png@@" alt=""><div><strong>Flurry Rush</strong><div class="over">RoamFilm · Owner</div></div></div><nav><a href="/">Open game</a><a href="/signout-with-chatgpt?return_to=/">Sign out</a></nav></header>
+<div class="creditNav"><a id="raceTab" href="/owner?panel=assistant">Race desk</a><a id="creditTab" href="/owner?panel=credits">Send currency</a><a id="codesTab" href="/owner?panel=codes">Redeem codes</a><a href="/?inbox=help">Live Support</a><a href="/?inbox=pay">Payments</a><a href="/?inbox=owners">Owners</a></div>
+<section id="codes" hidden>
+ <div class="title"><h1>Redeem codes</h1><button id="codesRefresh">Refresh</button></div>
+ <div id="codeNote" role="status"></div>
+ <div class="cols">
+ <section class="box" id="editor">
+ <small id="codeKicker">New promotion</small><h2 id="editorTitle">Create a code</h2>
+ <label>Reward code<input id="promoName" placeholder="e.g. FRESHPOWDER" maxlength="64" spellcheck="false" autocomplete="off"></label>
+ <div id="chooser">
+ <div class="duo"><label>Category<select id="promoCategory"></select></label><label>Reward<select id="promoItem"></select></label></div>
+ <div class="duo"><label>Quantity<input type="number" min="1" step="1" value="1" id="promoAmount"></label><button id="addReward">+ Add reward</button></div>
+ </div>
+ <div id="selection"></div>
+ <div class="duo"><label>Eligibility<select id="promoFor"><option value="all">All players</option><option value="first">First players</option></select></label>
+ <label>Player limit<input id="promoLimit" type="number" min="1" step="1" disabled placeholder="Unlimited"></label></div>
+ <label>Expiry<select id="promoWhen"><option value="keep" hidden>Keep current expiry</option><option value="duration">Countdown from save</option><option value="date">Set date and time</option><option value="none">No expiry</option></select></label>
+ <div class="duo" id="lengthChoice"><input type="number" id="promoLength" aria-label="Duration" min="1" step="1" value="24"><select id="promoUnits" aria-label="Unit"><option value="60000">Minutes</option><option value="3600000" selected>Hours</option><option value="86400000">Days</option></select></div>
+ <input type="datetime-local" id="promoDate" hidden aria-label="Local expiry date and time">
+ <label id="runStatus" hidden>Availability<select id="promoState"><option value="live">Active</option><option value="stop">Stopped</option></select></label>
+ <p id="dateHint"></p>
+ <div class="spread"><button id="leaveEdit" hidden>Cancel</button><button class="cta" id="codeReview">Review code</button></div>
+ <p id="formError" role="alert"></p>
+ </section>
+ <section class="box" id="archive"><small>Owner history</small><h2>All codes</h2>
+ <p>One redemption per player. Stopping a code keeps rewards already sent to Inbox.</p>
+ <div id="promoRows">Loading codes…</div>
+ <button id="moreCodes" hidden>Show older codes</button></section>
+ </div>
+ <dialog id="promoModal" aria-labelledby="promoTitle"><small>Owner desk</small><h2 id="promoTitle"></h2>
+ <div id="promoSummary"></div><p id="promoIssue" role="alert"></p>
+ <div class="spread"><button id="closeCode">Cancel</button><button id="saveCode" class="cta">Confirm</button></div></dialog>
+</section>
+<section id="credits" hidden>
+<div class="title"><h1>Send currency</h1><button id="reloadGifts">Refresh</button></div>
+<p>Send a gift to a rider’s Inbox. They can claim it when they sign in. No payment is taken.</p>
+<div id="giftStatus" role="status" aria-live="polite"></div>
+<div id="giftActions" class="cols">
+<section class="box" id="riderPanel"><small>01 / Recipient</small><h2>Choose a rider</h2>
+<form id="lookup"><input type="search" placeholder="Name, #ID or code" id="riderTerm" aria-label="Name, #ID or code" maxlength="32" autocomplete="off"><button>Search</button></form>
+<div id="roster"></div>
+</section>
+<section class="box" id="packPanel"><small>02 / Shop</small><h2>Choose a gift</h2>
+<div id="to"></div>
+<div id="wallet"><button data-fund="cash">Drops</button><button data-fund="diamonds">Diamonds</button><button data-fund="items">Items</button></div>
+<div id="itemTools" hidden><select aria-label="Item group" id="giftGroup"><option value="">All items</option></select><input type="search" id="giftFilter" placeholder="Find an item" aria-label="Find an item" maxlength="60"></div>
+<div id="packs"></div>
+<button class="cta" id="reviewGift" disabled>Review delivery</button>
+</section>
+</div>
+<section class="box" id="delivery"><small>Owner history</small><h2>Recent deliveries</h2><div id="receiptLog"></div></section>
+<dialog id="confirmation" aria-labelledby="confirmTitle">
+<small>Owner approval</small><h2 id="confirmTitle">Confirm delivery</h2>
+<div id="confirmData"></div>
+<p id="confirmTip">Check the player code carefully. The recipient must claim this gift in their Inbox.</p>
+<label class="loginNotice"><input type="checkbox" id="giftLoginNotice">Show once at next login</label>
+<p id="confirmIssue" role="alert"></p>
+<div class="spread"><button id="cancelGift" autofocus>Cancel</button><button class="cta" id="sendGift">Confirm send</button></div>
+</dialog>
+</section>
+<section id="raceView">
+<div class="title"><h1>Race desk</h1><button id="refresh">Refresh</button></div>
+<p id="status" role="alert">Loading race data…</p>
+<div class="metrics" id="stats" tabindex="-1"><div><small>Online now</small><b id="active">–</b></div><div><small>Riders</small><b id="riders">–</b></div><div><small>Races · 24h</small><b id="recent">–</b></div><div><small>Recorded races</small><b id="races">–</b></div></div>
+<div class="cols"><div class="side">
+<section class="box" id="assistant"><div class="spread"><h2>Ask the desk</h2><span class="tag" id="engine">Race reports</span></div>
+<p id="scope">Choose a race to review it.</p><div id="thread" aria-live="polite"></div>
+<div class="quick"><button>Who won?</button><button>Any wipeouts?</button><button>Riders online?</button><button>Last 24 hours?</button></div>
+<form id="ask"><input id="q" maxlength="400" required placeholder="How close was the finish?" aria-label="Race question"><button>Ask</button></form>
+<p id="hint">Built-in reports use saved results and activity counts.</p>
+<label hidden id="opt"><input type="checkbox" id="useAI"> Ask OpenAI with my question and anonymous race stats</label>
+</section>
+<section class="box"><small>Final lap</small><h2 id="course">Race results</h2><span class="meta" id="chosen"></span><div id="results"></div><a hidden class="cta" id="watch">Watch full replay</a></section></div>
+<section class="box" id="replays"><small>Replay archive</small><h2>Find a race</h2><p>Browse the latest 80 or enter a game ID.</p>
+<form id="search"><input id="game" required maxlength="32" placeholder="Game ID" spellcheck="false" autocomplete="off" aria-label="Game ID"><button>Find</button></form><div id="feed"></div>
+</section></div></section></main>
+<script nonce="@@nonce@@">
+'use strict';
+const $=id=>document.getElementById(id);
+const add=(parent,tag,value,cls='')=>{let e=document.createElement(tag);e.className=cls;e.textContent=value;parent.append(e);return e};
+let selected='',rev=0;
+async function api(action,data){
+ const r=await fetch('/api/'+action,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data),cache:'no-store',signal:AbortSignal.timeout(28000)});
+ if([401,403].includes(r.status)){location.reload();throw Error('Sign in again.')}
+ const value=await r.json();if(!r.ok)throw Object.assign(Error(value.error||'Unable to read race data.'),{status:r.status});return value
+}
+async function load(id='',goto=''){
+ const token=++rev;$('status').textContent='Loading race data…';
+ try{
+ const {metrics,race,list,ready}=await api('ownerDesk',{id});if(token!==rev)return;
+ $('status').textContent='';
+ for(const key of Object.keys(metrics))$(key).textContent=metrics[key].toLocaleString('en-US');
+ $('opt').hidden=!ready;if(!ready)$('useAI').checked=false;
+ if(selected!==(race?.id||''))$('thread').replaceChildren();
+ selected=race?.id||'';
+ $('scope').textContent=race?race.track+' · '+race.id:'You can ask about activity while waiting for the first race.';
+ $('course').textContent=race?.track||'No race yet';
+ $('chosen').textContent=race?'Game ID · '+race.id:'Finish a race to see the results here.';
+ $('watch').hidden=!race;$('watch').href='/?review='+encodeURIComponent(selected);
+ $('results').replaceChildren();$('feed').replaceChildren();
+ for(const q of race?.rows||[]){
+  const line=add($('results'),'div','','line'),who=add(line,'div','','who');
+  add(who,'b',q.place?'#'+q.place:'–');add(who,'span',q.name+(q.bot?' · Bot':''));add(line,'span',q.place?q.seconds.toFixed(2)+' s':'Out · '+q.d+' m')
+ }
+ for(const entry of list){
+  const button=add($('feed'),'button','',entry.id===selected?'active':'');
+  const side=add(button,'span',entry.track);add(side,'span',entry.id,'meta');
+  add(button,'time',new Date(entry.at).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}));
+  button.onclick=()=>{ $('game').value=entry.id;load(entry.id,'assistant') }
+ }
+ if(!list.length)add($('feed'),'p','No recordings yet.');
+ if(goto==='replays')$('game').focus();else if(goto==='assistant')$('q').focus({preventScroll:true});
+ if(['assistant','replays','stats'].includes(goto)&&innerWidth<=860)$(goto).scrollIntoView({block:'start'});
+ }catch(e){if(token===rev)$('status').textContent=e.message}
+}
+$('search').onsubmit=e=>{e.preventDefault();load($('game').value.trim(),'assistant')};
+$('refresh').onclick=()=>load(selected);
+$('useAI').onchange=()=>{$('engine').textContent=$('useAI').checked?'OpenAI':'Race reports';$('hint').textContent=$('useAI').checked?'Each AI request uses API credits. Keep private details out of your question.':'Built-in reports use saved results and activity counts.'};
+$('ask').onsubmit=async e=>{
+ e.preventDefault();const question=$('q').value.trim();if(!question||$('q').disabled)return;
+ const id=selected;$('q').value='';$('q').disabled=true;
+ const thread=$('thread');add(thread,'div',question,'bubble me');const reply=add(thread,'div','Checking…','bubble');thread.scrollTop=thread.scrollHeight;
+ try{const data=await api('ownerAsk',{id,question,ai:$('useAI').checked});reply.textContent=data.answer;add(reply,'span',data.source,'meta')}
+ catch(e){reply.textContent=e.message}finally{$('q').disabled=false;thread.scrollTop=thread.scrollHeight}
+};
+for(const b of document.querySelectorAll('.quick button'))b.onclick=()=>{if(!$('q').disabled){$('q').value=b.textContent;$('ask').requestSubmit()}};
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+function openCredits(){
+ let users=[],packs=[],items=[],rider=null,pack=null,currency='cash',revision=0,historyRev=0,sending=false,pending=null,attempted=false;
+ const storageKey='fr-gift-pending-v1';
+ const nf=n=>n.toLocaleString('en-US'),label=k=>k==='cash'?'Drops':'Diamonds',qty=p=>p.currency==='items'?(p.pack||p.name):nf(p.amount)+' '+label(p.currency);
+ const status=$('giftStatus'),dialog=$('confirmation');
+ const setActive=(el,b)=>{el.classList.toggle('selected',b);el.setAttribute('aria-pressed',String(b))};
+ const same=(a,b)=>a&&b&&a.code===b.code&&a.alias===b.alias;
+ function icon(k){
+  const art=document.createElement('span');art.className='coin';art.setAttribute('aria-hidden','true');
+  art.innerHTML='<svg viewBox="0 0 28 28">'+(k==='cash'?'<path d="M14 2Q25 14 24 18A10 10 0 1 1 4 18Q3 14 14 2Z" fill="#22baff" stroke="#caf6ff" stroke-width="2"/><path d="M9 16Q7 21 13 22" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>':'<path d="M2 10L8 4H20L26 10L14 25Z" fill="#be6aff" stroke="#ecd9ff" stroke-width="2"/><path d="M2 10H26L14 25 9 10 14 4 19 10 14 25" fill="#9245eb" stroke="#edd9ff" stroke-width="1.3"/><path d="M8 4L14 4 9 10 2 10Z" fill="white"/>')+'</svg>';
+  return art;
+ }
+ function riderInfo(el,u){
+  add(el,'span',Array.from(u.alias)[0].toUpperCase(),'initial');
+  const name=add(el,'span','');add(name,'b',u.alias);add(name,'span',(u.number?'#'+u.number+' · ':'')+u.code,'meta');
+ }
+ function draw(){
+  $('to').replaceChildren();$('packs').replaceChildren();
+  if(!rider)add($('to'),'p','Select a rider to see their balance.');
+  else{
+   riderInfo($('to'),rider);
+   const funds=add($('to'),'div','','funds');
+   for(const k of ['cash','diamonds']){const item=add(funds,'span',nf(rider[k])+' '+label(k));item.prepend(icon(k))}
+  }
+  Array.from($('roster').querySelectorAll('button')).forEach((btn,i)=>setActive(btn,!!same(rider,users[i])));
+  for(const el of $('wallet').children)setActive(el,el.dataset.fund===currency);
+  const isItems=currency==='items',group=$('giftGroup').value,term=$('giftFilter').value.toLowerCase().trim();
+  $('itemTools').hidden=!isItems;
+  $('packs').classList.toggle('collection',isItems);
+  const visiblePacks=isItems?(rider?items.filter(p=>(!group||p.group===group)&&(p.name+' '+p.group+' '+(p.details||'')).toLowerCase().includes(term)):[]):packs.filter(o=>o.currency===currency);
+  if(!visiblePacks.length)add($('packs'),'p',rider?'No matches. Try another category or search.':'Choose a rider first.');
+  for(const p of visiblePacks){
+   const btn=add($('packs'),'button','','pack');btn.dataset.sku=p.sku;
+   if(isItems){
+     add(btn,'b',p.name,'choice');
+     add(btn,'span',p.sku==='collection'?'All current cosmetics + one of each Special':p.details||p.group,'meta');
+   }else{
+     const amount=add(btn,'b',nf(p.amount),'choice');amount.prepend(icon(currency));
+     add(btn,'span',p.name,'meta');
+   }
+   if(p.first)add(btn,'span','First purchase','meta');else if(p.discount)add(btn,'span',p.discount+'% off · limited offer','meta');
+   btn.setAttribute('aria-label',qty(p)+' · '+(p.group||p.name));setActive(btn,pack?.sku===p.sku);
+   btn.onclick=()=>{pack=p;draw();$('packs').querySelector('[aria-pressed=true]')?.focus({preventScroll:true})}
+  }
+  $('reviewGift').disabled=!rider||!pack||!!pending||sending;
+  $('reviewGift').textContent=pack?'Review '+qty(pack):'Review delivery';
+ }
+ for(const b of $('wallet').children){
+  if(b.dataset.fund!=='items')b.prepend(icon(b.dataset.fund));
+  b.onclick=()=>{currency=b.dataset.fund;pack=null;draw();$('packs').scrollTop=0}
+ }
+ $('giftFilter').oninput=$('giftGroup').onchange=()=>{pack=null;draw();$('packs').scrollTop=0};
+ async function search(keep=false){
+  const seq=++revision,term=$('riderTerm').value.trim();
+  if(!keep){rider=pack=null;packs=[]}
+  $('roster').textContent='Finding riders…';draw();
+  try{
+   const res=await api('ownerRiders',{term});if(seq!==revision)return;
+   items=res.items||[];
+   if($('giftGroup').options.length===1)for(const g of new Set(items.map(i=>i.group)))$('giftGroup').add(new Option(g,g));
+   users=res.riders;rider=users.find(x=>same(rider,x))||null;packs=rider?.catalog||[];
+   $('roster').replaceChildren();
+   for(const u of users){
+    const btn=add($('roster'),'button','');riderInfo(btn,u);add(btn,'span',u.online?'Online':'Offline','presence'+(u.online?' online':''));
+    btn.onclick=()=>{rider=u;packs=u.catalog||[];pack=null;draw();if(innerWidth<=860)$('packPanel').scrollIntoView({block:'nearest'})}
+   }
+   if(!users.length)add($('roster'),'p','No matching rider. Check the name, #ID or player code.');
+   draw();
+  }catch(e){if(seq===revision){rider=null;draw();$('roster').textContent=e.message}}
+ }
+ async function log(){
+  const v=++historyRev,el=$('receiptLog');
+  try{
+   const {history}=await api('ownerDeliveries',{});if(v!==historyRev)return;
+   el.replaceChildren();
+   for(const q of history){
+    const row=add(el,'div','','giftLog');
+    const name=add(row,'span',q.alias);add(name,'span',(q.number?'#'+q.number+' · ':'')+q.code,'meta');
+    const item=q.currency==='items';
+    const amount=add(row,'span',item?q.pack:'+'+qty(q),'gain');add(amount,'span',item?'Item gift':q.pack,'meta');
+    const bal=add(row,'span',q.pending?'Awaiting claim':item?'Claimed':nf(q.starting)+' → '+nf(q.balance));add(bal,'span',q.pending?'In player Inbox':item?'In collection':'Balance at delivery','meta');
+    const date=add(row,'span',new Date(q.issued).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}));
+    const id=add(date,'span','ID '+q.ref.slice(0,8),'meta');id.title=q.ref;
+   }
+   if(!history.length)add(el,'p','Your last 50 confirmed deliveries will appear here.');
+  }catch(e){if(v===historyRev)el.textContent=e.message}
+ }
+ function review(){
+  const p=[...packs,...items,...users.flatMap(x=>x.catalog||[])].find(x=>x.sku===pending.sku);
+  if(!p){status.textContent='Search for the original rider to review this delivery.';return}
+  $('confirmTip').textContent=p.details?'One Inbox delivery with all 5 items for '+pending.alias+'. '+p.details:p.sku==='collection'?'Only '+pending.alias+' will receive all current cosmetics, one Name Card, one Revive Pass and one Snow Token. Existing unlocks are kept. They must claim this gift in Inbox.':'Check the player code carefully. The recipient must claim this gift in their Inbox.';
+  $('giftLoginNotice').checked=pending.showOnLogin===true;
+  $('giftLoginNotice').disabled=attempted;
+  $('confirmData').replaceChildren();
+  for(const [k,v] of [['Rider',pending.alias+(same(rider,pending)&&rider.number?' · #'+rider.number:'')],['Player code',pending.code],[p.group?'Item':'Pack',p.name],p.group?['Category',p.group]:['Credit','+'+qty(p)]]){
+    const row=add($('confirmData'),'div','','line');add(row,'span',k);add(row,'b',v);
+  }
+  $('confirmIssue').textContent=attempted?'Delivery status unknown. Retry this same ID to confirm it once.':'';
+  $('cancelGift').textContent=attempted?'Check history':'Cancel';
+  $('sendGift').textContent=attempted?'Retry safely':'Confirm send';
+  document.getElementById('sendGift').disabled=false;dialog.showModal();
+ }
+ function forget(){pending=null;attempted=false;try{sessionStorage.removeItem(storageKey)}catch{}}
+ function resume(){
+  status.className='warn';status.replaceChildren();
+  add(status,'p','A delivery is unconfirmed. Check recent deliveries or retry with the same ID.');
+  const b=add(status,'button','Review pending delivery');b.onclick=review;
+ }
+ $('reviewGift').onclick=()=>{
+  if(!rider||!pack||sending||pending)return;
+  pending={sku:pack.sku,alias:rider.alias,code:rider.code,ref:crypto.randomUUID()};review();
+ };
+ dialog.oncancel=e=>{if(sending)e.preventDefault()};
+ dialog.onclose=()=>{if(!attempted)forget();else if(pending){resume();log()}draw()};
+ $('cancelGift').onclick=()=>{if(!sending)dialog.close()};
+ $('sendGift').onclick=async()=>{
+  if(sending||!pending||!dialog.open)return;
+  if(!attempted&&$('giftLoginNotice').checked)pending.showOnLogin=true;
+  $('giftLoginNotice').disabled=true;
+  sending=true;attempted=true;$('cancelGift').disabled=$('sendGift').disabled=true;
+  $('confirmIssue').textContent='Checking delivery…';
+  try{
+   try{sessionStorage.setItem(storageKey,JSON.stringify(pending))}catch{}
+   const {receipt:r,repeat}=await api('ownerCredit',pending);
+   forget();pack=null;dialog.close();status.replaceChildren();status.className='done';
+   add(status,'b',(repeat?'Already sent · ':'Sent · ')+(r.currency==='items'?'':'+')+qty(r)+' to '+r.alias+' ('+r.code+')');
+   add(status,'span',(r.pending?'Awaiting Inbox claim':'Claimed')+'   /   ID '+r.ref,'meta');
+   status.scrollIntoView({block:'nearest'});await Promise.all([log(),search(true)]);
+  }catch(e){
+    const definite=e.status===400||e.status===409;
+    $('confirmIssue').textContent=definite?e.message:'Could not verify delivery. Retry with this same ID to avoid a duplicate.';
+    $('sendGift').textContent='Retry safely';
+    if(definite){forget();$('cancelGift').textContent='Close'}else $('cancelGift').textContent='Check history'
+  }finally{sending=false;$('cancelGift').disabled=false;$('sendGift').disabled=!pending;draw()}
+ };
+ dialog.addEventListener('close',()=>{$('sendGift').disabled=false});
+ $('riderTerm').oninput=()=>{++revision;rider=pack=null;packs=[];$('roster').textContent='Press Search to find this rider.';draw()};
+ $('lookup').onsubmit=e=>{e.preventDefault();search()};
+ $('reloadGifts').onclick=()=>{search();log()};
+ try{pending=JSON.parse(sessionStorage.getItem(storageKey));if(pending){attempted=true;$('riderTerm').value=pending.code;resume()}}catch{}
+ search();log()
+}
+function openCodes(){
+ let catalog=[],history=[],basket=[],editing=null,offset=0,rev=0,saving=false;
+ const fmt=n=>n.toLocaleString('en-US');
+ const date=t=>new Date(t).toLocaleString('en-US',{dateStyle:'medium',timeStyle:'short'});
+ const now=()=>Date.now()+offset;
+ const request=async data=>{
+   const res=await api('ownerCodes',data);
+   if(res.now)offset=res.now-Date.now();
+   return res;
+ };
+ const note=m=>$('codeNote').textContent=m;
+ const issue=m=>$('formError').textContent=m;
+ const option=(el,k,v)=>el.add(new Option(v,k));
+ const action=(parent,title,fn,css)=>{const b=add(parent,'button',title,css);b.onclick=fn;return b};
+ const dialog=$('promoModal'),ok=$('saveCode'),area=$('promoSummary');
+ $('closeCode').onclick=()=>dialog.close();
+ dialog.oncancel=e=>{if(saving)e.preventDefault()};
+ function show(title){
+   $('promoTitle').textContent=title;area.replaceChildren();$('promoIssue').textContent='';
+   ok.hidden=false;$('closeCode').textContent='Cancel';dialog.showModal();
+ }
+ function quantity(){
+   const opt=catalog.find(r=>r.sku===$('promoItem').value);
+   $('promoAmount').disabled=!opt?.counted;
+   $('promoAmount').value='1';
+ }
+ function items(){
+   const list=$('promoItem');list.replaceChildren();
+   for(const item of catalog)if(item.group===$('promoCategory').value)option(list,item.sku,item.name);
+   quantity();
+ }
+ $('promoItem').onchange=quantity;$('promoCategory').onchange=items;
+ function selection(){
+   const el=$('selection');el.replaceChildren();
+   for(const item of basket){
+     const row=add(el,'div','','spread');
+     add(row,'span',item.label);
+     action(row,'Remove',()=>{basket=basket.filter(r=>r!==item);selection()});
+   }
+ }
+ $('addReward').onclick=()=>{
+   const item=catalog.find(r=>r.sku===$('promoItem').value);
+   const count=Number($('promoAmount').value);
+   if(!item||!Number.isSafeInteger(count)||count<1)return issue('Choose a reward and a whole quantity above zero.');
+   if(basket.some(r=>r.sku===item.sku))return issue('Already added. Remove the reward to change its quantity.');
+   if((item.sku==='collection'&&basket.some(r=>r.group!=='Currency'))||
+     (item.group!=='Currency'&&basket.some(r=>r.sku==='collection')))return issue('Unlock all already includes every item. You may add Drops and Diamonds.');
+   basket.push({...item,amount:count,label:(item.counted?fmt(count)+' × ':'')+item.name+' · '+item.group});
+   issue('');selection();
+ };
+ function fields(){
+   const f=$('promoFor').value,w=$('promoWhen').value;
+   $('promoLimit').disabled=f==='all';
+   if(f==='all')$('promoLimit').value='';
+   $('promoLimit').placeholder=f==='all'?'Unlimited':'Players';
+   $('lengthChoice').hidden=w!=='duration';$('promoDate').hidden=w!=='date';
+   $('dateHint').textContent=w==='keep'?(editing?.expires?'Expires '+date(editing.expires):'No expiry'):
+    w==='date'?'Local time · '+Intl.DateTimeFormat().resolvedOptions().timeZone:
+    w==='duration'?'The timer starts when you confirm.':'Active until stopped or full.';
+ }
+ $('promoFor').onchange=$('promoWhen').onchange=fields;
+ function editor(r=null){
+   editing=r;basket=[];selection();issue('');
+   $('promoName').value=r?.display||'';$('promoName').disabled=!!r;
+   $('codeKicker').textContent=r?'Created '+date(r.created):'New promotion';
+   $('editorTitle').textContent=r?'Edit code':'Create a code';
+   $('codeReview').textContent=r?'Review changes':'Review code';
+   $('chooser').hidden=!!r;
+   if(r)$('selection').textContent=r.reward;
+   $('promoWhen').options[0].hidden=!r;$('promoWhen').value=r?'keep':'duration';
+   $('promoLength').value=24;$('promoUnits').value=3600000;
+   const dt=new Date(r?.expires||now()+86400000);
+   $('promoDate').value=new Date(dt.getTime()-dt.getTimezoneOffset()*60000).toISOString().slice(0,16);
+   $('promoFor').value=r?.capacity?'first':'all';$('promoLimit').value=r?.capacity||'';
+   $('promoState').value=r?.stopped?'stop':'live';
+   $('runStatus').hidden=$('leaveEdit').hidden=!r;fields();
+   if(r)$('editor').scrollIntoView({block:'start',behavior:'smooth'});
+ }
+ $('leaveEdit').onclick=()=>editor();
+ function review(data,code,reward){
+   const stop=data.stopped,create=data.op==='create';
+   const end=data.duration?now()+data.duration:data.expires;
+   if(!stop&&end!=null&&end<=now())return issue('Select a future date or a new countdown to reactivate.');
+   show(stop?'Stop redemptions?':create?'Create this code?':'Save changes?');
+   add(area,'b',code);add(area,'p',reward);
+   add(area,'p',(data.capacity?'First '+fmt(data.capacity)+' players':'All players')+' · One per account');
+   add(area,'p',stop?'Rewards already in Inbox will remain available.':end?'Ends '+date(end):'No expiry');
+   ok.textContent=stop?'Confirm stop':create?'Create code':'Save changes';
+   ok.onclick=async()=>{
+     if(saving)return;
+     saving=ok.disabled=$('closeCode').disabled=true;
+     try{
+       const result=await request(data);
+       dialog.close();editor();note((create?'Created ':stop?'Stopped ':'Updated ')+result.row.display);
+       await refresh();
+     }catch(e){$('promoIssue').textContent=e.message}
+     finally{saving=ok.disabled=$('closeCode').disabled=false}
+   };
+ }
+ $('codeReview').onclick=()=>{
+   issue('');
+   const r=editing,code=$('promoName').value.trim();
+   if(!code)return issue('Enter a code.');
+   if(!r&&!basket.length)return issue('Tap + Add reward before reviewing.');
+   const capacity=$('promoFor').value==='all'?null:Number($('promoLimit').value);
+   if(capacity!==null&&(!Number.isSafeInteger(capacity)||capacity<Math.max(1,r?.used||0)))return issue('Minimum player limit is '+Math.max(1,r?.used||0)+'.');
+   const when=$('promoWhen').value;
+   const data=r?{op:'edit',id:r.id,version:r.version,stopped:$('promoState').value==='stop'}:
+     {op:'create',code,rewards:basket.map(({sku,amount})=>({sku,amount}))};
+   data.capacity=capacity;data.confirm=true;
+   if(when==='duration'){
+     const n=Number($('promoLength').value);
+     if(!Number.isSafeInteger(n)||n<1)return issue('Set a positive whole duration.');
+     data.duration=n*Number($('promoUnits').value);
+     if(!Number.isSafeInteger(data.duration)||now()+data.duration>253402300799999)return issue('Choose a shorter duration.');
+   }else if(when==='date'){
+     data.expires=Date.parse($('promoDate').value);
+     if(!Number.isFinite(data.expires))return issue('Select a valid date and time.');
+   }else data.expires=when==='none'?null:r.expires;
+   review(data,code,r?r.reward:basket.map(v=>v.label).join(' + '));
+ };
+ function countdown(){
+   for(const row of $('promoRows').children){
+     const r=row.entry;if(!r)continue;
+     const diff=r.expires==null?null:Math.ceil((r.expires-now())/1000);
+     const expired=diff!=null&&diff<=0;
+     const state=r.stopped?'Stopped':expired?'Expired':r.capacity&&r.used>=r.capacity?'Full':'Ongoing';
+     const badge=row.querySelector('.codeStatus');badge.dataset.state=badge.textContent=state;
+     const two=v=>String(Math.floor(v)).padStart(2,'0');
+     row.querySelector('time').textContent=expired?'Expired '+date(r.expires):r.expires==null?'No expiry':
+      state!=='Ongoing'?'Ends '+date(r.expires):Math.floor(diff/86400)+'d '+two(diff/3600%24)+':'+two(diff/60%60)+':'+two(diff%60)+' left';
+     row.querySelector('.stopCode').hidden=state==='Stopped'||expired;
+   }
+ }
+ async function riders(r){
+   show('Redemptions');$('closeCode').textContent='Close';ok.hidden=true;
+   add(area,'b',r.display);let before;
+   const list=add(area,'div','');
+   const more=action(area,'Show more',read);
+   async function read(){
+     more.disabled=true;
+     try{
+       const result=await request({op:'riders',id:r.id,before});
+       if(!result.rows.length)add(list,'p','No redemptions yet.');
+       for(const v of result.rows){
+         add(list,'p',v.alias+(v.number?' #'+v.number:'')+' · '+date(v.redeemed)+' · '+(v.claimed?'Claimed':'In Inbox'));
+         before=v.id;
+       }
+       more.hidden=!result.more;
+     }catch(e){$('promoIssue').textContent=e.message}
+     finally{more.disabled=false}
+   }
+   await read();
+ }
+ function render(r){
+   const card=add($('promoRows'),'div','','promoRow');card.entry=r;
+   const top=add(card,'div','','spread');add(top,'strong',r.display);add(top,'span','','codeStatus');
+   add(card,'b',r.reward);add(card,'time','');
+   add(card,'p','Created '+date(r.created)+' · '+fmt(r.used)+' / '+(r.capacity?fmt(r.capacity):'All')+' redeemed');
+   const controls=add(card,'div','','spread');
+   action(controls,'Edit',()=>editor(r));
+   action(controls,'Riders',()=>riders(r));
+   action(controls,'Copy',async()=>{try{await navigator.clipboard.writeText(r.display);note('Code copied.')}catch{note('Select the code to copy it.')}});
+   action(controls,'Stop',()=>review({op:'edit',id:r.id,version:r.version,confirm:true,capacity:r.capacity,expires:r.expires,stopped:true},r.display,r.reward),'stopCode');
+ }
+ async function refresh(more=false){
+   const current=++rev;
+   $('moreCodes').disabled=true;
+   try{
+     const result=await request({op:'list',before:more?history.at(-1)?.id:undefined});
+     if(current!==rev)return;
+     if(!catalog.length){
+       catalog=result.items;
+       for(const cat of new Set(catalog.map(i=>i.group)))option($('promoCategory'),cat,cat);
+       items();$('addReward').disabled=false;
+     }
+     if(!more){history=[];$('promoRows').replaceChildren();$('promoRows').scrollTop=0}
+     history.push(...result.rows);
+     for(const row of result.rows)render(row);
+     if(!history.length)add($('promoRows'),'p','No codes yet. Your first code will appear here.');
+     $('moreCodes').hidden=!result.more;countdown();
+   }catch(e){note(e.message)}
+   finally{$('moreCodes').disabled=false}
+ }
+ $('codesRefresh').onclick=()=>{note('');refresh()};
+ $('moreCodes').onclick=()=>refresh(true);
+ $('addReward').disabled=true;editor();refresh();
+ setInterval(()=>{if(!document.hidden)countdown()},1000);
+}
+const args=new URLSearchParams(location.search),panel=args.get('panel')||args.get('desk');
+const credits=panel==='credits',codes=panel==='codes';
+$('codesTab').classList.toggle('active',codes);$('codes').hidden=!codes;
+$('creditTab').classList.toggle('active',credits);$('raceTab').classList.toggle('active',!credits&&!codes);
+$('raceView').hidden=credits||codes;$('credits').hidden=!credits;
+if(codes){document.title='Redeem codes · Flurry Rush';openCodes()}else if(credits){document.title='Send currency · Flurry Rush';openCredits()}else load('',panel);
+
+</script></body></html>

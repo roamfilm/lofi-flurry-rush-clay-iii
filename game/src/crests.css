@@ -1,0 +1,234 @@
+/* Enamel shields and squad cards. Only featured artwork gets a moving reflection. */
+.squadMark{display:block;flex:none;width:100%;height:100%;overflow:visible;pointer-events:none}
+.squadMark .crestGlide{opacity:0}
+#home #clubIcon,#home #squadCup{display:grid;place-items:center;flex:none;background:none;overflow:visible}
+#home #clubIcon{width:2.8em;height:2.8em}
+#home #squadCup{width:2.23em;height:2.23em}
+#home #clubIcon .squadMark,#home #squadCup .squadMark{width:100%;height:100%;filter:drop-shadow(0 2px 1px #010c35b8)}
+#home #squadBoard{border-color:#ffe49f;background:linear-gradient(145deg,#1c4d91,#071c49);gap:.45em}
+#home #squadBoard small{color:#ffe797}
+#home #extras #squadHome{
+ padding:.35em .65em;gap:.65em;border-color:var(--clubLight);
+ background:var(--clubPattern),radial-gradient(ellipse at 15% 120%,var(--clubTint),transparent 75%),linear-gradient(135deg,#102c64,#051d4b);
+ box-shadow:inset 0 2px #fff3,0 4px #041739d9,0 6px 11px #061a4e55;
+}
+#home #squadTitle{font-weight:1000;text-shadow:0 2px #021e4e;overflow-wrap:anywhere}
+#content .clubCard{
+ isolation:isolate;position:relative;overflow:hidden;
+ color:white;border:1.5px solid var(--clubLight);border-radius:19px;
+ background:var(--clubPattern),linear-gradient(108deg,transparent 0 61%,#99daff10 61% 65%,transparent 65% 67%,#c5ecff0c 67% 81%,transparent 81%),
+  radial-gradient(ellipse at 16% 127%,var(--clubTint),transparent 58%),linear-gradient(130deg,color-mix(in srgb,var(--clubTint) 47%,#031338),#071536 80%);
+ box-shadow:inset 0 2px #fff2,inset 0 -4px #030e3726,0 3px #042356,0 5px 10px #04193f28;
+ text-shadow:0 1px 2px #031a43;min-width:0;gap:14px;
+}
+#content .clubCard::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;
+ background:linear-gradient(146deg,#0000 0 58%,#6caae91c 58% 62%,transparent 62% 67%,#03122c4d 67%);
+ clip-path:polygon(0 100%,0 73%,14% 44%,27% 82%,43% 39%,52% 71%,60% 55%,70% 84%,88% 20%,100% 60%,100% 100%)}
+#content .clubCard :is(small,b,strong){color:#fff}
+#content .teamHero.clubCard small .gems{color:#fff;text-shadow:0 1px 3px #07143c}
+#content .clubCard small{color:#d7f0ff;font-size:14px;font-weight:800;line-height:1.25}
+#content .clubCard button{font-weight:1000;text-shadow:none;flex:none;font-size:15px;box-shadow:0 3px #021337aa}
+#content .clubCard button:not(.light){background:linear-gradient(#fffaf1,#ffdf7d);color:#10204b;border:1px solid #fff6bf}
+#content .clubCard .teamBadge{display:grid;place-items:center;background:none;flex:none;width:64px;height:64px}
+#content .clubCard .teamBadge svg{width:100%;height:100%;filter:drop-shadow(0 4px 2px #031027a8)}
+#content .teamHero.clubCard{margin:3px 0 7px;padding:14px 17px;min-height:110px;flex:none}
+#content .teamHero.clubCard .teamBadge{width:76px;height:76px}
+#content .teamHero.clubCard b{font-size:20px}
+#content .teamHero.squadHQ .teamBadge{width:clamp(84px,18vw,118px);height:auto;aspect-ratio:1.06}
+#content .teamHero.squadHQ b,#content .markPreview b{display:block;font:clamp(30px,5vw,42px)/1.05 Rush;letter-spacing:.025em;text-shadow:0 4px #020e29}
+#content .squadHQ small:first-child,#content .markPreview small:first-child{color:var(--clubLight);font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 4px}
+#content .squadHQ .minor{width:19%;max-width:116px;min-width:64px;padding:.65em .6em}
+#content .squadRow{padding:10px 14px;margin-bottom:12px}
+#content .squadRow>div{min-width:0;flex:1;overflow-wrap:anywhere}
+#content .squadRow>div b{font:22px Rush;letter-spacing:.03em}
+#content .squadRow small{display:block}
+#content .teamStanding{margin:1px 0 5px}
+#content .teamStanding:hover .clubCard{border-color:#fff}
+#content .teamMine .squadPlace{outline:2px solid #258acb;outline-offset:1px}
+#content .squadPlace.clubCard{padding:11px 16px}
+#content .squadPlace.clubCard>span:first-child{min-width:40px;font:24px Rush;color:var(--place,#d4f1ff);text-shadow:0 2px #001332}
+#content .squadPlace.pos1{--place:#ffdf76;border-color:#ffd344}
+#content .squadPlace.pos2{--place:#e0f9ff;border-color:#c8efff}
+#content .squadPlace.pos3{--place:#ffb883;border-color:#f0a273}
+#content .squadPlace>b{border:1px solid #d7efff35;color:var(--place,#fff);background:#03123296}
+#content #emblemPick{padding:14px;min-width:0}
+#emblemPick .markPreview{justify-content:flex-start;text-align:left;gap:20px;padding:9px 18px;min-height:106px}
+#emblemPick .markPreview svg{width:86px;height:85px;filter:drop-shadow(0 5px 2px #07123780)}
+#emblemPick .markPreview small{display:block}
+#content #emblemPick h3{margin:20px 0 8px;text-align:left;font-size:17px}
+#emblemPick .emblemGrid,#emblemPick .tintGrid{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0}
+#emblemPick button{background:linear-gradient(160deg,#faffff,#c6e6ff);color:#102f65;position:relative;gap:4px;padding:8px 4px;border:1px solid #8ebfe7;font-size:14px;box-shadow:0 2px #97bfe4;align-content:start}
+#emblemPick .emblemGrid button svg{width:clamp(43px,7vw,66px);max-width:96%;height:auto;aspect-ratio:1.06}
+#emblemPick button.marked{color:white;border-color:#61e5ff;background:linear-gradient(145deg,#1a548d,#071b47);box-shadow:inset 0 0 0 1px #41c9ff,0 2px #04325b}
+#emblemPick button.marked:after{content:"✓";position:absolute;top:2px;right:2px;width:16px;height:16px;background:#51e6fb;border-radius:50%;color:#001438;font:900 12px/16px system-ui}
+#emblemPick .backdropGrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+#emblemPick .backdropGrid button{font-size:12px}
+#emblemPick .backdropGrid button .fabric{display:grid;place-items:center;width:100%;background:var(--clubPattern),linear-gradient(145deg,var(--clubTint),#031537);padding:5px;border-radius:9px}
+#emblemPick .backdropGrid button svg{width:46px}
+#giftArt .squadMark,.giftArt .squadMark{width:100%;max-width:210px}
+@media(max-width:630px){
+ #content #emblemPick{padding:9px}
+ #emblemPick .emblemGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ #emblemPick .backdropGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #emblemPick .tintGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #emblemPick button{font-size:13px;padding:6px 2px}
+ #emblemPick .tintGrid button{display:flex;justify-content:center;align-items:center}
+ #emblemPick .tintGrid button i{width:18px;height:18px}
+ #content .squadPlace.clubCard,#content .teamHero.clubCard,#content .squadRow{padding:9px;gap:8px}
+ #content .teamHero.clubCard:not(.squadHQ) .teamBadge{width:52px;height:52px}
+ #content .teamHero.clubCard.squadHQ .teamBadge{width:clamp(58px,19vw,86px)}
+ #content .teamHero.clubCard:not(.squadHQ) b{font-size:17px}
+ #content .teamHero.clubCard:not(.squadHQ) button{max-width:34%;padding:8px 9px}
+ #content .teamHero.clubCard button[data-a="newteam"]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+ #content .squadPlace.clubCard>span:first-child{min-width:24px;font-size:19px}
+ #content .squadPlace.clubCard .teamBadge,#content .squadRow .teamBadge{width:49px;height:49px}
+ #content .clubCard small{font-size:12px}
+ #content .squadRow button{font-size:14px;max-width:34%;padding:8px}
+ #content .squadPlace.clubCard strong{font-size:21px}
+ #content .squadPlace>b{font-size:13px;padding:7px}
+ #home #extras #squadHome{gap:.4em;padding:.26em .64em}
+ #home #clubIcon{width:2.6em;height:2.6em}
+}
+
+/* Phone controls use three independent rows, leaving the gamepad and preview free. */
+#home #diamondWallet.dot:after,#content .stopCard .dot:after,#content [data-a="packs-1"].dot:after,#content .shopDaily.dot:after,#content [data-a="collect"].dot:after{
+ width:11px;height:11px;right:-3px;top:-4px;box-sizing:border-box;border:1.7px solid white;background:#ff254a;box-shadow:0 1px 2px #67042377;pointer-events:none
+}
+#content .stopCard .dot,#content .shopDaily.dot,#content [data-a="packs-1"].dot,#content [data-a="collect"].dot{overflow:visible}
+#home #diamondWallet.dot{overflow:visible}
+@media(max-width:700px) and (orientation:portrait),(max-height:540px) and (orientation:landscape) and (max-width:1040px){
+ #home header{justify-content:flex-start;align-items:center;top:max(1.8vh,env(safe-area-inset-top));pointer-events:none}
+ #home header button{pointer-events:auto}
+ #home header .right{position:absolute;top:0;right:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:min(45vw,240px);row-gap:8px;column-gap:4px;justify-items:end;align-items:center;font-size:clamp(11px,3vw,15px)}
+ #home header .right .systemControls{display:contents}
+ #home header .right button:is(#wallet,#diamondWallet){font-size:inherit;grid-row:1;justify-content:center;gap:4px;padding:3px;min-width:0;width:100%;height:clamp(29px,7.8vw,38px);box-shadow:inset 0 2px 0 #fff2,0 3px #031942}
+ #home #wallet{grid-column:1/4}
+ #home #diamondWallet{grid-column:4/7}
+ #home header .right :is(#wallet,#diamondWallet) i:last-child{display:none}
+ #home header .right :is(#wallet,#diamondWallet) b{font-size:1.05em;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+ #home header .right #wallet i:first-child svg{width:1.37em;height:1.42em}
+ #home header .right .round{grid-row:2;width:clamp(34px,9.2vw,43px);height:clamp(34px,9.2vw,43px);box-shadow:inset 0 1px #fff3,0 3px #032152}
+ #home header .right .round svg{width:54%;height:54%}
+ #home header .right .round{grid-column:1/-1;justify-self:end;--space:clamp(43px,11.9vw,55px)}
+ #home header #inviteIcon{margin-right:calc(2 * var(--space))}
+ #home header #sound{margin-right:var(--space)}
+ #home header .right .systemControls .latency{position:static;grid-column:1/-1;grid-row:3;justify-self:end;font-size:clamp(11px,2.8vw,13px);line-height:1;gap:6px;padding:4px 10px;transform:none}
+ #home header .right .systemControls .latency[hidden]{display:none}
+}
+@media(max-width:700px) and (orientation:portrait){
+ #home header #profile{max-width:29vw;flex:0 1 29vw;font-size:clamp(10px,2.88vw,15px);min-width:0}
+ #home header #profile>span{min-width:0;overflow:hidden}
+ #home header #name,#home header #rank{display:block;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+ #home header #profile>#myface{font-size:.94em}
+ #home header :is(#squadBoard,#rankBadge){display:grid;place-items:center;flex:none;aspect-ratio:1;width:clamp(29px,8.65vw,46px);height:auto;padding:2px;margin:0 0 0 1.1vw}
+ #home header #rankBadge .crest,#home header #squadBoard #squadCup{width:100%;height:100%;max-width:100%;max-height:100%}
+}
+@media(orientation:landscape) and (max-height:540px) and (max-width:1040px){
+ #home header .right{width:clamp(152px,24vw,205px);row-gap:clamp(4px,1.5vh,7px);font-size:clamp(10px,2.8vh,13px)}
+ #home header .right button:is(#wallet,#diamondWallet){height:clamp(22px,6.4vh,30px)}
+ #home header .right .round{--space:clamp(36px,10vh,49px);height:clamp(25px,7.6vh,36px);width:clamp(25px,7.6vh,36px)}
+ #home header .right .systemControls .latency{font-size:10px;padding:3px 8px;justify-self:end}
+ #home header #profile{max-width:32vw}
+ #home #extras #squadHome{padding:.1em .42em;gap:.43em}
+ #home #clubIcon{width:2.27em;height:2.27em}
+}
+
+@media(orientation:landscape) and (max-height:540px) and (max-width:1040px){
+ #home #fullHome{top:max(2.5vh,env(safe-area-inset-top));right:calc(2.5% + clamp(152px,24vw,205px) + 10px);width:32px;height:32px;min-width:0;padding:0}
+ #home #fullHome span{display:none}
+}
+@keyframes enamelPass{0%,12%{opacity:0;stroke-dashoffset:9}20%{opacity:1}72%{opacity:.8}86%,100%{opacity:0;stroke-dashoffset:-91}}
+@keyframes clubRise{0%,100%{transform:translateY(1px)}50%{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.calmMode) :is(.markPreview,.teamHero,.teamMine,.squadPlace.pos1,#clubIcon,#squadCup,#reveal) .crestGlide{animation:enamelPass 4.6s linear infinite}
+ html:not(.calmMode) #squadCup .crestGlide{animation-delay:-2s}
+ html:not(.calmMode) #content :is(.markPreview,.teamHero) .squadMark{animation:clubRise 4s ease-in-out infinite}
+ html:not(.calmMode) #content .teamStanding:hover .crestGlide,html:not(.calmMode) #emblemPick button.marked .crestGlide{animation:enamelPass 2.7s linear infinite}
+}
+/* The circular frame turns independently of the portrait. Three cut profiles
+   share the same hole, so the frame picker also works with transparent centers. */
+.rim {
+ --iceA:#edffff;--iceB:#8edbff;--lap:16s;
+ --cut:url("data:image/svg+xml,%3Csvg xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22 viewBox%3D%220 0 120 120%22%3E%3Ccircle fill%3D%22none%22 stroke%3D%22black%22 stroke-width%3D%224%22 cx%3D%2260%22 cy%3D%2260%22 r%3D%2249%22%2F%3E%3Cg id%3D%22m%22%3E%3Cpath d%3D%22M60 3 67 7 82 7 75 16 63 14 58 12 45 15 50 9Z%22%2F%3E%3C%2Fg%3E%3Cuse href%3D%22%23m%22 transform%3D%22rotate(45 60 60)%22%2F%3E%3Cuse href%3D%22%23m%22 transform%3D%22rotate(90 60 60)%22%2F%3E%3Cuse href%3D%22%23m%22 transform%3D%22rotate(135 60 60)%22%2F%3E%3Cuse href%3D%22%23m%22 transform%3D%22rotate(180 60 60)%22%2F%3E%3Cuse href%3D%22%23m%22 transform%3D%22rotate(225 60 60)%22%2F%3E%3Cuse href%3D%22%23m%22 transform%3D%22rotate(270 60 60)%22%2F%3E%3Cuse href%3D%22%23m%22 transform%3D%22rotate(315 60 60)%22%2F%3E%3C%2Fsvg%3E");
+ --fin:url("data:image/svg+xml,%3Csvg xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22 viewBox%3D%220 0 120 120%22%3E%3Cg id%3D%22m%22%3E%3Cpath d%3D%22M60 1 68 10 60 20 52 10Z%22 fill%3D%22%230677d5%22 stroke%3D%22%230a244e%22 stroke-width%3D%221.5%22%2F%3E%3Cpath d%3D%22M60 3 66 10H60L54 10Z%22 fill%3D%22%23fff%22%2F%3E%3Cpath d%3D%22M60 3 66 10H60L54 10 60 17Z%22 fill%3D%22%2359fbff%22%2F%3E%3Cpath d%3D%22M45 8 52 9 54 13 40 13ZM75 8 68 9 66 13 80 13Z%22 fill%3D%22%23e2ffff%22 stroke%3D%22%23088bcc%22%2F%3E%3C%2Fg%3E%3Cuse href%3D%22%23m%22 transform%3D%22rotate(90 60 60)%22%2F%3E%3Cuse href%3D%22%23m%22 transform%3D%22rotate(180 60 60)%22%2F%3E%3Cuse href%3D%22%23m%22 transform%3D%22rotate(270 60 60)%22%2F%3E%3C%2Fsvg%3E");
+}
+.rim1{--iceA:#c2faff;--iceB:#1786df}
+.rim2{--iceA:#fff772;--iceB:#f88002}
+.rim3{--iceA:#baff4b;--iceB:#009579}
+.rim4{--iceA:#ffdcea;--iceB:#ed2b65}
+.rim5{--iceA:#49fff8;--iceB:#623bff}
+.rim6{--iceA:#ffe66d;--iceB:#ed4806}
+.rim7{--iceA:#e9caff;--iceB:#6734fc}
+.rim8{--iceA:#fff8a8;--iceB:#c36300}
+.rim9{--iceA:#65ffed;--iceB:#c225ee}
+.rim10,.mintRing{--iceA:#ffec91;--iceB:#ba1842}
+.rim.outfitRing{--iceA:var(--accent);--iceB:var(--match)}
+.rim:is(.rim2,.rim3,.rim6,.flow0,.rim9){
+ --lap:9s;
+ --cut:url("data:image/svg+xml,%3Csvg xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22 viewBox%3D%220 0 120 120%22%3E%3Ccircle fill%3D%22none%22 stroke%3D%22black%22 stroke-width%3D%224%22 cx%3D%2260%22 cy%3D%2260%22 r%3D%2249%22%2F%3E%3Cg id%3D%22m%22%3E%3Cpath d%3D%22M36 19Q45 5 75 3L68 8 83 11Q70 14 61 14L53 11Z%22%2F%3E%3C%2Fg%3E%3Cuse href%3D%22%23m%22 transform%3D%22rotate(60 60 60)%22%2F%3E%3Cuse href%3D%22%23m%22 transform%3D%22rotate(120 60 60)%22%2F%3E%3Cuse href%3D%22%23m%22 transform%3D%22rotate(180 60 60)%22%2F%3E%3Cuse href%3D%22%23m%22 transform%3D%22rotate(240 60 60)%22%2F%3E%3Cuse href%3D%22%23m%22 transform%3D%22rotate(300 60 60)%22%2F%3E%3C%2Fsvg%3E");
+ --fin:url("data:image/svg+xml,%3Csvg xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22 viewBox%3D%220 0 120 120%22%3E%3Cg id%3D%22m%22%3E%3Cpath d%3D%22M32 19Q43 6 59 6L53 10 71 8 53 14Z%22 fill%3D%22%23f6ffff%22 stroke%3D%22%23102b61%22%2F%3E%3Cpath d%3D%22M48 10 57 4 55 9 75 6 54 12Z%22 fill%3D%22%2384f9ff%22%2F%3E%3C%2Fg%3E%3Cuse href%3D%22%23m%22 transform%3D%22rotate(120 60 60)%22%2F%3E%3Cuse href%3D%22%23m%22 transform%3D%22rotate(240 60 60)%22%2F%3E%3C%2Fsvg%3E");
+}
+.rim:is(.rim4,.rim7,.flow1){
+ --lap:11s;
+ --fin:url("data:image/svg+xml,%3Csvg xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22 viewBox%3D%220 0 120 120%22%3E%3Cg id%3D%22m%22%3E%3Cpath fill%3D%22%23fff%22 stroke%3D%22%23682ec3%22 d%3D%22M60 0 63 8 71 10 63 13 60 20 57 13 49 10 57 8Z%22%2F%3E%3Cpath fill%3D%22%239ce8ff%22 d%3D%22M60 2V10L52 10 59 12 60 18V10L68 10 61 8Z%22%2F%3E%3Ccircle cx%3D%2240%22 cy%3D%2213%22 r%3D%222.5%22 fill%3D%22%23faf0ff%22 stroke%3D%22%23bb8eff%22%2F%3E%3C%2Fg%3E%3Cuse href%3D%22%23m%22 transform%3D%22rotate(72 60 60)%22%2F%3E%3Cuse href%3D%22%23m%22 transform%3D%22rotate(144 60 60)%22%2F%3E%3Cuse href%3D%22%23m%22 transform%3D%22rotate(216 60 60)%22%2F%3E%3Cuse href%3D%22%23m%22 transform%3D%22rotate(288 60 60)%22%2F%3E%3C%2Fsvg%3E");
+}
+.rim:is(.rim8,.flow2,.rim10,.mintRing){
+ --lap:13s;
+ --cut:url("data:image/svg+xml,%3Csvg xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22 viewBox%3D%220 0 120 120%22%3E%3Ccircle fill%3D%22none%22 stroke%3D%22black%22 stroke-width%3D%224%22 cx%3D%2260%22 cy%3D%2260%22 r%3D%2249%22%2F%3E%3Cg id%3D%22m%22%3E%3Cpath d%3D%22M37 17 38 5 49 9 52 3 60 9 68 3 71 9 82 5 83 17 71 15 60 12 49 15Z%22%2F%3E%3C%2Fg%3E%3Cuse href%3D%22%23m%22 transform%3D%22rotate(45 60 60)%22%2F%3E%3Cuse href%3D%22%23m%22 transform%3D%22rotate(90 60 60)%22%2F%3E%3Cuse href%3D%22%23m%22 transform%3D%22rotate(135 60 60)%22%2F%3E%3Cuse href%3D%22%23m%22 transform%3D%22rotate(180 60 60)%22%2F%3E%3Cuse href%3D%22%23m%22 transform%3D%22rotate(225 60 60)%22%2F%3E%3Cuse href%3D%22%23m%22 transform%3D%22rotate(270 60 60)%22%2F%3E%3Cuse href%3D%22%23m%22 transform%3D%22rotate(315 60 60)%22%2F%3E%3C%2Fsvg%3E");
+ --fin:url("data:image/svg+xml,%3Csvg xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22 viewBox%3D%220 0 120 120%22%3E%3Cg id%3D%22m%22%3E%3Cpath d%3D%22M60 1 68 10 60 20 52 10Z%22 fill%3D%22%23b54d0a%22 stroke%3D%22%230a244e%22 stroke-width%3D%221.5%22%2F%3E%3Cpath d%3D%22M60 3 66 10H60L54 10Z%22 fill%3D%22%23fff%22%2F%3E%3Cpath d%3D%22M60 3 66 10H60L54 10 60 17Z%22 fill%3D%22%23ffe05e%22%2F%3E%3Cpath d%3D%22M39 11 48 7 52 14 45 13ZM81 11 72 7 68 14 75 13Z%22 fill%3D%22%23fff3bc%22 stroke%3D%22%23784000%22%2F%3E%3C%2Fg%3E%3Cuse href%3D%22%23m%22 transform%3D%22rotate(90 60 60)%22%2F%3E%3Cuse href%3D%22%23m%22 transform%3D%22rotate(180 60 60)%22%2F%3E%3Cuse href%3D%22%23m%22 transform%3D%22rotate(270 60 60)%22%2F%3E%3C%2Fsvg%3E");
+}
+.rim:is(.mintRing,.rim10){
+ --fin:url("data:image/svg+xml,%3Csvg xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22 viewBox%3D%220 0 120 120%22%3E%3Cg id%3D%22m%22%3E%3Ccircle cx%3D%2260%22 cy%3D%2210%22 r%3D%229%22 fill%3D%22%23d7203c%22 stroke%3D%22%23ffdf73%22 stroke-width%3D%222%22%2F%3E%3Cpath stroke%3D%22%23fff%22 stroke-width%3D%222%22 stroke-linecap%3D%22round%22 d%3D%22M60 4V16M55 7 65 13M55 13 65 7%22%2F%3E%3Cpath fill%3D%22%231bb974%22 stroke%3D%22%23004862%22 d%3D%22M50 12Q48 5 38 11L41 12 39 15ZM70 12Q72 5 82 11L79 12 81 15Z%22%2F%3E%3C%2Fg%3E%3Cuse href%3D%22%23m%22 transform%3D%22rotate(90 60 60)%22%2F%3E%3Cuse href%3D%22%23m%22 transform%3D%22rotate(180 60 60)%22%2F%3E%3Cuse href%3D%22%23m%22 transform%3D%22rotate(270 60 60)%22%2F%3E%3C%2Fsvg%3E");
+}
+body .rim[class],#content .frameOpt .rim[class],#content .frameOpt .rim[class]:empty {
+ position:relative;isolation:isolate;overflow:visible;filter:none;padding:0;border:none!important;
+ background:transparent!important;mask:none;box-shadow:none;
+}
+body i.rim[class]::before,body i.rim[class]::after,#content .frameOpt i.rim[class]:empty::before,#content .frameOpt i.rim[class]:empty::after{
+ content:"";display:block;position:absolute;pointer-events:none;inset:-9%;width:auto;height:auto;
+ border:0;box-shadow:none;filter:none;border-radius:50%;transform-origin:center;z-index:1;
+ animation:none!important;mask:var(--cut) center/100% 100% no-repeat;
+ background:repeating-conic-gradient(from var(--angle,0deg),var(--iceB) 0 5deg,var(--iceA) 7deg 14deg,#fff 15deg 17deg,var(--iceA) 19deg,var(--iceB) 22deg 30deg);
+}
+body i.rim:is(.mintRing,.rim10)::before,#content .frameOpt i.rim:is(.mintRing,.rim10):empty::before{
+ background:repeating-conic-gradient(#fff9da 0 7deg,#ce1840 7deg 20deg,#fff 20deg 28deg,#009976 28deg 40deg)
+}
+body i.rim[class]::after,#content .frameOpt i.rim[class]:empty::after{
+ z-index:2;mask:none;background:var(--fin) center/100% 100% no-repeat
+}
+body i.rim.rim0:after,#content .frameOpt i.rim.rim0:empty:after{display:none}
+body i.rim.rim0::before,#content .frameOpt i.rim.rim0:empty::before{mask:radial-gradient(closest-side,transparent 78%,black 79% 86%,transparent 87%)}
+@keyframes turnFrame{to{transform:rotate(1turn)}}
+@keyframes turnJewels{0%{transform:rotate(0) scale(.96)}50%{transform:rotate(-.5turn) scale(1.04)}100%{transform:rotate(-1turn) scale(.96)}}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.calmMode) body i.rim[class]::before,html:not(.calmMode) #content .frameOpt i.rim[class]:empty::before{
+  animation:turnFrame var(--lap) linear infinite!important
+ }
+ html:not(.calmMode) body i.rim[class]::after,html:not(.calmMode) #content .frameOpt i.rim[class]:empty::after{
+  animation:turnJewels calc(var(--lap)*1.32) linear infinite!important
+ }
+ html:not(.calmMode) body i.rim:is(.rim2,.rim4,.rim7,.flow1)::before{animation-direction:reverse!important}
+}
+html body :is(#hud,.chatLog,.guestFaces,.visitStrip,#pips) i.rim[class]:before,
+html body :is(#hud,.chatLog,.guestFaces,.visitStrip,#pips) i.rim[class]:after{animation:none!important}
+#content .dressShelf .frameOpt{justify-content:center;gap:9px;padding:13px 5px}
+#content .dressShelf .frameOpt .rim{font-size:23px}
+#content .dressShelf .frameOpt small{font-size:13px;line-height:1.18}
+#home header .right .round{padding:0;justify-content:center;align-items:center}
+#home header .right .round>i{display:contents}
+#home header .right .round svg{display:block;width:55%;height:55%}
+@media(max-width:700px) and (orientation:portrait){
+ #home header{z-index:4}
+ #home #stand{top:max(10vh,calc(92px + env(safe-area-inset-top)));height:calc(47vh - max(10vh,calc(92px + env(safe-area-inset-top))))}
+ #home #stand #swap{height:clamp(30px,4.5vh,46px)}
+ #home #stand #riderModel{top:1%;height:calc(94% - 19px)}
+ #home #stand .plinth{bottom:clamp(34px,5vh,51px)}
+ #home #profile.dot:after{top:-4px;right:-1px;width:9px;height:9px}
+}
+@media(max-width:700px) and (orientation:portrait) and (max-height:670px){
+ #home #stand{top:104px;height:calc(47vh - 104px)}
+ #home #stand #riderModel{top:-1%;height:calc(100% - 25px)}
+}
+@media(orientation:landscape) and (min-height:541px){
+ #home #fullHome{top:calc(max(2.8vh,env(safe-area-inset-top)) + clamp(54px,5.05vw,88px))}
+}

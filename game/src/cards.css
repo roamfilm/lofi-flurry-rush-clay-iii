@@ -1,0 +1,107 @@
+/* Keep the tag legible against both snow and night backgrounds. */
+mark.clubTag,#content .clubCard:is(.squadRow,.squadHQ,.markPreview) b,#content .squadPlace.clubCard strong {
+  background:none;color:#ffe453;text-shadow:0 1px 1px #592b05,0 2px 3px #211431b3;
+}
+#content mark.clubTag{background:#122d57;color:#ffe256;border-radius:.38em;padding:0 .28em;white-space:nowrap;font-size:.94em}
+#content .riderActions .viewClub{border:1px solid #24528a;background:linear-gradient(150deg,#1b5291,#0a2053);color:#fff;box-shadow:inset 0 1px #91deff,0 3px #0b2148}
+#content .riderActions{row-gap:10px}
+#content .catalog .tile{min-height:max-content;padding-block:9px;gap:5px}
+#content .catalog{grid-auto-rows:minmax(max-content,auto)}
+#content .catalog .tile>*{flex-shrink:0}
+#content .catalog .tile small{min-height:28px}
+#content .catalog .tile .gearBadge{max-width:100%}
+#content .catalog .tile.unowned .merch{filter:brightness(.8)}
+#content .catalog .tile .collectionLock{pointer-events:none}
+#overlay #heading .clubTag{color:#ffe650}
+@media(max-width:480px){
+ #content .riderActions{gap:8px 6px}
+ #content .riderActions .minor{font-size:14px;padding:9px 10px;min-height:39px}
+ #content .riderActions .snowLike{padding:8px 10px}
+}
+@media(max-width:356px){
+ #content .riderActions .minor{font-size:13px;padding:8px}
+}
+
+#turnTip{pointer-events:none;position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;max-width:calc(100vw - 24px);width:310px;z-index:2500;padding:12px 16px 12px 8px;background:linear-gradient(120deg,#103e79f7,#041333fa);border:1.5px solid #88eaff;color:white;box-sizing:border-box;border-radius:24px;box-shadow:inset 0 2px #ffffff24,0 8px 24px #00173965;text-align:left}
+#turnTip svg{flex:none;width:76px;height:70px}
+#turnTip strong{display:block;font:21px/1.13 Rush;color:#ffdc55}
+#turnTip small{display:block;color:#e3f5ff;line-height:1.25;font-size:14px;font-weight:800;margin-top:4px}
+#turnTip .turnScreen{transform-origin:42px 38px;transform:rotate(90deg)}
+@keyframes turnDevice{0%,13%{transform:rotate(0deg)}48%,80%{transform:rotate(90deg)}100%{transform:rotate(0deg)}}
+@keyframes tipLife{0%,100%{opacity:0;translate:0 8px}7%,91%{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.calmMode) #turnTip{animation:tipLife 4.6s ease-out both}
+ html:not(.calmMode) #turnTip .turnScreen{animation:turnDevice 2.18s cubic-bezier(.6,0,.3,1) 2}
+}
+@media(orientation:landscape){#turnTip{display:none}}
+
+/* Unowned collectibles have a frosted edge and warm enamel lock. */
+#content .collectionLock{
+ position:absolute;display:grid;place-items:center;left:6px;top:6px;width:22px;height:24px;z-index:4;pointer-events:none;
+ border:1px solid #a6daff;border-radius:8px 8px 10px 10px;color:#071839;box-shadow:0 2px 3px #081a4c47,inset 0 1px 1px #fff4;
+ background:linear-gradient(145deg,#265689 10%,#102554 65%);box-sizing:border-box;
+}
+#content .collectionLock svg{display:block;width:15px;height:15px;flex:none;margin:0;overflow:visible}
+#content .collectionLock path:first-child{stroke:white;stroke-width:2.45}
+#content .collectionLock rect{fill:#ffd15b;stroke:#ffeb98}
+#content .catalog .tile.unowned,#content .moveCard.unowned,#content .dressShelf button:is([data-a=lockedStyle],.lockedPfp){
+ background-image:linear-gradient(148deg,#ffffff22 25%,#10295516 65%,#fff3),repeating-linear-gradient(-46deg,#244b770a 0 3px,transparent 3px 10px),linear-gradient(150deg,#ecf5ff,color-mix(in srgb,var(--itemTint,var(--m,#79a9d4)) 28%,#edf3fd) 70%,#fff);
+}
+#content .catalog .unowned .collectionLock,#content .moveCard.unowned .collectionLock{top:25px}
+#content .unowned :is(.merch,.moveMark){filter:brightness(.80) saturate(.85)}
+#content .moveCard.unowned.here:after{display:none}
+#content .unowned .buyChip{position:relative;z-index:3}
+#content .dressShelf button:is([data-a=lockedStyle],.lockedPfp) .collectionLock{left:3px;top:4px}
+#content .dressShelf .unlockFrom{position:relative;z-index:3;font-weight:900;font-size:10px;line-height:1.18;overflow-wrap:anywhere;color:#fff;background:#183862;border-radius:6px;padding:3px 5px;margin-top:2px}
+#content .dressShelf .frameOpt .unlockFrom{background:#041b49;color:#acebff}
+#content .dressShelf button.frameOpt[data-a=lockedStyle]{background:repeating-linear-gradient(130deg,#ffffff0d 0 3px,transparent 3px 10px),linear-gradient(150deg,#214f85,#102454)}
+#content .dressShelf .frameOpt[data-a=lockedStyle] small{color:white}
+#content .dressShelf .shelfTier{flex:none}
+#content .badgeDeck>div,#content .eventItem{position:relative}
+#content :is(.eventItem,.eventArt) .collectionLock{width:17px;height:19px;left:1px;top:1px;border-radius:6px}
+#content :is(.eventItem,.eventArt) .collectionLock svg{width:12px;height:12px}
+#content .castCard>.collectionLock{top:32px}
+#content .saveRider{z-index:7}
+@media(max-width:460px){
+ #content .collectionLock{height:21px;width:19px;border-radius:7px;left:4px}
+ #content .collectionLock svg{width:13px;height:13px}
+}
+
+/* The action stays fixed above Rush during the roll, including touch hit testing. */
+#hud #lootButton.loaded,#content .bubbleGuide .powerEntry{
+ background:linear-gradient(122deg,transparent 53%,#ffffff0e 53% 61%,transparent 61% 65%,#ffffff0a 65% 68%,transparent 68%),radial-gradient(ellipse at 5% 70%,var(--tone),transparent 66%),linear-gradient(150deg,var(--deep),#07173c 84%);
+ border:1.5px solid var(--rimLight);color:#fff;isolation:isolate;overflow:hidden;position:relative;
+ box-shadow:inset 0 2px #ffffff2e,0 3px #061332,0 4px 9px #04174042;
+}
+#hud #lootButton.loaded{position:absolute;border-radius:28px 15px 15px 28px;text-shadow:0 1px 2px #030736;gap:.56em;padding:.23em .93em .23em .25em;min-height:44px}
+#hud #lootButton.loaded > i{flex:none;font-size:inherit;width:3.1em;height:3.1em;border:none;background:none;box-shadow:0 2px 3px #06092f66}
+#hud #lootButton .spinStrip svg{display:block;padding:0;flex:none;width:100%;height:100%}
+#hud .bubbleLabel{display:flex;align-items:flex-start;flex-direction:column;gap:2px;line-height:1.1}
+#hud .bubbleLabel b{font-size:1.12em;font-weight:1000}
+#hud #lootButton .bubbleLabel small{font-size:.89em;color:var(--rimLight);font-weight:900}
+#hud #lootButton.jammed{filter:grayscale(.7)}
+#content .bubbleGuide{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:9px;margin:12px 0}
+#content .bubbleGuide .powerEntry{display:flex;align-items:center;gap:10px;min-width:0;border-radius:16px;box-sizing:border-box;padding:10px 12px;text-align:left;min-height:78px}
+#content .bubbleGuide .powerEntry svg{flex:none;width:48px;height:48px;filter:drop-shadow(0 2px 1px #0b184db3)}
+#content .bubbleGuide .powerEntry strong{display:block;font:18px/1.1 Rush;letter-spacing:.025em;color:white;text-shadow:0 2px #06143e}
+#content .bubbleGuide .powerEntry small{display:block;color:#e3f5ff;line-height:1.22;font-size:13px;font-weight:800;margin-top:3px}
+@keyframes powerReveal{from{opacity:.3;transform:translateX(-4px)}to{opacity:1;transform:none}}
+@keyframes powerSweep{0%,32%{transform:translateX(-150%) skew(-24deg)}67%,100%{transform:translateX(660%) skew(-24deg)}}
+@keyframes frostBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-2px) rotate(3deg)}}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.calmMode) #hud .freshPower{animation:powerReveal .23s .29s ease-out both}
+ html:not(.calmMode) #hud #lootButton.loaded:not(.jammed):after{content:'';position:absolute;left:0;top:0;bottom:0;width:20%;background:linear-gradient(90deg,transparent,#fff4,transparent);animation:powerSweep 3.25s ease-in-out infinite;pointer-events:none}
+ html:not(.calmMode) #content .bubbleGuide svg{animation:frostBob 3s ease-in-out infinite}
+ html:not(.calmMode) #content .bubbleGuide .powerEntry:nth-child(2n) svg{animation-delay:-1.5s}
+}
+@media(max-height:500px){#hud #lootButton.loaded{min-height:37px}}
+
+#home header #profile #name:has(.myAlias){display:flex;align-items:center;gap:.14em;min-width:0;overflow:hidden;white-space:nowrap}
+#home header #name .myAlias{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#home header #name .clubTag{flex:none}
+@media(orientation:portrait) and (max-width:700px){
+ #home header #profile #name:has(.myAlias){font-size:.99em;padding-right:3px}
+ #home header #profile.dot::after{top:-3px;right:0}
+}
+
+#content .profileShell mark.clubTag{color:#ffda28;background:none;border:0;padding:0;text-shadow:0 1px 1px #69490a,0 0 1px #76520b;font-size:inherit}

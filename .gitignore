@@ -1,0 +1,17 @@
+.openai/
+.env*
+*.log
+*.db*
+*.sqlite*
+*.pem
+*.key
+*.pfx
+*.jks
+*.apk
+*.keystore
+node_modules/
+dist/
+game/Lofi Flurry Rush.html
+game/Lofi Collection.html
+game/assets/gcash-qr.png
+game/assets/checkout.mp4

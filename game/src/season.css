@@ -1,0 +1,554 @@
+#rankBadge {
+  display: flex;
+  gap: 0.33em;
+  align-items: center;
+  margin-left: 0.65em;
+  margin-right: auto;
+  border-radius: 18px;
+  padding: 0.24em 0.85em 0.24em 0.36em;
+  text-align: left;
+  line-height: 1.08;
+}
+#rankBadge small {
+  display: block;
+  font-size: 0.63em;
+  color: #a7efff;
+}
+.crest {
+  display: block;
+  width: 3em;
+  height: 2.9em;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 2px #00265b44);
+}
+#rankBadge:hover .crest {
+  transform: scale(1.1) rotate(-6deg);
+}
+.crest,
+.gearBadge {
+  transition: transform 0.22s;
+}
+.crest.tier5,
+.crest.tier6,
+.crest.tier7 {
+  filter: drop-shadow(0 0 4px #8fdfff) drop-shadow(0 0 10px #a569ff88);
+  animation: rankAura 2.8s ease-in-out infinite alternate;
+}
+.crest.tier6 { filter: drop-shadow(0 0 5px #7dffe6) drop-shadow(0 0 13px #4fdbffab); }
+.crest.tier7 { filter: drop-shadow(0 0 6px #ffea8a) drop-shadow(0 0 16px #ff5cdbbd); }
+@keyframes rankAura {
+  from { opacity: .9; transform: translateY(0) scale(1); }
+  to { opacity: 1; transform: translateY(-2px) scale(1.045); }
+}
+.seasonHero,
+.division,
+.seasonRow {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.seasonHero {
+  color: white;
+  background: radial-gradient(ellipse at left, #268bed, #063581 70%);
+  padding: 14px;
+  border: 2px solid #5acaff;
+  border-radius: 20px;
+}
+.seasonHero .crest {
+  width: 88px;
+  height: 84px;
+  animation: floatRank 4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .crest.tier5, .crest.tier6, .crest.tier7 { animation: none; }
+}
+@keyframes floatRank {
+  50% {
+    transform: translateY(-4px) rotate(-3deg);
+  }
+}
+.seasonHero > div,
+.division > div {
+  flex: 1;
+}
+#content .seasonHero small {
+  color: #b7ecff;
+}
+#content .seasonHero h3 {
+  margin: 0.2em 0;
+  color: #fff;
+}
+.seasonHero .meter {
+  background: #041f5d;
+  height: 8px;
+  margin: 6px 0;
+}
+.seasonHero .meter i {
+  background: linear-gradient(90deg, #ffc11c, #fff387);
+}
+.recordBlock {
+  background: #edf7ff;
+  border: 1px solid #c1def7;
+  padding: 11px;
+  border-radius: 15px;
+  text-align: left;
+}
+.recordGrid,
+.rankStrip {
+  display: grid;
+  gap: 6px;
+  text-align: center;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 8px 0;
+}
+.recordGrid > div,
+.rankStrip > div {
+  background: white;
+  border-radius: 11px;
+  box-shadow: 0 2px 0 #a6c4e533;
+  padding: 6px 0;
+}
+#content .recordGrid small,
+#content .rankStrip small {
+  font-size: 0.74em;
+  display: block;
+}
+.rankStrip {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.rankStrip .crest {
+  margin: auto;
+  width: 85%;
+  height: 49px;
+}
+.rankStrip .isMe {
+  box-shadow: 0 0 0 2px #1486ed;
+  background: #d4f2ff;
+}
+.rankStrip b {
+  font-size: 0.8em;
+}
+.seasonRow .crest {
+  width: 2.1em;
+  height: 2.1em;
+}
+#content .msg button.chatPortrait {
+  padding: 0;
+  display: flex;
+  background: none;
+  position: relative;
+  border-radius: 50%;
+  overflow: visible;
+  box-shadow: none;
+}
+.msg .chatPortrait .rim {
+  font-size: 13px;
+}
+.msg .rim:before {
+  inset: -9%;
+  mask: radial-gradient(closest-side, transparent 74%, black 76%);
+}
+#pips {
+  position: absolute;
+  width: 100%;
+  height: 0;
+  left: 0;
+  top: 50%;
+  pointer-events: none;
+}
+#line.timed {
+  top: 2.3%;
+  width: min(40%, 500px);
+}
+#line .trackBar {
+  position: relative;
+  width: 100%;
+  margin: 19px 0 17px;
+}
+#line:not(.timed) .trackBar { display: none; }
+#line.timed .meter { margin: 0; }
+#line.timed #watch {
+  line-height: 1em;
+  font-size: 1.14em;
+}
+.pip {
+  width: 29px;
+  height: 29px;
+  position: absolute;
+  top: 0;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 2px 2px #00264d);
+  transition: left 0.12s linear;
+}
+.pip .rim {
+  width: 100%;
+  height: 100%;
+  background: #b5e6ff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.5px white;
+  overflow: visible;
+}
+.pip.you .rim {
+  box-shadow: 0 0 0 3px #ffe23e;
+}
+.pip b {
+  position: absolute;
+  top: 61%;
+  right: -3px;
+  z-index: 2;
+  background: #073e90;
+  color: white;
+  border: 1px solid white;
+  border-radius: 12px;
+  font: 900 11px Arial;
+  min-width: 15px;
+  padding: 1px;
+  text-shadow: none;
+}
+.pip.first b {
+  background: #ffc82d;
+  color: #13264f;
+}
+.pip.lostRider {
+  filter: grayscale(1);
+  opacity: 0.59;
+}
+#turbo kbd {
+  font: 900 0.76em Arial;
+  border: 1px solid currentColor;
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  padding: 0.22em 0.38em;
+}
+#tip {
+  top: 19%;
+}
+.gearBadge {
+  border-radius: 20px;
+  padding: 3px 9px;
+  font: 900 10px/1.1 Arial;
+  background: var(--stamp, #3e7399);
+  color: white;
+  position: relative;
+  z-index: 1;
+  letter-spacing: 0.02em;
+}
+.tile:not(.mystery) {
+  padding: 7px 4px;
+  gap: 4px;
+  min-height: 164px;
+  justify-content: center;
+}
+.tile.tierUncommon {
+  --stamp: #00846a;
+  --sh: #8ceec9;
+}
+.tile.tierRare {
+  --stamp: #006ac3;
+  --sh: #73cdff;
+}
+.tile.tierEpic {
+  --stamp: #7830be;
+  --sh: #c896ff;
+}
+.tile.tierLegendary {
+  --stamp: #b65703;
+  --sh: #ffc55d;
+}
+.tile.tierMythic {
+  --stamp: #b6175f;
+  --sh: #ff80b4;
+}
+.tile.tierChristmas {
+  --stamp: #bc1439;
+  --sh: #7ae5b9;
+}
+.tile.tierSpin {
+  --stamp: #522699;
+  --sh: #7ff6ed;
+}
+.catalog .tile:not(.mystery, .tierStarter) {
+  background: linear-gradient(157deg, var(--sh), #fff 55%, color-mix(in srgb, var(--sh) 48%, white));
+  border-color: var(--stamp);
+}
+.catalog .tile.selected {
+  box-shadow:
+    0 0 0 2px #0778ee,
+    0 3px #05468c;
+}
+.tile:hover .gearBadge {
+  transform: translateY(-1px);
+}
+#content .shopbar .premium {
+  color: white;
+  background: linear-gradient(145deg, #5462f8, #9824be);
+}
+#content .shopbar {
+  flex-wrap: wrap;
+  row-gap: 5px;
+}
+@media (max-width: 850px), (max-height: 510px) {
+  #rankBadge span,
+  #turbo kbd {
+    display: none;
+  }
+  #rankBadge {
+    padding: 0.12em;
+    margin-left: 0.35em;
+    border-radius: 50%;
+  }
+  #rankBadge .crest {
+    width: 2.34em;
+    height: 2.34em;
+  }
+  .tile:not(.mystery) {
+    min-height: 128px;
+    gap: 3px;
+  }
+  .gearBadge {
+    font-size: 9px;
+    padding: 2px 5px;
+  }
+  .pip {
+    width: 21px;
+    height: 21px;
+  }
+  .pip b {
+    font-size: 9px;
+    min-width: 12px;
+  }
+  #line.timed {
+    width: 35%;
+    left: 57%;
+  }
+}
+@media (max-width: 530px) {
+  header {
+    font-size: 12px;
+  }
+  .right {
+    gap: 3px;
+  }
+  #rankBadge {
+    margin-left: 3px;
+  }
+  #rankBadge .crest {
+    width: 2.18em;
+    height: 2.18em;
+  }
+  #line.timed {
+    width: 36%;
+    left: 58%;
+  }
+  #line.timed .trackBar {
+    margin: 16px 0 13px;
+  }
+  #tip {
+    top: 15%;
+  }
+  #content .shopbar .cardtab {
+    font-size: 10px;
+    padding: 5px;
+  }
+  #content .shopbar b {
+    font-size: 11px;
+  }
+  .gearBadge {
+    font-size: 8px;
+    padding: 2px 3px;
+  }
+}
+@media (max-height: 480px) {
+  #tip {
+    top: 26%;
+  }
+  #rankBadge {
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .seasonHero .crest {
+    animation: none;
+  }
+  .pip {
+    transition: none;
+  }
+}
+.packlist .pack {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border-radius: 15px;
+  padding: 7px 10px;
+  gap: 11px;
+  text-align: left;
+  animation: shopIn 0.28s var(--delay) both;
+  touch-action: pan-y;
+}
+.packlist .pack:hover {
+  filter: brightness(1.04);
+}
+.packlist .pack.limited {
+  background: linear-gradient(112deg, #ffe08a, #fff9dc, #ffc99b);
+  border-color: #ff982c;
+}
+.packlist .pack .packIcon {
+  width: 3em;
+  height: 2.8em;
+}
+.packlist .pack .packIcon .facet {
+  width: 1.85em;
+  height: 1.85em;
+}
+.packlist .pack.limited small {
+  color: #863000 !important;
+  font-weight: 900;
+}
+.priceChip {
+  background: #0757b9;
+  border-radius: 12px;
+  color: white;
+  padding: 7px;
+  font-weight: 1000;
+}
+.priceChip s {
+  font-size: 0.74em;
+  opacity: 0.9;
+}
+@keyframes shopIn {
+  from {
+    opacity: 0.54;
+    transform: translateY(9px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.coinRow {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.coinOption {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  padding: 12px 2px;
+  border-radius: 14px;
+  background: white;
+  border: 2px solid #bdd9f5;
+}
+.coinOption:hover {
+  border-color: #1589ef;
+  background: #e0f4ff;
+}
+.coinOption small {
+  font-size: 10px !important;
+}
+.coinIcon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: white;
+  display: grid;
+  place-items: center;
+  background: #188afa;
+  font: bold 21px Arial;
+}
+.coinIcon.BTC {
+  background: #f69a12;
+}
+.coinIcon.ETH {
+  background: #596acd;
+}
+.coinIcon.SOL {
+  background: linear-gradient(155deg, #12ccb1, #7213b6);
+}
+.walletCard {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  background: #fff;
+  border: 2px solid #b7defc;
+  border-radius: 16px;
+  padding: 12px;
+}
+.walletCard code {
+  overflow-wrap: anywhere;
+  user-select: text;
+  font: 700 13px/1.4 monospace;
+  max-width: 100%;
+}
+.walletCode {
+  width: min(218px, 52vw);
+  display: block;
+  image-rendering: pixelated;
+}
+.noFunds,
+.priceLine {
+  padding: 10px;
+  text-align: center;
+  background: #dcf1ff;
+  border-radius: 12px;
+  font-weight: 900;
+}
+.noFunds {
+  background: #ffe7c7;
+  color: #822d00;
+}
+.walletCard b {
+  font-size: 15px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .packlist .pack {
+    animation: none;
+  }
+}
+#rankBadge {
+  min-width: 0;
+}
+#profile #name {
+  max-width: min(155px, 15vw);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#content .chatPortrait .rim:before {
+  z-index: 2;
+}
+#pips .pip .rim {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+#pips .pip.you {
+  z-index: 3;
+  transition: none;
+}
+#pips .pip.you::after {
+  content: '';
+  position: absolute;
+  top: -9px;
+  left: calc(50% - 5px);
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 7px solid #ffe835;
+}
+#content .packlist button.pack {
+  height: auto;
+  line-height: 1.06;
+}
+#content .packlist button.pack small {
+  display: block;
+}
+@media (max-width: 380px) {
+  #profile {
+    font-size: 10px;
+  }
+  #rankBadge {
+    font-size: 10px;
+  }
+  header .right {
+    font-size: 9px;
+  }
+}

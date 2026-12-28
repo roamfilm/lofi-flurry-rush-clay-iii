@@ -1,0 +1,178 @@
+/* Bottom controls share the same safe area and collapse with Swipe Only. */
+#hud{--controlsY:calc(var(--edge) + var(--key) + 10px);--lifeSize:clamp(18px,2.9vh,25px)}
+#hud.swipeLayout{--controlsY:var(--edge)}
+#hud #turbo{bottom:var(--controlsY)}
+#hud #lives{display:flex;align-items:center;justify-content:center;gap:4px;position:absolute;bottom:calc(var(--controlsY) + var(--rush) + 5px);left:50%;transform:translateX(-50%);pointer-events:none}
+#hud #lives svg{width:var(--lifeSize);height:var(--lifeSize);filter:drop-shadow(0 2px 1px #011433a8)}
+#hud #lootButton{bottom:calc(var(--controlsY) + var(--rush) + var(--lifeSize) + 11px)}
+#hud .stats{grid-template-columns:auto}
+#hud #pace{top:calc(var(--top) + 83px)}
+#hud #padL{pointer-events:none}
+#hud #padL button{pointer-events:auto}
+@media(max-height:500px){
+ #hud{--controlsY:calc(var(--edge) + var(--key) + 6px);--lifeSize:16px}
+ #hud #lives{bottom:calc(var(--controlsY) + var(--rush) + 3px)}
+ #hud #pace{top:calc(var(--top) + 59px)}
+ #hud #pickup small{width:auto}
+}
+#overlay:is([data-page=settings],[data-page=driveIntro])>article{width:min(96vw,610px)}
+#overlay[data-page=settings] #content{padding:14px;display:block}
+.preferencePanel,.driveIntro,.bugForm,.ownerTools{display:grid;gap:11px;min-width:0;color:#092753}
+.preferencePanel{font-size:15px;font-weight:900}
+#content .preferencePanel small,#content .driveIntro small,#content .bugForm small{font-size:13px;color:#456384;font-weight:800;line-height:1.3}
+.soundBox,.driveBox{border-radius:18px;background:#fff;border:1px solid #bad8f5;padding:12px 16px;box-shadow:0 3px 0 #0b4ca711}
+.soundBox{display:grid;gap:10px}
+.prefVolume,.prefToggles>div,.prefVolume label{display:flex;align-items:center;gap:14px;justify-content:space-between}
+#content .prefVolume label{line-height:1.2;font-size:15px}
+.prefVolume>div{flex:1;min-width:0}
+.prefVolume output{color:#0871c0;font-size:13px;font-weight:1000}
+#content .prefVolume input[type=range]{display:block;margin:0;width:100%;box-shadow:none;accent-color:#0069d5;height:21px;padding:0;border:0;background:none;cursor:pointer}
+.prefToggles{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #dce9f9;padding-top:10px;gap:18px}
+.prefToggles>div{gap:6px;font-size:14px;line-height:1.15}
+#content .prefToggles small{display:block;font-size:11px}
+#content button.prefSwitch{background:#8399b4;padding:3px;box-shadow:inset 0 2px 5px #12376940;border:0;border-radius:22px;width:49px;height:28px;display:block;position:relative;flex:none;min-height:0}
+#content .prefSwitch:before{content:'';position:absolute;inset:-6px -3px}
+.prefSwitch span{width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 4px #072b5660;display:block}
+#content button.prefSwitch[aria-checked=true]{background:linear-gradient(95deg,#0569ea,#00a9e8)}
+.prefSwitch[aria-checked=true] span{transform:translateX(21px)}
+#content .driveBox h3{font-size:19px;margin:0 0 9px;color:#102f5e}
+.driveBox>small,.driveIntro>small{display:block;text-align:center}
+.driveBox>small{margin-top:10px}
+.driveOptions,.prefPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#content .driveCard{display:flex;position:relative;flex-direction:column;gap:3px;padding:4px 4px 10px;text-align:center;justify-content:flex-start;align-items:center;border-radius:15px;color:#102f5a;background:#f5faff;border:2px solid #c1dbef;min-width:0;font-size:15px;line-height:1.13;box-shadow:0 3px #add1e8}
+#content .driveCard[aria-pressed=true]{color:white;background:linear-gradient(145deg,#0b6ade,#083481);border-color:#0a54b8;box-shadow:inset 0 1px #9ee1ff,0 3px #021e56}
+#content .driveCard[aria-pressed=true] small{color:#c4f6ff}
+.driveCard .pickDot{position:absolute;display:grid;place-items:center;right:9px;top:8px;background:#092c60b0;border-radius:50%;height:21px;width:21px;border:1.5px solid white}
+.driveCard .pickDot svg{visibility:hidden;width:16px;height:16px}
+.driveCard[aria-pressed=true] .pickDot{background:#00dfa7;color:#043f6b}
+.driveCard[aria-pressed=true] .pickDot svg{visibility:visible}
+.driveScene{display:grid;place-items:center;position:relative;overflow:hidden;border-radius:10px;width:100%;height:clamp(74px,10vh,105px);margin:0 0 4px;background:linear-gradient(#0035801a,#061d51a6),var(--driveSky) center 55%/cover}
+.driveKeys,.demoSlide{display:flex;justify-content:space-between;align-items:center;gap:6px;position:relative;color:white;height:56px;width:102px;flex:none}
+.driveKeys{align-items:flex-end;gap:5px}
+.driveKeys svg{height:30px;width:30px;border-radius:10px;background:linear-gradient(#2477d5,#061939);padding:6px;border:1px solid #9ad6ff;box-shadow:0 3px #061639}
+.driveKeys svg:nth-child(2){border-radius:50%;background:linear-gradient(#ffdb46,#fa7a00);border-color:white;margin-bottom:6px}
+.demoSlide>svg:not(.palm){width:22px;height:22px;stroke-width:3;color:#fff;filter:drop-shadow(0 1px 2px #083058)}
+.demoSlide .palm{position:absolute;width:35px;height:38px;top:19px;left:32px;transform:rotate(-12deg);filter:drop-shadow(0 2px 2px #04255080)}
+.demoSlide:before{position:absolute;content:"";left:15px;right:15px;top:calc(50% - 1px);height:3px;border-radius:5px;background:linear-gradient(90deg,#bdf7ff,#fff,#bdf7ff)}
+.demoSlide:after{position:absolute;content:"";left:43px;top:19px;border-radius:50%;width:16px;height:16px;box-shadow:0 0 0 2px #a2f8ff;opacity:.55}
+.driveLesson,#driveCoach,.bugLead{display:flex;align-items:center;justify-content:center;gap:14px;background:linear-gradient(135deg,#014d9e,#071a47);color:white;padding:12px 16px;border:1.5px solid #8edfff;border-radius:18px;text-align:left}
+#driveCoach{position:absolute;pointer-events:none;top:clamp(112px,19%,175px);left:50%;transform:translateX(-50%);width:max-content;max-width:94vw;background:linear-gradient(130deg,#092c71eb,#001638e8);box-shadow:0 6px 20px #051f5940;font-size:14px;padding:5px 14px;z-index:5}
+#driveCoach strong,.driveLesson strong,.bugLead strong{display:block;color:#ffdf66;font:19px/1.12 Rush;text-shadow:0 2px #052a5b}
+#driveCoach small,#content .driveLesson small,#content .bugLead small{display:block;color:#e1f7ff;line-height:1.2;font-size:13px;margin-top:2px}
+.driveIntro p{text-align:center;font-weight:900}
+#content .driveIntro>.main{width:100%;margin-bottom:0}
+@media(orientation:landscape) and (max-height:530px){
+ #driveCoach{top:auto;left:max(2%,env(safe-area-inset-left));bottom:max(6%,env(safe-area-inset-bottom));transform:none;max-width:29vw;flex-direction:column;gap:4px;text-align:center;padding:6px 10px 9px}
+ #driveCoach strong{font-size:16px}
+ #driveCoach small{font-size:11px}
+}
+#content .settingLink{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:47px;background:linear-gradient(#fff,#ddf1ff);color:#0a3770;padding:10px;border-radius:14px;border:1px solid #99c6eb;box-shadow:0 3px #a5c6e6;font:1000 15px/1.16 Nunito,sans-serif;text-decoration:none;text-align:center}
+#content .settingLink svg,.bugLead svg{width:24px;height:24px;flex:none}
+#content .reportLink{background:linear-gradient(120deg,#0c568f,#092459);color:white;box-shadow:0 3px #02183c;border-color:#4ca2df}
+#content .reportLink svg{color:#b2eeff}
+.ownerTools{border-radius:16px;padding:9px;background:linear-gradient(135deg,#092355,#0b4982);box-shadow:0 3px #04173c}
+#content .ownerManage{color:#ffda69;background:#05183a8a;border-color:#5185bd;box-shadow:none;font:19px Rush}
+#content .ownerTools a{box-shadow:0 3px #031f58}
+#content .preferencePanel .creator{margin-top:2px;padding:10px 14px}
+#content .preferencePanel .creator small{color:#d9ecff}
+#content .preferencePanel .creator img{width:40px;height:40px}
+.bugForm label{display:grid;gap:6px}
+#content .bugForm :is(select,textarea){width:100%;padding:12px;font:800 16px Nunito,sans-serif;color:#0b2f66;background:white;border:1.5px solid #75b3ec;border-radius:14px}
+.bugLead svg{width:38px;height:38px;color:#a4edff}
+@keyframes demoHand{0%,6%,100%{translate:0 0}27%{translate:-31px 0}53%{translate:31px 0}70%{translate:0 0}83%{translate:0 -16px}}
+@keyframes handHint{0%,100%{opacity:0}7%,90%{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.calmMode) .demoSlide :is(.palm),html:not(.calmMode) .demoSlide:after{animation:demoHand 2.8s ease-in-out infinite}
+ html:not(.calmMode) #driveCoach{animation:handHint 3.9s ease both}
+ html:not(.calmMode) #driveCoach .demoSlide .palm,html:not(.calmMode) #driveCoach .demoSlide:after{animation-duration:1.9s}
+ html:not(.calmMode) .prefSwitch span{transition:transform .16s ease}
+}
+@media(max-width:500px){
+ #overlay[data-page=settings] #content{padding:10px}
+ .soundBox,.driveBox{padding:11px}
+ .prefToggles{gap:12px}
+ #content .prefToggles .prefSwitch{scale:.9}
+ #content .driveCard,#content .settingLink{font-size:14px}
+ #content .driveCard small{font-size:11.5px}
+ .prefPair,.driveOptions{gap:7px}
+ #content .settingLink{padding:8px 5px;gap:5px}
+ #content .settingLink svg{width:20px;height:20px}
+ .preferencePanel{font-size:14px}
+ .driveLesson,#driveCoach{gap:8px;padding:7px 10px}
+}
+
+@media(orientation:landscape) and (max-height:480px){#hud:not(.swipeLayout) #lootButton.loaded{left:calc(50% + min(23vw,155px))}}
+
+/* Pause shares the controller cards with Settings. Keep both choices visible on short phones. */
+#overlay[data-page=pause]{z-index:45}
+#overlay[data-page=pause] #content{display:grid;gap:14px}
+#overlay[data-page=pause] #content p{margin:0;text-align:center}
+#overlay[data-page=pause] .livePause{color:#15467a;font-size:14px}
+#overlay[data-page=pause] .resumeRow{display:flex;align-items:center;gap:12px}
+#overlay[data-page=pause] .resumeRow button{flex:1;margin:0;min-width:0}
+#overlay[data-page=pause] .driveBox h3{text-align:center}
+@media(max-height:520px){
+ #overlay[data-page=pause] #content{gap:7px;padding:9px 14px 12px}
+ #overlay[data-page=pause] #content .sub{display:none}
+ #overlay[data-page=pause] .driveBox{padding:6px 10px 10px}
+ #overlay[data-page=pause] #content h3{font-size:16px;margin:0 0 5px}
+ #overlay[data-page=pause] .driveScene{height:45px}
+ #overlay[data-page=pause] :is(.demoSlide,.driveKeys){height:40px;scale:.8}
+ #overlay[data-page=pause] .resumeRow button{min-height:38px;padding:6px}
+}
+#soloNotice{position:fixed;inset:50% auto auto 50%;transform:translate(-50%,-50%);z-index:150;
+ display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100vw - 28px);
+ padding:13px 20px 13px 14px;border:2px solid #96e8ff;border-radius:21px;
+ background:linear-gradient(145deg,#0f488e,#051c47 85%);box-shadow:inset 0 2px #ffffff25,0 4px #031637,0 12px 34px #010f33a8;
+ color:white;font-size:clamp(16px,2vw,20px);font-weight:1000;line-height:1.25;text-align:center;pointer-events:none}
+#soloNotice i{flex:none;align-items:center;justify-content:center;background:#052354;border:1px solid #6adfff;border-radius:50%;width:39px;height:39px}
+#gameUpdate .updateIcon{display:grid;place-items:center;margin:0 auto 14px;width:62px;height:62px;
+ background:linear-gradient(#1bbdfc,#066ade);color:#fff;border:2px solid #b0f6ff;border-radius:50%;box-shadow:inset 0 3px #ffffff45,0 4px #031d56}
+#gameUpdate #updateTitle{font:clamp(25px,6vw,31px) Rush;text-shadow:0 3px #062052}
+#gameUpdate #refreshGame{margin:0;width:100%;font-size:20px;min-height:48px}
+#updateError{display:block;margin-top:12px;color:#ffe9ad}
+@media(max-height:370px){#gameUpdate .updateIcon{display:none}}
+#raceLock,#gameUpdate{margin:auto;width:min(90vw,400px);padding:26px 28px 28px;border-radius:27px;border:2px solid #a4eaff;background:radial-gradient(ellipse at 50% 0,#1268bf 0,#0a3676 55%,#061f50 100%);color:white;text-align:center;box-shadow:inset 0 2px #ffffff36,0 7px #021a42,0 28px 80px #0008}
+#raceLock::backdrop,#gameUpdate::backdrop{background:rgba(0,13,41,.78);backdrop-filter:blur(5px)}
+#raceLock .lockFlag{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 14px;border-radius:50%;background:#052a66;border:2px solid #76daff;box-shadow:0 3px #011937}
+#raceLock svg,#gameUpdate svg{width:35px;height:35px}
+#raceLock strong,#gameUpdate strong{display:block;font-size:clamp(22px,5vw,28px);line-height:1.12;letter-spacing:-.6px}
+#raceLock p,#gameUpdate p{margin:10px auto 20px;max-width:30ch;color:#d5edff;font-size:16px;line-height:1.45}
+#raceLock .lockTrack{background:#031b48;height:6px;width:45%;border-radius:10px;overflow:hidden;margin:auto}
+#raceLock .lockTrack:after{content:"";display:block;width:43%;height:100%;background:linear-gradient(90deg,#41caff,#7fffee);border-radius:inherit;animation:raceWaiting 1.25s ease-in-out alternate infinite}
+@keyframes raceWaiting{to{transform:translateX(133%)}}
+@media(prefers-reduced-motion:reduce){#raceLock .lockTrack:after{animation:none;width:100%}}
+#raceLock #playHere{width:100%;min-height:50px;margin:0 0 10px;display:block;font-size:22px}
+#raceLock #playHere[hidden],#raceLock:has(#playHere:not([hidden])) .lockTrack{display:none}
+#transferNotice:not(:empty){display:block;color:#b4eaff;font-size:14px;line-height:1.4}
+#playHere:disabled{opacity:.65;cursor:wait}
+#content .queueActions:has(button:only-child){grid-template-columns:1fr;grid-auto-flow:row}
+
+/* The visible bar and seconds share the lobby's server deadline. */
+#queueClock{
+ --pulseColor:#64efff;--trackBase:#148dff;
+ display:flex;gap:10px;align-items:center;min-width:0;padding:8px 13px;margin:9px 0;
+ border:1px solid #3989cf;border-radius:16px;color:white;font-size:14px;font-weight:900;
+ background:linear-gradient(115deg,#0b3971,#071e4a);box-shadow:inset 0 1px #7ccdff66,0 2px #072456;
+}
+#queueClock svg{width:21px;height:21px;color:var(--pulseColor);flex:none}
+#queueClock .waitTrack{
+ flex:1;min-width:32px;height:11px;border-radius:10px;overflow:hidden;background:#020f30;
+ box-shadow:inset 0 1px 2px #0008,0 1px #4777a4;position:relative
+}
+#waitBar{
+ display:block;width:100%;height:100%;border-radius:inherit;transform-origin:left center;
+ background:repeating-linear-gradient(117deg,transparent 0 15px,#ffffff30 15px 19px),linear-gradient(90deg,var(--trackBase),var(--pulseColor));
+ box-shadow:inset 0 2px #fff6;will-change:transform
+}
+#queueClock #waitSecs{font-size:22px;font-weight:1000;line-height:1.15;color:var(--pulseColor);width:3.3ch;text-align:right;font-variant-numeric:tabular-nums}
+#queueClock.fastCut{--pulseColor:#ffef91;--trackBase:#ff9327}
+#queueClock.closing{--pulseColor:#ff7477;--trackBase:#ff3249}
+@keyframes timeSkip{0%{transform:scale(1)}30%{transform:scale(1.13) skew(-6deg)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:no-preference){
+ #queueClock.fastCut #waitSecs{animation:timeSkip .62s ease-out}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #queueClock{margin:1px 0;padding:5px 8px;gap:7px;border-radius:12px}
+ #queueClock #waitSecs{font-size:19px}
+}

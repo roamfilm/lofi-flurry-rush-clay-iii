@@ -1,0 +1,178 @@
+/* The introduction is its own scroll area. Keep game input and layout rules out of it. */
+#rushStart{
+  --edge:max(6%,env(safe-area-inset-left),env(safe-area-inset-right));
+  --content:min(calc(100% - 2 * var(--edge)),1400px);
+  position:fixed;inset:0;z-index:901;overflow:auto;overflow-x:hidden;overscroll-behavior:contain;
+  touch-action:pan-y;isolation:isolate;background:#04183d;color:white;text-align:center;
+  font:800 clamp(16px,1.5vw,22px)/1.45 Nun,Arial,sans-serif;scrollbar-color:#549ada #061b43;scrollbar-width:thin;
+}
+#rushStart button{font:inherit;color:inherit;min-height:44px}
+#rushStart :focus-visible{outline:3px solid #ffdf58;outline-offset:4px}
+#rushStart h2:focus{outline:none}
+#rushStart .startPeak{
+  position:relative;isolation:isolate;overflow:hidden;
+  display:grid;grid-template-rows:clamp(72px,11svh,116px) minmax(0,1fr) clamp(54px,7svh,76px);
+  height:100vh;height:100svh;min-height:540px;max-height:1280px;
+  padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);background-position:54% center;
+}
+#rushStart .startPeak:before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,rgba(0,43,111,.48),rgba(4,125,219,.01) 42%,rgba(11,84,138,.11) 56%,rgba(4,24,61,.85) 90%,#04183d 100%);
+}
+#rushStart .snowdust{opacity:.68;z-index:-1;mask-image:linear-gradient(black 60%,transparent)}
+#rushStart nav,#rushStart footer{width:var(--content);margin:auto;display:flex;align-items:center;gap:clamp(15px,3.5vw,54px)}
+#rushStart nav{font-size:clamp(15px,1.4vw,22px);font-weight:950;text-shadow:0 2px 5px #041c58}
+#rushStart nav button{text-shadow:inherit}
+#rushStart .startWord{margin-right:auto;gap:.36em;white-space:nowrap;font:clamp(20px,2.1vw,36px)/1 Rush,sans-serif;
+  transform:rotate(-2deg);text-shadow:0 4px 0 #05224e,0 2px 8px #072456}
+#rushStart .startWord span span{color:#ffdb49}
+#rushStart .startWord img{width:2em;aspect-ratio:1;border-radius:50%;border:2px solid white;box-shadow:0 3px 0 #092752}
+#rushStart .startHelp{padding:.4em}
+#rushStart nav button:hover,#rushStart footer button:hover{color:#ffeb73}
+#rushStart .startField{width:min(89%,1490px);margin-inline:auto;display:grid;grid-template-columns:52% 48%;align-items:center;min-height:0;padding-bottom:2.3svh}
+#rushStart .startCopy{position:relative;z-index:1}
+#rushStart h1{margin:0 auto clamp(8px,1.5svh,21px);width:96%;animation:peakEnter .5s cubic-bezier(.2,1,.4,1) both}
+#rushStart h1 svg{max-height:37svh;filter:drop-shadow(0 8px 0 #02418b44)}
+@keyframes peakEnter{from{opacity:0;transform:translateY(14px) scale(.94)}}
+#rushStart .startRide{display:grid;grid-template-rows:minmax(0,1fr);align-items:center;justify-items:center;height:100%;min-height:0;position:relative}
+#rushStart .startCopy p{font:1000 clamp(17px,1.98vw,34px)/1.24 Nun,sans-serif;margin:1.26em 0 1em;text-shadow:0 3px #03285e,0 2px 10px #00306b}
+#rushStart .startPlay{
+  display:inline-flex;gap:.34em;color:#062955;min-width:7.2em;font:clamp(31px,3.48vw,60px)/1.04 Rush,sans-serif;
+  padding:.44em .93em .28em;background:linear-gradient(#fff583,#ffcc21 53%,#ff9d09 54%,#ff8405);
+  border-radius:.56em;border:4px solid #092757;box-shadow:inset 0 0 0 3px #fff3ac,0 5px 0 #082352,0 12px 20px #00215261;
+  transform:rotate(-2deg);transition:transform .2s,filter .2s;text-transform:uppercase;
+}
+#rushStart .startPlay:before{content:"";width:.62em;height:.7em;clip-path:polygon(0 0,100% 50%,0 100%);background:currentColor;margin-bottom:.16em}
+@media(hover:hover){#rushStart .startPlay:hover{transform:rotate(0) scale(1.05);filter:brightness(1.06)}}
+#rushStart .startPlay:active{transform:scale(.975)}
+#rushStart .startCopy small{font-size:clamp(14px,1.22vw,18px);margin-top:1.45em;color:#f4fbff;text-shadow:0 1px 4px #00244b}
+#rushStart .startExplore{justify-self:center;align-self:center;font:1000 14px/1 Nun,sans-serif;letter-spacing:.14em;color:#c1e8ff;text-transform:uppercase}
+#rushStart .startExplore span{font-size:1.4em}
+#rushStart section{padding:clamp(56px,6.25vw,102px) 0}
+#rushStart h2{font:clamp(36px,5vw,84px)/1.06 Rush,sans-serif;letter-spacing:.01em;padding:0;margin:0 auto .3em;text-wrap:balance}
+#rushStart h2 em{color:#6deaff;font-style:normal}
+#rushStart section p{color:#c1dffd;line-height:1.47;font-weight:700;text-wrap:pretty}
+#summitTracks{width:var(--content);margin:auto}
+#rushStart .startPhotos{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,32px);margin-top:36px}
+#rushStart figure{position:relative;margin:0;isolation:isolate;background:#215fbb;aspect-ratio:16/9;overflow:hidden;
+  border-radius:clamp(18px,2.1vw,32px);border:3px solid #a9e2ff77;text-align:left}
+#rushStart figure img,#rushStart figure:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .5s}
+#rushStart figure:hover img{transform:scale(1.04)}
+#rushStart figure:after{content:"";background:linear-gradient(transparent 46%,#061939e8);z-index:-1}
+#rushStart figcaption{position:absolute;bottom:7%;left:4.5%;font:clamp(21px,2.7vw,46px)/1.1 Rush,sans-serif;text-shadow:0 3px #05153d}
+#summitGuide{background:linear-gradient(#04183d,#093673 66%,#0a2959)}
+#rushStart ol{list-style:none;margin:clamp(32px,4vw,52px) auto;padding:0;width:var(--content);display:grid;grid-template-columns:repeat(3,1fr);text-align:left;gap:3.5%}
+#rushStart h3{font:clamp(21px,2.1vw,36px)/1.15 Rush,sans-serif;margin:0 0 .5em}
+#rushStart h3 b{color:#ffdf46;font-weight:400;margin-right:.25em}
+#rushStart li p{font-size:clamp(16px,1.42vw,21px)}
+#rushStart footer{justify-content:space-between;padding:24px 0 max(24px,env(safe-area-inset-bottom));color:#c3e4ff;font-size:15px;text-align:left}
+#rushStart footer button{color:white;white-space:nowrap}
+#rushStart.still *,#rushStart.still *:after{animation:none!important;transition:none!important}
+@media(max-aspect-ratio:9/10),(max-width:700px) and (orientation:portrait){
+  #rushStart{--content:90%}
+  #rushStart nav{width:92%;gap:8px;font-size:clamp(12px,3.35vw,16px)}
+  #rushStart .startPeak{min-height:520px;grid-template-rows:clamp(56px,8svh,85px) minmax(0,1fr) 46px}
+  #rushStart .startWord{font-size:clamp(15px,4.18vw,26px);gap:.3em}
+  #rushStart .startWord img{width:2.1em}
+  #rushStart .startTrackLink{display:none}
+  #rushStart .startHelp{padding:.58em .96em;min-height:36px}
+  #rushStart .startField{display:flex;flex-direction:column-reverse;width:94%;padding-bottom:0;gap:2svh}
+  #rushStart .startRide{flex:1;width:100%}
+  #rushStart .startRide #entryArt{height:100%}
+  #rushStart .startCopy{flex:none;width:100%}
+  #rushStart h1 svg{max-height:23svh}
+  #rushStart .startCopy p{font-size:clamp(15px,4.5vw,23px);margin:1.27em 0 1.1em}
+  #rushStart .startPlay{font-size:clamp(26px,3.5svh,42px);border-width:3px}
+  #rushStart .startCopy small{font-size:clamp(12px,3.55vw,17px);margin-top:1.14em}
+  #rushStart .startExplore{font-size:11px}
+}
+@media(max-width:760px){
+  #rushStart ol{grid-template-columns:1fr;gap:24px}
+  #rushStart footer{font-size:13px}
+  #rushStart .startPhotos{grid-template-columns:1fr}
+  #rushStart section{padding:44px 0}
+}
+@media(orientation:landscape) and (max-height:590px){
+  #rushStart .startPeak{min-height:300px;grid-template-rows:13svh minmax(0,1fr) 10svh}
+  #rushStart nav{width:var(--content);gap:20px;font-size:13px}
+  #rushStart .startWord{font-size:clamp(14px,4.2svh,20px)}
+  #rushStart .startHelp{padding:.3em 1em;min-height:32px}
+  #rushStart h1 svg{max-height:33svh}
+  #rushStart .startCopy p{font-size:clamp(12px,3.7svh,18px);margin:.88em 0 .7em}
+  #rushStart .startPlay{font-size:clamp(20px,5.9svh,32px);border-width:3px}
+  #rushStart .startCopy small{font-size:clamp(11px,3svh,14px);margin-top:1.05em}
+  #rushStart .startExplore{font-size:10px;min-height:30px}
+  #rushStart .startField{padding-bottom:0}
+  #rushStart .startRide #entryArt{height:100%}
+}
+@media(orientation:landscape) and (max-width:535px){#rushStart .startTrackLink{display:none}#rushStart .startCopy p{font-size:12px}}
+#door button.backToSummit{min-height:34px;margin:9px 0 -5px}
+
+/* Alpine start gate */
+#rushStart .startPeak:before{background:
+ radial-gradient(ellipse at 73% 43%,#b6fcff32,transparent 39%),
+ linear-gradient(112deg,#0428679c 8%,transparent 65%),
+ linear-gradient(0deg,#04183d 0%,#061f4eaa 13%,transparent 46%,#00388a44 85%,#02225ad1 100%)}
+#rushStart .startLogin{white-space:nowrap;padding:.5em 1.5em;background:#e3f8ff;color:#062855;border-radius:14px;box-shadow:inset 0 -3px #88c6f0,0 3px #05234d;text-shadow:none}
+#rushStart .startLogin:hover{background:white;color:#0c5abb}
+#rushStart .startCopy p{margin:1em 0 1.15em;font-size:clamp(17px,1.57vw,26px);text-shadow:0 2px 3px #001d4e,0 1px 8px #002c73}
+#rushStart .startPlay{position:relative;overflow:hidden}
+#rushStart .startPlay:after{content:"";position:absolute;inset:-40% auto -40% -35%;width:14%;background:#fff8;transform:skewX(-22deg);animation:gateLight 5.4s ease-in-out infinite}
+@keyframes gateLight{0%,64%{translate:0}85%,100%{translate:1100%}}
+#rushStart .startExplore{gap:12px;font-size:13px;letter-spacing:.1em}
+#rushStart .startExplore:before{content:'';width:11px;height:18px;border:2px solid #c6edff;border-radius:9px;background:radial-gradient(circle at 50% 29%,white 1.7px,transparent 2px)}
+#entryArt{width:100%;height:100%;min-height:0;position:relative;pointer-events:none;display:grid;place-items:center}
+#entryArt img,#entryArt canvas{position:absolute;width:100%;height:100%;inset:0;object-fit:contain;animation:none}
+#entryArt canvas,#entryArt.lit img{visibility:hidden}
+#entryArt.lit canvas{visibility:visible}
+#rushStart .startRide #entryArt{height:105%;transform:rotate(7deg);transform-origin:50% 70%}
+#rushStart h2{color:#fff}
+#rushStart figcaption{color:white}
+#rushStart ol li h3{color:#ffde57}
+#rushStart .startPhotos figure{box-shadow:0 5px 0 #01102d}
+#gate:after{background:linear-gradient(115deg,#001f63a6,transparent 52%,#00205370),linear-gradient(0deg,#031634bf,transparent 55%)}
+#gate .entryScene{grid-template-rows:34% 62%;row-gap:4%}
+#gate #entryBrand svg{max-height:30svh}
+#gate #entryBrand{width:84%;align-self:end}
+#gate #door{border:2px solid #94eaff;background:linear-gradient(153deg,#124685 0%,#092d61 40%,#041b41 96%);color:#fff;box-shadow:inset 0 1px white,inset 0 -5px #061638,0 0 0 4px #05214c,0 15px 35px #001a4d80}
+#gate #door:before{opacity:.62}
+#gate #door h2{color:#fff;text-shadow:0 3px #001737}
+#gate #door p{color:#e0f2ff}
+#gate #door .eyeline,#gate #door .passStep{color:#96e7ff;letter-spacing:.12em}
+#gate #door .eyeline:before,#gate #door .main:after,#gate #door .continueAuth:after{display:none}
+#gate .passStep i{background:#ffda45}
+#gate #door[data-stage=signup] .passStep i:last-child{background:#5587b7}
+#gate #door .main,#gate #door .continueAuth{border:2px solid #ffeb93;box-shadow:inset 0 2px #fffac2,0 4px #bf5706,0 7px #02142d;color:#06234f}
+#gate #door button.light{background:#1055a0;border:2px solid #82d8ff;color:white;box-shadow:0 3px #01143c}
+#gate #door button.light:hover{background:#1665b9}
+#gate #door .accessLink,#gate #door p a{color:#bae8ff;text-decoration-color:#62baff}
+#gate #door label{color:white}
+#gate #doorError{color:#ffceac}
+#gate #door input{background:#f7fcff;border-color:#a3d4ff}
+#gate #door :is(a,button,input):focus-visible{outline:3px solid #fff099;outline-offset:3px}
+@media(orientation:portrait){
+ #gate #entryBrand{width:56%;align-self:center}
+ #gate #entryBrand svg{max-height:23svh}
+ #gate #entryArt{width:46%;height:100%}
+}
+@media(max-aspect-ratio:9/10),(max-width:700px) and (orientation:portrait){
+ #rushStart .startPeak{min-height:565px;grid-template-rows:clamp(58px,8svh,82px) minmax(0,1fr) 42px}
+ #rushStart .startField{gap:2svh}
+ #rushStart .startRide{padding:0;row-gap:0;align-content:center;display:flex;justify-content:center}
+ #rushStart .startRide #entryArt{width:92%;height:103%}
+ #rushStart .startCopy p{font-size:clamp(15px,4vw,22px);margin:.68em 0 1em}
+ #rushStart .startLogin{padding:.4em .95em;min-height:36px}
+ #rushStart .startHelp{padding:.4em;min-height:36px}
+ #rushStart .startExplore{font-size:11px;min-height:36px}
+}
+@media(orientation:landscape) and (max-height:590px){
+ #rushStart .startLogin{min-height:32px}
+ #rushStart .startCopy p{font-size:clamp(13px,3.6svh,17px);margin:.73em 0}
+ #rushStart .startExplore{font-size:11px}
+}
+
+@media(max-width:365px){
+  #rushStart .startWord span span{display:none}
+  #rushStart .startHelp{white-space:nowrap}
+  #rushStart .startLogin{padding:.4em .8em}
+}

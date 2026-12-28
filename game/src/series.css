@@ -1,0 +1,173 @@
+/* Season and roster */
+#content .profileShell>.accountOption{display:flex;position:relative;grid-column:1/-1;justify-content:center;align-items:center;width:100%;min-height:44px;text-align:center;color:#064782;background:#e1f1ff;box-shadow:inset 0 0 0 1px #94c9ed,0 2px 0 #76add7}
+#content .profileShell>.accountOption.hot{background:#075eb6;color:#fff}
+#content .profileShell>.accountOption svg{position:absolute;left:calc(50% - 57px)}
+#lineup header{position:static;inset:auto;width:100%;justify-content:center;padding:0;z-index:0;transform:none}
+@media(min-width:611px){#content .routes .routeCard .routeWords{min-height:9.5em;align-content:start}#content .routes .routeCard .routeSky{height:100%;min-height:clamp(90px,25vh,236px)}}
+@media(min-width:760px){#overlay[data-page=special] article{width:min(830px,94vw)}}
+#content .identityBar .identityLevel{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:flex-start}
+#content .identityLevel .riderNumber{margin:0;line-height:1.15}
+#content .identityLevel small{margin:0}
+#content .joined{display:block}
+#content .accessRow,.roomBar{padding:11px 13px;border-radius:15px;display:flex;align-items:center;gap:10px;margin:8px 0;background:#eaf5ff;color:#082e66;border:1px solid #a3cdf6;overflow-wrap:anywhere}
+#content .accessRow>div,.roomBar>span{flex:1;min-width:0}
+#content .accessRow small,.roomBar small{display:block}
+#content .roomBar{flex-wrap:wrap}
+.roomBar b{font:800 16px monospace;user-select:text}
+#content .roomBar .main{width:auto;margin:0;padding:7px 14px;min-height:42px;font-size:20px}
+#overlay[data-page=raceMode] article{width:min(1000px,96vw)}
+@media(min-width:611px){.routes{grid-template-columns:repeat(3,minmax(0,1fr))}.routeWords{padding:12px 14px 16px}.routeWords b{font-size:clamp(20px,2.8vw,33px)}}
+#content .routeCard:nth-child(3){background:#301464;border-color:#cfabff;--signal:#e3c2ff}
+#content .routeCard:nth-child(3) .routeWords{background:#270f59e6}
+.routeSky svg:not(.crest){width:36%;height:auto;filter:drop-shadow(0 6px 8px #072356)}
+.recapArt,.privateBanner{padding:18px;border-radius:18px;background:linear-gradient(120deg,#001f57de,#20357d8a),var(--map,linear-gradient(125deg,#097aca,#7336be)) center/cover;color:white;display:flex;align-items:center;gap:14px}
+#content .privateBanner{display:grid;gap:4px;font-size:23px}
+#content .privateBanner small{font-size:15px}
+#content .seasonRow>b{font-size:clamp(12px,2.2vw,15px);line-height:1.2}
+#overlay[data-page=recap] .rankLine{margin-top:12px}
+#overlay[data-page=recap] .recapArt h2{line-height:1.1}
+#content :is(.recapArt,.privateBanner) small,#content .recapArt h2{color:#fff}
+.recapArt :is(img,svg){width:30%;height:140px;object-fit:contain}
+.recapArt h2{font:30px Rush;margin:4px 0}
+#overlay[data-page=privateRoom] label{display:grid;margin:15px 0 7px;gap:6px}
+#overlay[data-page=privateRoom] input{width:100%}
+#overlay[data-page=privateRoom] #content>button{width:100%;margin:10px 0}
+#invitations:not([hidden]){position:fixed;inset:0;z-index:42;display:grid;place-items:center;padding:14px;width:100%;height:100%;max-width:none;border:0;border-radius:0;background:#010d2bbd;backdrop-filter:blur(5px);transform:none;box-sizing:border-box;pointer-events:auto;overflow:auto}
+#invitations .racePass{width:min(380px,94vw);color:#fff;background:#051738;border:2px solid var(--ink);border-radius:28px;box-shadow:0 6px #020b22,0 16px 52px #0007,inset 0 1px 3px #fff6;overflow:hidden;box-sizing:border-box;text-align:center}
+.passArt{position:relative;height:155px;isolation:isolate;overflow:hidden;background:linear-gradient(115deg,transparent 21%,#fff1 21.2% 23%,transparent 23.2% 71%,#fff1 71.1% 76%,transparent 76.2%),radial-gradient(ellipse at 50% 115%,var(--ink),transparent 82%),color-mix(in srgb,var(--ink) 35%,#08173d)}
+.passArt>svg{overflow:hidden;position:absolute;inset:0;width:100%;height:100%;z-index:-1;color:var(--ink)}
+#invitations .passArt small{display:inline-flex;align-items:center;gap:9px;color:#fff;background:#041534aa;border:1px solid #ffffff44;padding:4px 14px;border-radius:20px;font-size:12px;letter-spacing:.16em;font-weight:1000;margin:13px auto}
+.passArt small:before,.passArt small:after{content:"";width:14px;height:9px;transform:skewX(-18deg);background:repeating-linear-gradient(90deg,var(--ink) 0 4px,transparent 4px 7px)}
+.passPortrait{width:96px;height:96px;margin:0 auto;position:relative;display:grid;place-items:center;border-radius:50%;background:#092457;box-shadow:0 0 0 4px #071637,0 0 0 6px var(--ink),0 6px 18px #010f36}
+#invitations .passPortrait .rim{width:92px;height:92px;margin:0}
+#invitations .passPortrait .crest{position:absolute;bottom:-5px;right:-20px;width:55px;height:51px;z-index:4;filter:drop-shadow(0 3px 2px #011433)}
+.passBody{padding:6px 22px 22px}
+#invitations .passBody strong{display:block;color:#fff;font-size:23px;font-weight:1000;overflow-wrap:anywhere}
+#invitations .passBody span{color:color-mix(in srgb,var(--ink) 70%,white);font-size:16px;font-weight:900}
+.passRule{margin:16px -22px 14px;height:1px;background:linear-gradient(90deg,transparent,var(--ink),transparent);opacity:.65}
+#invitations h2{font:clamp(30px,6vw,38px)/1.05 Rush;margin:0;color:white;text-shadow:0 3px #1260a2}
+#invitations section p{margin:5px 0 19px;color:#cbe5ff;font-size:16px;line-height:1.35;overflow-wrap:anywhere}
+#invitations .buttons{display:grid;grid-template-columns:1fr 1.35fr;gap:12px}
+#invitations .buttons button{min-width:0;min-height:48px;margin:0;font-size:18px;font-weight:1000;padding:8px;border-radius:14px;background:#113468;border:1px solid #77b3ed;color:white;box-shadow:0 4px #010c28}
+#invitations .buttons .main{background:linear-gradient(#ffed78,#ffae08 65%,#ff9211);color:#042456;border-color:#fff6ac;box-shadow:0 4px #a7450a}
+#invitations .buttons button:active{transform:translateY(2px);box-shadow:none}
+@media (max-height:500px) and (min-width:520px){
+ #invitations .racePass{width:min(570px,95vw);display:grid;grid-template-columns:34% 66%;align-items:stretch}
+ .passArt{height:auto;display:flex;flex-direction:column;justify-content:center;padding-bottom:20px}
+ .passPortrait{margin:10px auto}.passBody{padding:16px 20px 20px}.passRule{margin:8px 0}#invitations section p{margin:3px 0 10px}
+}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.calmMode) .racePass{animation:passIn .32s cubic-bezier(.18,.85,.22,1.18)}
+}
+@keyframes passIn{from{opacity:0;transform:translateY(12px) scale(.95)}to{opacity:1;transform:none}}
+@media(min-width:760px){#content .specialRow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.trailSteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.trailSteps span{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border:1px solid #9dd7eb;border-radius:14px;font-size:clamp(12px,1.8vw,15px);color:#245885;background:linear-gradient(145deg,#e9faff,#d6eaff);text-align:center;line-height:1.25}
+.trailSteps :is(svg,img){width:44px;height:36px;object-fit:cover;border-radius:9px}
+.trailSteps b{color:#024585}
+@media(max-width:520px){.trailSteps{grid-template-columns:1fr}.trailSteps span{display:grid;grid-template-columns:44px auto;text-align:left;font-size:14px;gap:1px 8px;padding:6px}.trailSteps :is(svg,img){grid-row:1/3}}
+/* Starting grid */
+#lineup{position:fixed;inset:0;z-index:34;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:clamp(6px,2.6vh,28px);color:white;background:linear-gradient(#001436cd,#052a5a97 32%,#02173dfc),var(--course) center/cover;pointer-events:none;transition:opacity .37s;text-align:center}
+#lineup.leaving{opacity:0}
+#lineup header{display:grid;gap:3px;text-align:center;text-shadow:0 2px 5px #00245b}
+#lineup header small{letter-spacing:.24em;font-size:clamp(11px,1.6vh,16px);color:#b3eeff;font-weight:900}
+#lineup header b{font:clamp(23px,5.3vh,62px)/1.15 Rush}
+.lineCards{display:flex;justify-content:center;flex-wrap:wrap;gap:1vw;width:98%}
+.lineCard{position:relative;isolation:isolate;width:min(18vw,35vh,250px);aspect-ratio:5/7;overflow:hidden;border-radius:9%;background:linear-gradient(150deg,#ffffff8a,transparent 48%,#012047ac),radial-gradient(ellipse at 50% 42%,white,var(--tint) 62%,#162e67);box-shadow:inset 0 0 0 2px #ffffffae,0 7px 0 #001634aa,0 12px 25px #011c4480;container-type:inline-size}
+.lineCard.isMe{outline:3px solid #ffdc46;outline-offset:1px}
+.lineCard:after{content:"";position:absolute;inset:0;pointer-events:none;border:1px solid #fff7;border-radius:8%;margin:4%;z-index:-1}
+.lineCard img{position:absolute;width:112%;height:88%;object-fit:contain;top:7%;left:-6%;z-index:-1;filter:drop-shadow(0 3px 5px #05184b50)}
+.lineLabel{display:flex;align-items:center;justify-content:space-between;padding:7%;font-size:8cqw;font-weight:900;text-shadow:0 1px 3px #011433}
+.lineLabel>*{padding:2% 4%;border-radius:6px;background:#021536bb}
+.isMe .lineLabel span{color:#162a5d;background:#ffe153;text-shadow:none}
+.lineCard footer{position:absolute;bottom:0;inset-inline:0;background:linear-gradient(transparent,#02163cdf 23%,#01112c);padding:19% 7% 7%;display:grid;text-align:left;gap:2cqw;font-size:9cqw;font-weight:800}
+.lineCard footer strong{font:10cqw Rush}
+.lineCard footer span,.lineCard footer strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lineCard footer small{color:#76f1ff;font-size:8cqw}
+.loadRail{height:6px;background:#0008;width:min(80%,750px);border-radius:10px;overflow:hidden}
+.loadRail i{display:block;width:100%;height:100%;background:linear-gradient(90deg,#2ab8ff,#a6f4ff);transform-origin:left}
+#lineState{font:clamp(18px,3.1vh,34px) Rush;color:#d4f4ff}
+#lineup.soon #lineState{color:#ff626c;text-shadow:0 2px 1px #560424,0 0 16px #010f36}
+@media(orientation:portrait){.lineCards{gap:12px 2vw}.lineCard{width:min(29vw,22vh)}.lineCard:only-child{width:min(64vw,36vh)}}
+@keyframes seatIn{from{opacity:0;transform:translateY(10%) rotate(-4deg) scale(.9)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){html:not(.calmMode) .lineCard{animation:seatIn .4s cubic-bezier(.2,.8,.4,1.1) calc(var(--n)*.07s) both}}
+
+#order{gap:9px}
+.leadPodium,.nextPlaces{display:flex;align-items:flex-end;gap:6px;justify-content:center}
+.placeCard{padding:8px 5px 12px;flex:1;display:grid;gap:6px;min-width:0;justify-items:center;border-radius:18px;background:linear-gradient(175deg,color-mix(in srgb,var(--paint) 65%,#032453),#062056 80%);color:white;border:2px solid #63bfff;box-shadow:inset 0 2px #ffffff25,0 3px 0 #0c336f}
+.leadPodium .placeCard:first-child{order:2;border-color:#ffce54;padding-top:15px;padding-bottom:21px}
+.leadPodium .placeCard:nth-child(2){order:1}
+.leadPodium .placeCard:nth-child(3){order:3}
+#content .placeCard.self{box-shadow:inset 0 0 0 2px white,0 3px #0c336f}
+.placeCard strong{max-width:100%;min-width:0;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+#content .placeCard .resultName,#content .placeCard strong{font:850 clamp(12px,2.7vw,17px) system-ui;color:white;padding:0;text-align:center;background:none;box-shadow:none;min-height:0;border:0;text-overflow:ellipsis;overflow:hidden;max-width:100%;white-space:nowrap}
+#content .placeCard small{color:#c2eaff;font-size:clamp(10px,2.2vw,14px);text-align:center}
+.placement,.prizeSeal{display:flex;align-items:center;justify-content:center;gap:4px;text-shadow:0 1px 3px #032356}
+.placement>b{font:clamp(17px,3.5vw,25px) Rush}
+.prizeSeal{font-weight:900;font-size:clamp(10px,2.4vw,14px);background:#051631d9;border-radius:30px;padding:2px 7px 2px 3px}
+.prizeSeal svg{width:clamp(18px,4vw,28px)}
+.placeCard .rim{width:44px;height:44px}
+.nextPlaces .placeCard{grid-template-columns:auto minmax(0,1fr);align-items:center;padding:9px}
+.nextPlaces .placeCard .placement{grid-row:1/3;flex-direction:column}
+.nextPlaces .rim{display:none}
+@media(max-width:480px){.leadPodium .placement{flex-direction:column}.placeCard{border-radius:13px;padding:7px 3px}.nextPlaces .placeCard{padding:7px 3px;grid-template-columns:minmax(0,1fr)}.nextPlaces .placeCard .placement{grid-row:auto;flex-direction:row}}
+#reviewBar{grid-template-columns:minmax(0,1fr) auto auto auto;flex-wrap:wrap}
+#reviewBar .angleControl{color:#062754;background:#99eeff;border-radius:18px;font-weight:850}
+@media(max-width:630px){#reviewBar{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}#reviewBar strong{flex-basis:100%;text-align:center}#reviewBar button{font-size:12px;padding:7px 9px}}
+
+/* Match the lobby and the season archive to each rider's rank plate. */
+#content .profileShell>.accountOption[hidden]{display:none}
+#content .ownersButton{width:100%;display:flex;align-items:center;justify-content:center;gap:9px}
+#content .ownersButton svg{width:22px;height:22px}
+#content .raceGrid{margin:8px 0 2px;gap:clamp(4px,1.5vw,12px)}
+#content .raceGrid .slot{grid-template-rows:auto auto 1fr 43px;align-items:start}
+#content .raceGrid .slot .slotRank{border-radius:10px;gap:3px;padding:6px 1px;min-height:70px;letter-spacing:0;white-space:normal}
+#content .raceGrid .slotRank.rankBand{border-color:var(--rankInk);box-shadow:inset 0 2px 0 var(--rankInk),0 2px 2px #01286366;text-shadow:0 1px 2px #0009}
+#content .raceGrid .slotRank:is(.band0,.band4){background:linear-gradient(135deg,var(--base),#061b3c 80%)}
+#content .raceGrid .slotRank svg.crest{height:32px;width:min(88%,39px)}
+#content .raceGrid .slotRank .lobbyStars{margin:0;font-weight:900;line-height:1}
+#content .raceGrid .slot .seatEdit,.hostBadge{border:0;display:grid;place-items:center;border-radius:9px;background:#0d63c7;color:white;padding:0;width:100%;min-height:36px;margin:7px 0 0;font:850 clamp(10px,2.4vw,13px)/1 system-ui;box-shadow:inset 0 -2px #072c702e}
+#content .raceGrid .slot .seatEdit.subtract{color:#aa2143;background:#ffe3ea}
+#content .raceGrid .hostBadge{border-radius:9px;background:#ffdc67;color:#504010;letter-spacing:.06em;text-transform:uppercase}
+#content .queueActions{grid-auto-flow:column;grid-auto-columns:1fr;padding:5px 0;align-items:stretch}
+#content .seasonCard.rankBand{border:2px solid var(--rankInk);box-shadow:inset 0 0 0 3px #ffffff25,0 4px 0 #031b49}
+#content .seasonCard.rankBand .cardStage{background:radial-gradient(ellipse at center,var(--rankInk),transparent 72%)}
+#content .seasonCard.rankBand .cardHead{color:var(--rankInk)}
+#content .seasonCard.rankBand .cardInk{background:linear-gradient(transparent,#031735d9 66%)}
+#content .seasonCard.rankBand .rankLine{border-radius:12px;padding:6px}
+#content .postcard.raceCard .prizeSeal{justify-self:start;gap:5px;padding:3px 10px 3px 4px}
+#content .historyGear{display:flex;align-items:center;width:100%;gap:6px}
+#content .historyGear>.loadout{min-width:0;border:none;flex:1;background:none;box-shadow:none;padding:4px}
+#content .historyGear .prizeSeal{flex:none;flex-direction:column;font-size:11px;padding:5px 7px;border-radius:10px}
+#content .historyGear .prizeSeal svg{width:26px}
+#content :is(.postcard,.lineup,.placeCard).didOut{filter:brightness(.8)}
+@media(max-width:460px){
+ #content .raceGrid .slot .slotRank{min-height:72px;padding:6px 1px 4px;font-size:clamp(9px,2.4vw,11px)}
+ #content .raceGrid .slot .seatEdit{font-size:clamp(9px,2.45vw,11px)}
+ #content .raceGrid .slotRank svg.crest{width:29px;height:27px}
+ #content .historyGear .loadout small{font-size:10px;overflow-wrap:anywhere}
+}
+
+/* Keep the result title separate from the next-race actions. */
+#overlay[data-page=finish] .cap button{display:none!important}
+#overlay[data-page=finish] .cap{justify-content:center;text-align:center}
+#overlay[data-page=finish] .cap h2{max-width:100%;margin-inline:auto}
+#content .finishActions button:only-child{grid-column:1/-1}
+#content .finishActions button:disabled{opacity:.66}
+#content .finishHome.minor{display:flex;align-items:center;justify-content:center;gap:.45em;width:100%;min-height:43px;margin:15px auto 5px;font-size:16px;color:#153e7a;background:linear-gradient(180deg,#fff,#d9f2ff);border:2px solid #6db1e4;box-shadow:0 3px #2266a4;border-radius:14px}
+#invitations:not([hidden]){z-index:560}
+#ptsMini{display:block;text-align:left;color:#a0edff;font-size:.85em;font-weight:850;line-height:1.2;font-variant-numeric:tabular-nums}
+#ptsClock,[data-season-end]{font-variant-numeric:tabular-nums}
+#content .pals button[disabled]{font-size:12px;white-space:nowrap;color:#ddfaff;background:#27456b}
+#content .raceGrid .slot>.rim{margin-bottom:3px}
+#content .raceGrid .mysterySeat{align-content:center;grid-template-rows:max-content auto;justify-items:center;gap:9px}
+#content .mysterySeat small{font-size:clamp(8px,1.8vw,12px);font-weight:1000;letter-spacing:.045em;color:var(--deep,#143980)}
+#content .cpuWheel{width:min(100%,16vw,13vh,90px);aspect-ratio:1;overflow:hidden;position:relative;isolation:isolate;border-radius:50%;background:#09265e;box-shadow:0 0 0 2px #80faff,0 0 0 4px #154990,0 5px 12px #09235577}
+#content .cpuWheel::after{content:"";position:absolute;inset:0;box-shadow:inset 0 10px 10px #07143880,inset 0 -10px 10px #07143880;pointer-events:none;border-radius:inherit}
+#content .cpuWheel>div{height:100%;width:100%;animation:dealSpin .94s cubic-bezier(.18,.42,.29,1) both}
+#content .cpuWheel .face,#content .cpuWheel b{display:grid;place-items:center;height:100%!important;width:100%!important;margin:0;color:#fff;font:clamp(22px,8vw,48px)/1 Rush;background-color:#503ac6;text-shadow:0 3px #082764}
+@keyframes dealSpin{0%{transform:translateY(0)}94%{transform:translateY(-813%)}100%{transform:translateY(-800%)}}
+@keyframes dealPop{0%{transform:scale(.52) rotate(-15deg)}48%{transform:scale(1.14) rotate(6deg)}77%{transform:scale(.96)}100%{transform:scale(1) rotate(0)}}
+@media(prefers-reduced-motion:no-preference){
+ #content .raceGrid .cpuDealt .rim{animation:dealPop .46s ease-out both}
+}
